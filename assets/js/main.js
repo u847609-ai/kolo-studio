@@ -242,13 +242,13 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => (e.isIntersecting ? play('offscreen') : pause('offscreen')), { threshold: .35 }).observe(box);
-    // Шрифты мини-сайтов (KROI — Cormorant Garamond, «Лак» — Nunito, «Смерека» — Oswald) нужны только здесь: грузим, когда блок рядом.
+    // Шрифты мини-сайтов (KROI — Cormorant Garamond, «Лак» — Nunito, «Смерека» — Oswald, «Ампер» — Unbounded) нужны только здесь: грузим, когда блок рядом.
     const fio = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       fio.disconnect();
       const l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@600;800&family=Oswald:wght@500;600&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@600;800&family=Oswald:wght@500;600&family=Unbounded:wght@600;700&display=swap';
       document.head.append(l);
       document.fonts.ready.then(() => { stops = null; });
     }, { rootMargin: '800px 0px' });
@@ -557,6 +557,180 @@
     }
   });
   paint();
+
+  // ---- Магазин техніки «Ампер»: каталог із фільтрами й сортуванням, кошик, порівняння до 3 товарів.
+  // Дані в одному місці: з них малюються і картки, і таблиця порівняння.
+  const TECH = [
+    { id: 'phone1', cat: 'phone', name: 'Смартфон Nova 12, 128 ГБ', img: 'p-phone1', price: 18999, old: 21499, rate: 4.8, reviews: 214,
+      spec: '6,4″ OLED · 128 ГБ', specs: { 'Екран': '6,4″ OLED', 'Пам’ять': '128 ГБ', 'Автономність': 'до 30 год', 'Вага': '172 г' } },
+    { id: 'phone2', cat: 'phone', name: 'Смартфон Nova 12 Pro, 256 ГБ', img: 'p-phone2', price: 27499, rate: 4.9, reviews: 96,
+      spec: '6,7″ OLED 120 Гц · 256 ГБ', specs: { 'Екран': '6,7″ OLED 120 Гц', 'Пам’ять': '256 ГБ', 'Автономність': 'до 34 год', 'Вага': '198 г' } },
+    { id: 'laptop1', cat: 'laptop', name: 'Ноутбук Aero 14', img: 'p-laptop1', price: 42999, rate: 4.7, reviews: 58,
+      spec: '14″ 2,8K · 16 ГБ · 512 ГБ', specs: { 'Екран': '14″ 2,8K', 'Пам’ять': '16 ГБ / 512 ГБ', 'Автономність': 'до 14 год', 'Вага': '1,3 кг' } },
+    { id: 'laptop2', cat: 'laptop', name: 'Ноутбук Aero 16 Pro', img: 'p-laptop2', price: 64999, old: 71999, rate: 4.9, reviews: 41,
+      spec: '16″ 3,2K · 32 ГБ · 1 ТБ', specs: { 'Екран': '16″ 3,2K', 'Пам’ять': '32 ГБ / 1 ТБ', 'Автономність': 'до 12 год', 'Вага': '1,9 кг' } },
+    { id: 'studio', cat: 'audio', name: 'Навушники Pulse Studio', img: 'p-studio', price: 4299, old: 5399, rate: 4.6, reviews: 132,
+      spec: 'Дротові · 32 Ом', specs: { 'Автономність': 'дротові', 'Вага': '236 г' } },
+    { id: 'wireless', cat: 'audio', name: 'Навушники Pulse ANC', img: 'p-wireless', price: 8999, old: 11249, rate: 4.8, reviews: 305,
+      spec: 'Бездротові · шумоподавлення', specs: { 'Автономність': 'до 40 год', 'Вага': '254 г' } },
+    { id: 'watch', cat: 'gadget', name: 'Годинник Orbit 3', img: 'p-watch', price: 11499, rate: 4.7, reviews: 88,
+      spec: '1,9″ AMOLED · NFC', specs: { 'Екран': '1,9″ AMOLED', 'Пам’ять': '32 ГБ', 'Автономність': 'до 3 діб', 'Вага': '38 г' } },
+    { id: 'camera', cat: 'gadget', name: 'Фотокамера Retro X', img: 'p-camera', price: 29999, rate: 4.8, reviews: 27,
+      spec: '26 Мп · змінні об’єктиви', specs: { 'Екран': '3″ поворотний', 'Пам’ять': 'карта SD', 'Автономність': '400 кадрів', 'Вага': '450 г' } },
+  ];
+  const CATS = [['all', 'Усі'], ['phone', 'Смартфони'], ['laptop', 'Ноутбуки'], ['audio', 'Аудіо'], ['gadget', 'Гаджети']];
+  const SPEC_KEYS = ['Екран', 'Пам’ять', 'Автономність', 'Вага'];
+  const tech = box.querySelector('.amper');
+  const tGrid = tech.querySelector('.t-grid');
+  const tFilters = tech.querySelector('.t-filters');
+  const tTable = tech.querySelector('.t-cmp__table');
+  const tBar = tech.querySelector('.t-bar');
+  const cmpCount = tech.querySelector('.t-cmp-count');
+  const cartCount = tech.querySelector('.t-cart-count');
+  // два ноутбуки в порівнянні з самого початку: глядач без кліків теж бачить таблицю
+  const tState = { cat: 'all', sort: 'pop', cmp: ['laptop1', 'laptop2'], cart: 0 };
+  const byId = (id) => TECH.find((p) => p.id === id);
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const bump = (b) => { b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); };
+  const techImg = (p, size) => {
+    const img = el('img');
+    img.src = `assets/img/tech/${p.img}.webp`;
+    img.width = size; img.height = size; img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+    return img;
+  };
+
+  CATS.forEach(([id, label]) => {
+    const b = el('button', 't-chip');
+    b.type = 'button';
+    b.dataset.cat = id;
+    b.append(label, el('small', '', id === 'all' ? TECH.length : TECH.filter((p) => p.cat === id).length));
+    b.classList.toggle('is-on', id === 'all');
+    tFilters.append(b);
+  });
+
+  // картки створюються один раз, далі лише сортуються й ховаються
+  const cards = TECH.map((p, i) => {
+    const li = el('li', 't-card');
+    li.dataset.id = p.id;
+    li.dataset.i = i;
+    const pic = el('div', 't-card__img');
+    pic.append(techImg(p, 500));
+    if (p.old) pic.append(el('span', 't-sale', `−${Math.round((1 - p.price / p.old) * 100)}%`));
+    const rate = el('p', 't-card__rate');
+    rate.append(el('b', '', `★ ${String(p.rate).replace('.', ',')}`), ` · ${p.reviews} відгуків`);
+    const price = el('p', 't-card__price', money(p.price));
+    if (p.old) price.append(el('s', '', money(p.old)));
+    const buy = el('button', 't-btn', 'Купити');
+    buy.type = 'button';
+    buy.dataset.buy = p.id;
+    const tog = el('button', 't-tog', '⇄');
+    tog.type = 'button';
+    tog.dataset.cmp = p.id;
+    tog.setAttribute('aria-label', `Порівняти: ${p.name}`);
+    const act = el('div', 't-card__act');
+    act.append(buy, tog);
+    li.append(pic, rate, el('p', 't-card__name', p.name), el('p', 't-card__spec', p.spec), price,
+      el('p', 't-card__month', `або ${money(Math.round(p.price / 12))} × 12 міс.`), act);
+    return li;
+  });
+  tGrid.append(...cards);
+
+  const renderGrid = () => {
+    const order = [...cards].sort((a, b) => {
+      const pa = byId(a.dataset.id), pb = byId(b.dataset.id);
+      if (tState.sort === 'asc') return pa.price - pb.price;
+      if (tState.sort === 'desc') return pb.price - pa.price;
+      return a.dataset.i - b.dataset.i;
+    });
+    order.forEach((c) => { c.hidden = tState.cat !== 'all' && byId(c.dataset.id).cat !== tState.cat; tGrid.append(c); });
+    stops = null;
+  };
+  const renderCmp = () => {
+    const n = tState.cmp.length;
+    cards.forEach((c) => c.querySelector('.t-tog').setAttribute('aria-pressed', String(tState.cmp.includes(c.dataset.id))));
+    cmpCount.textContent = n;
+    tBar.hidden = n === 0;
+    tech.querySelector('.t-bar__text').textContent = `До порівняння: ${n} ${n === 1 ? 'товар' : 'товари'}`;
+    const items = tState.cmp.map(byId);
+    stops = null;
+    if (items.length < 2) {
+      tTable.replaceChildren(el('p', 't-empty', items.length ? 'Додайте ще один товар, щоб побачити різницю.' : 'Позначте ⇄ на двох або трьох товарах.'));
+      return;
+    }
+    const table = el('table', 't-table');
+    const head = el('tr');
+    head.append(el('th'));
+    items.forEach((p) => { const th = el('th'); th.append(techImg(p, 64), el('div', '', p.name)); head.append(th); });
+    const thead = el('thead');
+    thead.append(head);
+    const tbody = el('tbody');
+    [...SPEC_KEYS.map((k) => [k, items.map((p) => p.specs[k] || '—')]), ['Ціна', items.map((p) => money(p.price))]]
+      .filter(([, vals]) => vals.some((v) => v !== '—'))   // у навушників немає екрана: такий рядок не показуємо
+      .forEach(([k, vals]) => {
+        const tr = el('tr');
+        if (new Set(vals).size > 1) tr.classList.add('is-diff');
+        tr.append(el('th', '', k));
+        vals.forEach((v) => tr.append(el('td', k === 'Ціна' ? 't-price' : '', v)));
+        tbody.append(tr);
+      });
+    table.append(thead, tbody);
+    tTable.replaceChildren(table);
+  };
+
+  tech.addEventListener('click', (e) => {
+    const t = e.target;
+    const cat = t.closest('.t-chip[data-cat]');
+    if (cat) {
+      tState.cat = cat.dataset.cat;
+      tFilters.querySelectorAll('.t-chip').forEach((c) => c.classList.toggle('is-on', c === cat));
+      renderGrid();
+      return;
+    }
+    const sort = t.closest('[data-sort]');
+    if (sort) {
+      tState.sort = sort.dataset.sort;
+      tech.querySelectorAll('[data-sort]').forEach((c) => c.classList.toggle('is-on', c === sort));
+      renderGrid();
+      return;
+    }
+    const goCat = t.closest('[data-go-cat]');
+    if (goCat) {
+      tState.cat = goCat.dataset.goCat;
+      tFilters.querySelectorAll('.t-chip').forEach((c) => c.classList.toggle('is-on', c.dataset.cat === tState.cat));
+      renderGrid();
+      scrollToEl(tech.querySelector('.t-catalog'));
+      return;
+    }
+    const buy = t.closest('[data-buy]');
+    if (buy) {
+      tState.cart += 1;
+      cartCount.textContent = tState.cart;
+      bump(cartCount);
+      buy.textContent = 'У кошику ✓';
+      buy.classList.add('is-done');
+      say(`Додано в кошик: ${byId(buy.dataset.buy).name}`);
+      return;
+    }
+    const tog = t.closest('[data-cmp]');
+    if (tog) {
+      const i = tState.cmp.indexOf(tog.dataset.cmp);
+      if (i >= 0) tState.cmp.splice(i, 1);
+      else if (tState.cmp.length >= 3) { say('Порівняти можна до 3 товарів'); return; }
+      else tState.cmp.push(tog.dataset.cmp);
+      renderCmp();
+      bump(cmpCount);
+      return;
+    }
+    if (t.closest('[data-go-cmp]')) { scrollToEl(tech.querySelector('.t-cmp')); return; }
+    if (t.closest('[data-cmp-clear]')) { tState.cmp = []; renderCmp(); }
+  });
+  renderGrid();
+  renderCmp();
 })();
 
 // Форма заявки (блок 11). Пока без отправки: проверяем имя и контакт, показываем «Дякуємо».

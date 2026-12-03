@@ -968,6 +968,160 @@ ul, ol { padding: 0; list-style: none; }
   .h-foot { flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 16px; }
 }
 
+/* --- Мини-сайт «Ампер» (магазин техники). Тёмная тема, электрически-синий акцент, скруглённые плитки,
+   заголовки Unbounded. Карточки и таблицу сравнения рисует JS (массив TECH в main.js). --- */
+.amper {
+  --t-bg: #0E1116; --t-card: #171B22; --t-tile: #1E232C; --t-ink: #EEF1F6; --t-muted: #9AA3B2;
+  --t-accent: #5B8CFF; --t-hot: #FF5C39; --t-line: rgba(238, 241, 246, .1);
+  --t-font: "Unbounded", system-ui, sans-serif;
+  container: tech / inline-size;
+  background: var(--t-bg); color: var(--t-ink);
+  font: 400 14px/1.5 var(--font-body);
+}
+.amper svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.t-head {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 24px;
+  min-height: 64px; padding: 0 32px; background: rgba(14, 17, 22, .96); border-bottom: 1px solid var(--t-line);
+}
+.t-logo { display: inline-flex; align-items: center; gap: 6px; font: 700 22px/1 var(--t-font); letter-spacing: -.02em; }
+.t-logo i { width: 8px; height: 8px; border-radius: 2px; background: var(--t-accent); transform: rotate(45deg); }
+.t-search {
+  display: flex; flex: 1; align-items: center; gap: 10px; max-width: 420px; height: 40px; padding: 0 16px;
+  border-radius: 999px; background: var(--t-tile); color: var(--t-muted); font-size: 13px;
+}
+.t-search svg { width: 18px; height: 18px; flex: none; }
+.t-tools { display: flex; gap: 6px; margin-left: auto; }
+.t-icon {
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--t-tile); color: var(--t-ink); font-size: 17px;
+}
+button.t-icon { cursor: pointer; }
+.t-icon svg { width: 20px; height: 20px; }
+.t-badge {
+  position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--t-accent); color: #FFFFFF; font: 600 10px/18px var(--font-body); text-align: center;
+}
+.t-badge.is-bump { animation: k-bump .45s var(--ease); }
+.t-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px;
+  border: 0; border-radius: 12px; background: var(--t-accent); color: #FFFFFF;
+  font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background-color .2s, color .2s, transform .18s var(--ease);
+}
+.t-btn:hover { background: #7AA2FF; }
+.t-btn:active { transform: scale(.955); }
+.t-btn--sm { height: 36px; padding: 0 16px; border-radius: 10px; font-size: 13px; }
+.t-link { padding: 0; border: 0; background: none; color: var(--t-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.t-link:hover { color: var(--t-ink); }
+
+.t-hero { position: relative; height: 380px; margin: 24px 32px 0; overflow: hidden; border-radius: 24px; }
+.t-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-hero__tall { display: none; }
+.t-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 17, 22, .92) 0%, rgba(14, 17, 22, .55) 45%, transparent 75%); }
+.t-hero__text { position: absolute; z-index: 1; top: 50%; left: 40px; max-width: 400px; transform: translateY(-50%); }
+.t-kicker { display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(255, 92, 57, .18); color: var(--t-hot); font-size: 12px; font-weight: 600; }
+.t-h1 { margin: 14px 0 10px; font: 700 44px/1.05 var(--t-font); letter-spacing: -.03em; }
+.t-lead { margin-bottom: 22px; color: var(--t-muted); }
+
+.t-perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 32px 0; }
+.t-perks li { padding: 14px 16px; border-radius: 16px; background: var(--t-card); font-size: 12px; color: var(--t-muted); }
+.t-perks b { display: block; margin-bottom: 2px; font-size: 13px; color: var(--t-ink); }
+
+.t-sec { padding: 48px 32px 0; }
+.t-h2 { font: 700 28px/1.1 var(--t-font); letter-spacing: -.02em; }
+.t-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.t-sort, .t-filters { display: flex; gap: 6px; }
+.t-filters { margin-bottom: 20px; }
+.t-chip {
+  height: 34px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px;
+  background: var(--t-tile); font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.t-chip small { margin-left: 4px; color: var(--t-muted); }
+.t-chip:hover { border-color: rgba(238, 241, 246, .25); }
+.t-chip.is-on { background: var(--t-ink); color: var(--t-bg); }
+.t-chip.is-on small { color: rgba(14, 17, 22, .55); }
+.t-chip--ghost { border-color: var(--t-line); background: transparent; }
+.t-chip--ghost.is-on { border-color: var(--t-accent); background: transparent; color: var(--t-accent); }
+
+.t-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.t-card {
+  display: flex; flex-direction: column; padding: 10px 10px 14px; border-radius: 18px; background: var(--t-card);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.t-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .8); }
+.t-card[hidden] { display: none; }
+.t-card__img { position: relative; overflow: hidden; border-radius: 12px; background: var(--t-tile); }
+.t-card__img img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.t-sale { position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 999px; background: var(--t-hot); color: #FFFFFF; font-size: 11px; font-weight: 700; }
+.t-card__rate { margin-top: 10px; font-size: 12px; color: var(--t-muted); }
+.t-card__rate b { font-weight: 600; color: #FFC53D; }
+.t-card__name { min-height: 2.6em; margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.t-card__spec { margin-top: 2px; font-size: 12px; color: var(--t-muted); }
+.t-card__price { margin-top: 10px; font: 700 18px/1.1 var(--t-font); }
+.t-card__price s { margin-left: 6px; font: 400 12px/1 var(--font-body); color: var(--t-muted); }
+.t-card__month { margin-top: 2px; font-size: 12px; color: var(--t-muted); }
+.t-card__act { display: flex; gap: 6px; margin-top: auto; padding-top: 12px; }
+.t-card__act .t-btn { flex: 1; height: 38px; padding: 0 10px; border-radius: 10px; font-size: 13px; }
+.t-card__act .t-btn.is-done { background: rgba(91, 140, 255, .18); color: var(--t-accent); }
+.t-tog {
+  flex: none; width: 38px; height: 38px; border: 1px solid var(--t-line); border-radius: 10px;
+  background: transparent; font-size: 16px; cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+.t-tog:hover { border-color: var(--t-accent); }
+.t-tog[aria-pressed="true"] { border-color: var(--t-accent); background: var(--t-accent); color: #FFFFFF; }
+
+.t-cmp__hint { margin: 8px 0 18px; font-size: 13px; color: var(--t-muted); }
+.t-cmp__table { overflow-x: auto; scrollbar-width: none; }
+.t-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.t-table th, .t-table td { padding: 12px 14px; border-bottom: 1px solid var(--t-line); text-align: left; vertical-align: top; }
+.t-table thead th { font-weight: 600; }
+.t-table thead img { width: 64px; height: 64px; margin-bottom: 8px; border-radius: 10px; object-fit: cover; }
+.t-table tbody th { width: 22%; font-weight: 500; color: var(--t-muted); }
+.t-table tr.is-diff td { background: rgba(91, 140, 255, .08); }
+.t-table tr.is-diff th { color: var(--t-ink); }
+.t-table .t-price { font: 700 15px/1.2 var(--t-font); }
+.t-empty { padding: 28px; border: 1px dashed var(--t-line); border-radius: 16px; color: var(--t-muted); text-align: center; }
+
+.t-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-top: 56px; padding: 24px 32px; border-top: 1px solid var(--t-line); font-size: 12px; color: var(--t-muted);
+}
+.t-foot .t-logo { font-size: 18px; color: var(--t-ink); }
+/* полоса «До порівняння» прилипает к низу окна, пока в сравнении есть товары */
+.t-bar {
+  position: sticky; bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 14px;
+  width: max-content; max-width: calc(100% - 24px); margin: 0 auto 12px; padding: 8px 8px 8px 18px;
+  border-radius: 999px; background: #FFFFFF; color: var(--t-bg);
+  box-shadow: 0 20px 40px -14px rgba(0, 0, 0, .7); font-size: 13px; font-weight: 600;
+}
+.t-bar[hidden] { display: none; }
+.t-bar .t-link { color: #5A6170; }
+
+/* «Ампер» на «телефоне» (виртуальная ширина 360) */
+@container tech (max-width: 600px) {
+  .t-head { flex-wrap: wrap; gap: 10px; padding: 10px 16px; }
+  .t-logo { font-size: 20px; }
+  .t-search { flex: 1 0 100%; order: 3; max-width: none; height: 38px; }
+  .t-hero { height: 420px; margin: 16px 16px 0; border-radius: 20px; }
+  .t-hero__wide { display: none; }
+  .t-hero__tall { display: block; }
+  .t-hero::after { background: linear-gradient(0deg, rgba(14, 17, 22, .95) 0%, rgba(14, 17, 22, .6) 45%, transparent 75%); }
+  .t-hero__text { top: auto; right: 20px; bottom: 24px; left: 20px; transform: none; }
+  .t-h1 { font-size: 30px; }
+  .t-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 16px 0; }
+  .t-sec { padding: 36px 16px 0; }
+  .t-h2 { font-size: 22px; }
+  .t-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .t-filters { overflow-x: auto; scrollbar-width: none; }
+  .t-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .t-card { padding: 8px 8px 12px; border-radius: 14px; }
+  .t-card__price { font-size: 16px; }
+  .t-table { min-width: 520px; }
+  .t-foot { flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px 16px; }
+  .t-bar { gap: 10px; padding: 6px 6px 6px 14px; font-size: 12px; }
+}
+
 .niches__note { margin-top: 28px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .niches__note a { text-decoration: underline; text-underline-offset: 2px; }
 

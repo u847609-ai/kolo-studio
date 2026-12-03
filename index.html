@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261204g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205b">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -205,8 +205,8 @@
               <span class="show__name">Салон краси</span>
               <span class="show__get">Послуги, майстри й онлайн-запис</span>
             </button>
-            <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#1E8E5A">
-              <span class="show__name">Магазин техніки <span class="show__soon">Готуємо</span></span>
+            <button class="show__tab" type="button" role="tab" id="tab-tech" aria-controls="site-tech" aria-selected="false" style="--tint:#4A74F0">
+              <span class="show__name">Магазин техніки</span>
               <span class="show__get">Фільтри, порівняння й характеристики</span>
             </button>
           </div>
@@ -243,6 +243,17 @@
               <li>Повідомлення адміністратору про кожне бронювання в Telegram</li>
             </ul>
             <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий сайт">Хочу такий сайт</span></a>
+          </div>
+          <div class="show__info" data-for="site-tech" hidden>
+            <h3 class="show__title">Що отримає ваш магазин</h3>
+            <ul class="show__list">
+              <li>Каталог із фільтрами за категорією й сортуванням за ціною</li>
+              <li>Порівняння товарів за характеристиками в одній таблиці</li>
+              <li>Ціна в розстрочку на кожній картці</li>
+              <li>Вивантаження товарів і залишків з 1С, Excel або від постачальника</li>
+              <li>Повідомлення про нове замовлення у ваш Telegram</li>
+            </ul>
+            <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий магазин">Хочу такий магазин</span></a>
           </div>
 
           <div class="browser" id="browser">
@@ -662,10 +673,76 @@
                 </div>
               </div>
             </div>
+
+            <!-- Мінісайт «Ампер»: магазин техніки, темна тема. Картки й таблицю порівняння малює JS з масиву TECH у main.js. -->
+            <div class="browser__view" id="site-tech" role="tabpanel" aria-labelledby="tab-tech" tabindex="0" data-url="вашатехніка.укр" hidden>
+              <div class="mini amper">
+                <div class="t-head" data-sticky>
+                  <span class="t-logo">ампер<i></i></span>
+                  <span class="t-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Пошук серед 12&nbsp;000 товарів</span>
+                  <span class="t-tools">
+                    <button class="t-icon t-cmp-btn" type="button" data-go-cmp aria-label="Порівняння">⇄<b class="t-badge t-cmp-count">0</b></button>
+                    <span class="t-icon" aria-label="Кошик">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b class="t-badge t-cart-count">0</b>
+                    </span>
+                  </span>
+                </div>
+
+                <div class="t-hero" data-stop="2200">
+                  <img class="t-hero__wide" src="assets/img/tech/hero.webp" width="1280" height="620" loading="lazy" decoding="async" alt="Навушники й смартфон на темному столі">
+                  <img class="t-hero__tall" src="assets/img/tech/hero-m.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+                  <div class="t-hero__text">
+                    <p class="t-kicker">Тиждень аудіо</p>
+                    <p class="t-h1">Мінус 20% на&nbsp;навушники</p>
+                    <p class="t-lead">До неділі або поки є на складі.</p>
+                    <button class="t-btn" type="button" data-go-cat="audio">Дивитися навушники</button>
+                  </div>
+                </div>
+
+                <ul class="t-perks">
+                  <li><b>Доставка завтра</b>по Києву й області</li>
+                  <li><b>Гарантія 2 роки</b>офіційний сервіс</li>
+                  <li><b>Оплата частинами</b>до 12 платежів без переплати</li>
+                  <li><b>Обмін 14 днів</b>без пояснення причин</li>
+                </ul>
+
+                <div class="t-sec t-catalog" data-stop="2400">
+                  <div class="t-row">
+                    <p class="t-h2">Каталог</p>
+                    <span class="t-sort" role="group" aria-label="Сортування">
+                      <button class="t-chip t-chip--ghost is-on" type="button" data-sort="pop">Популярні</button>
+                      <button class="t-chip t-chip--ghost" type="button" data-sort="asc">Дешевші</button>
+                      <button class="t-chip t-chip--ghost" type="button" data-sort="desc">Дорожчі</button>
+                    </span>
+                  </div>
+                  <div class="t-filters" role="group" aria-label="Категорії"></div>
+                  <ul class="t-grid"></ul>
+                </div>
+
+                <div class="t-sec t-cmp" data-stop="2600">
+                  <p class="t-h2">Порівняння</p>
+                  <p class="t-cmp__hint">Позначте ⇄ на двох або трьох товарах. Рядки, де характеристики різні, підсвічені.</p>
+                  <div class="t-cmp__table"></div>
+                </div>
+
+                <div class="t-foot">
+                  <span class="t-logo">ампер<i></i></span>
+                  <span>Київ · щодня з 9:00 до 21:00</span>
+                  <span>© 2026 Ампер. Концепт сайту від Kolo Studio</span>
+                </div>
+
+                <div class="t-bar" hidden>
+                  <span class="t-bar__text"></span>
+                  <button class="t-btn t-btn--sm" type="button" data-go-cmp>Порівняти</button>
+                  <button class="t-link" type="button" data-cmp-clear>Очистити</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <p class="niches__note">Це концепції, а не виконані проєкти. Назви KROI, «Лак» і «Смерека» вигадані. Фото з Wikimedia Commons.
+        <p class="niches__note">Це концепції, а не виконані проєкти. Назви KROI, «Лак», «Смерека», «Ампер» і моделі техніки вигадані. Фото з Wikimedia Commons.
+          Техніка (CC0): wu yi, Daria Nepriakhina, Tyler Mullins, seth schwiet, Ryan Riggins, Michael Mroczek, Alphacolor 13, Crew, Jay Simmons.
           Магазин (CC0): freestocks.org, Pete Bellis, Remy_Loz, Valerie Elash, Isaac Castillejos, Dami Adebayo, Kira Ikonnikova.
           Готель (CC0): Jon Flobrant, Bekah Russom, Ali Inay, Viktoria Hall-Waldhauser, Patrick Tomasso, Anthony Delanoix, Peter Forster, Emily Morter.
           Салон: Kris Atomic, Roman Kraft (CC0),
@@ -1217,6 +1294,6 @@
     </button>
   </div>
 
-  <script src="assets/js/main.js?v=20261204g" defer></script>
+  <script src="assets/js/main.js?v=20261205b" defer></script>
 </body>
 </html>
