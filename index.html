@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolo Studio — сайти та Telegram-боти під ключ</title>
+  <meta name="description" content="Розробляємо сайти й Telegram-ботів під ключ, від дизайну й текстів до запуску. Вартість фіксуємо до початку робіт, ціни від $500.">
+  <meta name="theme-color" content="#FFFBF7">
+  <!-- Черновик: не индексировать. Убрать при публикации на боевом домене. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти до змісту</a>
+
+  <header class="header" id="header">
+    <div class="wrap header__row">
+      <a class="logo" href="./" aria-label="Kolo Studio — на головну">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="4.5"/>
+          <circle cx="25" cy="7" r="4.5" fill="var(--accent)"/>
+        </svg>
+        <span class="logo__word">kolo<span>studio</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Головне меню">
+        <a href="#services">Послуги</a>
+        <a href="#works">Роботи</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#faq">Питання</a>
+      </nav>
+
+      <div class="header__end">
+        <div class="lang" aria-label="Мова сайту">
+          <span aria-current="true">UA</span>
+          <a href="ru/" hreflang="ru">RU</a>
+          <a href="en/" hreflang="en">EN</a>
+        </div>
+        <a class="btn btn--primary btn--sm header__cta" href="#contact"><span class="btn__label" data-text="Обговорити проєкт">Обговорити проєкт</span></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__nav" aria-label="Мобільне меню">
+      <a href="#services">Послуги</a>
+      <a href="#works">Роботи</a>
+      <a href="#process">Як працюємо</a>
+      <a href="#faq">Питання</a>
+    </nav>
+    <a class="btn btn--primary menu__cta" href="#contact"><span class="btn__label" data-text="Обговорити проєкт">Обговорити проєкт</span></a>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="tag" data-enter style="--d:0">
+            <span>Сайти</span><i></i><span>Telegram-боти</span><i></i><span>Підтримка</span>
+          </p>
+          <h1 class="hero__title" data-enter style="--d:1">Сайти та боти, які приводять <em>клієнтів</em></h1>
+          <p class="hero__lead" data-enter style="--d:2">Розробляємо під ключ, від дизайну й текстів до запуску. Вартість фіксуємо до початку робіт, ціни <strong>від&nbsp;$500</strong>.</p>
+          <div class="hero__actions" data-enter style="--d:3">
+            <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Обговорити проєкт">Обговорити проєкт</span></a>
+            <a class="btn btn--ghost" href="#works"><span class="btn__label" data-text="Подивитися роботи">Подивитися роботи</span></a>
+          </div>
+          <ul class="hero__notes" data-enter style="--d:4">
+            <li>Відповідаємо протягом години</li>
+            <li>Без передоплати за бриф</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <a class="showcase" href="https://luxe-apartment.com/" target="_blank" rel="noopener" data-enter style="--d:2">
+            <span class="showcase__badge">Проєкт на вітрині</span>
+            <span class="showcase__bar">
+              <span class="showcase__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="showcase__name">Luxe Apartment</span>
+              <span class="showcase__kind">сайт + Telegram-міні-апп</span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </span>
+            <span class="showcase__shot">
+              <img src="assets/img/luxe-desktop.jpg" width="1440" height="900" alt="Головна сторінка сайту Luxe Apartment з пошуком квартир">
+            </span>
+          </a>
+
+          <div class="chat" data-enter style="--d:4" aria-label="Приклад розмови з ботом запису">
+            <div class="chat__head">
+              <span class="chat__ava" aria-hidden="true">K</span>
+              <span class="chat__who">Бот запису<small>онлайн</small></span>
+            </div>
+            <p class="msg msg--bot" style="--m:0">Добрий день! На яку послугу записати?</p>
+            <p class="msg msg--me" style="--m:1">Манікюр, у суботу</p>
+            <p class="msg msg--bot" style="--m:2">Вільно о 12:00 і 15:30. Обирайте 👇</p>
+            <div class="chips" style="--m:3"><span>12:00</span><span>15:30</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Полоса доверия -->
+    <section class="trust" aria-label="Коротко про нас">
+      <ul class="wrap trust__list">
+        <li><b>3 мови</b><span>Українська, російська й англійська версії на&nbsp;кожному сайті.</span></li>
+        <li><b>від 7 днів</b><span>Стільки займає запуск лендингу, від брифу до робочого сайту.</span></li>
+        <li><b>Фіксована вартість</b><span>Ціну погоджуємо до старту, і в&nbsp;процесі роботи вона не&nbsp;змінюється.</span></li>
+        <li><b>Підтримка</b><span>Після запуску беремо на себе правки, резервні копії й&nbsp;оновлення.</span></li>
+      </ul>
+    </section>
+
+    <!-- 3. Для кого -->
+    <section class="section" id="for-whom">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Для кого</span></p>
+          <h2 class="section__title">Зробимо сайт для <em>вашої справи</em></h2>
+          <p class="section__lead">Оберіть свою сферу, щоб побачити, як може виглядати ваш сайт і які задачі він візьме на себе.</p>
+        </header>
+
+        <ul class="niches" data-reveal>
+          <li class="niche" style="--tint:#FF8A3D">
+            <div class="niche__site">
+              <img src="assets/img/concepts/cafe.webp" width="960" height="640" loading="lazy" alt="Офіціант несе тацю з чотирма чашками кави вздовж барної стійки">
+              <span class="niche__nav"><b>Зерно</b><i></i><i></i><i></i></span>
+              <span class="niche__hero"><strong>Кава й сніданки з&nbsp;8:00</strong><span class="niche__btn">Меню</span></span>
+            </div>
+            <h3 class="niche__name">Кафе й ресторани</h3>
+            <p class="niche__get">Меню з фото, бронь столика й доставка</p>
+          </li>
+          <li class="niche" style="--tint:#FF4F7B">
+            <div class="niche__site">
+              <img src="assets/img/concepts/salon.jpg" width="960" height="720" loading="lazy" alt="Руки зі свіжим нюдовим манікюром на темній тканині">
+              <span class="niche__nav"><b>Лак</b><i></i><i></i><i></i></span>
+              <span class="niche__hero"><strong>Манікюр без черги</strong><span class="niche__btn">Записатися</span></span>
+            </div>
+            <h3 class="niche__name">Клініки й салони</h3>
+            <p class="niche__get">Онлайн-запис і нагадування в Telegram</p>
+          </li>
+          <li class="niche" style="--tint:#3F63FF">
+            <div class="niche__site">
+              <img src="assets/img/concepts/rent.jpg" width="960" height="960" loading="lazy" alt="Відчинене вікно спальні з кованим балконом над ліжком">
+              <span class="niche__nav"><b>Дім на день</b><i></i><i></i><i></i></span>
+              <span class="niche__hero"><strong>Квартири подобово в&nbsp;центрі</strong><span class="niche__btn">Обрати дати</span></span>
+            </div>
+            <h3 class="niche__name">Нерухомість і оренда</h3>
+            <p class="niche__get">Каталог із фільтрами, календар і бронь</p>
+          </li>
+          <li class="niche" style="--tint:#1E8E5A">
+            <div class="niche__site">
+              <img src="assets/img/concepts/shop.jpg" width="960" height="624" loading="lazy" alt="Стос складених вовняних пледів на дерев’яному столі">
+              <span class="niche__nav"><b>Тепло</b><i></i><i></i><i></i></span>
+              <span class="niche__hero"><strong>Пледи й текстиль для дому</strong><span class="niche__btn">До каталогу</span></span>
+            </div>
+            <h3 class="niche__name">Магазини</h3>
+            <p class="niche__get">Каталог, кошик і оплата карткою</p>
+          </li>
+          <li class="niche" style="--tint:#FFC23D;--tint-ink:#101522">
+            <div class="niche__site">
+              <img src="assets/img/concepts/auto.jpg" width="960" height="1438" loading="lazy" alt="Майстер ремонтує підвіску піднятого автомобіля в гаражі">
+              <span class="niche__nav"><b>Гараж&nbsp;12</b><i></i><i></i><i></i></span>
+              <span class="niche__hero"><strong>Ремонт підвіски за&nbsp;1&nbsp;день</strong><span class="niche__btn">Записатися</span></span>
+            </div>
+            <h3 class="niche__name">Послуги: майстри, ремонт, авто</h3>
+            <p class="niche__get">Ціни на послуги й заявка за хвилину</p>
+          </li>
+          <li class="niche" style="--tint:#7B4DFF">
+            <div class="niche__site">
+              <img src="assets/img/concepts/course.jpg" width="960" height="640" loading="lazy" alt="Людина пише в блокноті поруч із ноутбуком">
+              <span class="niche__nav"><b>Почни писати</b><i></i><i></i><i></i></span>
+              <span class="niche__hero"><strong>Онлайн-курс копірайтингу</strong><span class="niche__btn">Програма</span></span>
+            </div>
+            <h3 class="niche__name">Курси й експерти</h3>
+            <p class="niche__get">Програма, оплата й доступ до уроків у боті</p>
+          </li>
+        </ul>
+
+        <p class="niches__note">Це приклади концепцій, а не виконані проєкти. Фото з Wikimedia Commons, автори:
+          <a href="https://commons.wikimedia.org/wiki/File:Serving_coffee_in_a_cafe_during_the_morning_hours_with_a_waiter_carrying_a_tray_of_drinks_for_customers.jpg" rel="noopener" target="_blank">Shixart1985</a> (CC BY 2.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Manikyr.jpg" rel="noopener" target="_blank">Siljeharstad</a> (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Open_bedroom_window_in_Paris.jpg" rel="noopener" target="_blank">John Towner</a> (CC0),
+          <a href="https://commons.wikimedia.org/wiki/File:Kelly_Sikkema_2016-03-09_(Unsplash).jpg" rel="noopener" target="_blank">Kelly Sikkema</a> (CC0),
+          <a href="https://commons.wikimedia.org/wiki/File:Car_mechanic_worker_repairing_suspension_of_lifted_automobile_at_auto_repair_garage_shop.jpg" rel="noopener" target="_blank">Shixart1985</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg" rel="noopener" target="_blank">Shixart1985</a> (CC BY 2.0).</p>
+      </div>
+    </section>
+
+    <!-- 4. Послуги та ціни -->
+    <section class="section section--services" id="services">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Послуги та ціни</span></p>
+          <h2 class="section__title">Що робимо</h2>
+          <p class="section__lead">Указані ціни є стартовими. Точну вартість ми визначаємо після короткої зустрічі, коли розуміємо задачу, і фіксуємо її до початку робіт. Натисніть на послугу, щоб побачити, що входить у вартість.</p>
+        </header>
+
+        <div class="svc" data-reveal>
+          <details class="svc__item">
+            <summary class="svc__row">
+              <span class="svc__name">Лендинг<small>Одна сторінка під послугу чи акцію</small></span>
+              <span class="svc__time">7–10 днів</span>
+              <span class="svc__price"><small>від</small> $500</span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__list">
+                <li>Індивідуальний дизайн без шаблонів</li>
+                <li>Тексти, які пояснюють вашу пропозицію</li>
+                <li>Форма заявки з відправкою у ваш Telegram</li>
+                <li>Адаптація під телефони й планшети</li>
+                <li>Базове SEO й підключення Google Analytics</li>
+                <li>Допоможемо з доменом і хостингом</li>
+                <li>2 тижні безкоштовних правок після запуску</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу так">Хочу так</span></a>
+            </div>
+          </details>
+
+          <details class="svc__item">
+            <summary class="svc__row">
+              <span class="svc__name">Сайт компанії<small>До 8 сторінок, 3 мови, SEO-основа</small></span>
+              <span class="svc__time">3–4 тижні</span>
+              <span class="svc__price"><small>від</small> $1&nbsp;200</span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__list">
+                <li>До 8 сторінок: послуги, ціни, про вас, контакти</li>
+                <li>Українська, російська й англійська</li>
+                <li>SEO-основа: заголовки, опис, розмітка, карта сайту</li>
+                <li>Адмінка, щоб міняти тексти й фото самому</li>
+                <li>Форми й кнопки Telegram, WhatsApp</li>
+                <li>Google Maps і профіль компанії в Google</li>
+                <li>Навчання роботі з адмінкою за 30 хвилин</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу так">Хочу так</span></a>
+            </div>
+          </details>
+
+          <details class="svc__item">
+            <summary class="svc__row">
+              <span class="svc__name">Каталог / інтернет-магазин<small>Товари, фільтри, кошик, оплата</small></span>
+              <span class="svc__time">5–7 тижнів</span>
+              <span class="svc__price"><small>від</small> $2&nbsp;500</span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__list">
+                <li>Каталог із фільтрами й пошуком</li>
+                <li>Кошик і оплата карткою</li>
+                <li>Доставка: вибір відділення Нової пошти</li>
+                <li>Товари з Excel, вашого обліку чи від постачальника</li>
+                <li>Замовлення приходять вам у Telegram</li>
+                <li>Адмінка для товарів, цін і залишків</li>
+                <li>SEO для категорій і товарів</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу так">Хочу так</span></a>
+            </div>
+          </details>
+
+          <details class="svc__item">
+            <summary class="svc__row">
+              <span class="svc__name">Telegram-бот<small>Запис, заявки, відповіді на питання</small></span>
+              <span class="svc__time">1–2 тижні</span>
+              <span class="svc__price"><small>від</small> $400</span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__list">
+                <li>Запис на вільний час, заявки або відповіді на часті питання</li>
+                <li>Кнопки замість довгого листування</li>
+                <li>Нагадування клієнтам перед візитом</li>
+                <li>Нові заявки надходять вам або менеджеру в Telegram</li>
+                <li>Усі заявки в Google-таблиці</li>
+                <li>Сценарій і тексти пишемо ми</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу так">Хочу так</span></a>
+            </div>
+          </details>
+
+          <details class="svc__item svc__item--hot">
+            <summary class="svc__row">
+              <span class="svc__name">Сайт + бот <em class="svc__hot">Найпопулярніше</em><small>Заявки й бронь із сайту одразу в бот</small></span>
+              <span class="svc__time">4–5 тижнів</span>
+              <span class="svc__price"><small>від</small> $1&nbsp;500</span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__list">
+                <li>Сайт компанії або лендинг</li>
+                <li>Telegram-бот, пов’язаний із сайтом</li>
+                <li>Заявки й бронювання із сайту надходять одразу в бот</li>
+                <li>Підтвердження й нагадування клієнтам</li>
+                <li>Один стиль для сайту й бота</li>
+                <li>Усі заявки в одному місці</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу так">Хочу так</span></a>
+            </div>
+          </details>
+
+          <details class="svc__item">
+            <summary class="svc__row">
+              <span class="svc__name">Підтримка<small>Хостинг, правки, копії, оновлення</small></span>
+              <span class="svc__time">щомісяця</span>
+              <span class="svc__price"><small>від</small> $50<small>/міс</small></span>
+              <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__list">
+                <li>Стежимо за хостингом і доменом, продовжуємо вчасно</li>
+                <li>Резервні копії щотижня</li>
+                <li>Оновлення й захист від зламу</li>
+                <li>До 2 годин правок щомісяця</li>
+                <li>Відповідь протягом робочого дня</li>
+                <li>Без річного контракту, призупинити можна будь-коли</li>
+              </ul>
+              <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу так">Хочу так</span></a>
+            </div>
+          </details>
+        </div>
+
+        <div class="svc__help" data-reveal>
+          <p><b>Не впевнені, який формат обрати?</b> Розкажіть про ваш бізнес, і протягом 15&nbsp;хвилин ми порадимо, з чого почати. Якщо задачу можна вирішити простішим варіантом, ми про це скажемо.</p>
+          <a class="btn btn--ghost" href="#contact"><span class="btn__label" data-text="Отримати консультацію">Отримати консультацію</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Живий демо-бот -->
+    <section class="section section--demo" id="demo">
+      <div class="demo__bg" aria-hidden="true"></div>
+      <div class="wrap demo">
+        <div class="demo__text" data-reveal>
+          <p class="tag"><span>Демо-бот</span></p>
+          <h2 class="section__title">Спробуйте <em>самі</em></h2>
+          <p class="section__lead">Це демонстрація бота для запису в салон краси. Натискайте кнопки на екрані телефона, і бот відповідатиме так само, як у&nbsp;Telegram.</p>
+          <ul class="demo__can">
+            <li><b>Запис на вільний час</b>без дзвінків і листування</li>
+            <li><b>Відповіді на часті питання</b>ціни, адреса, години роботи</li>
+            <li><b>Заявки адміністратору</b>одразу в Telegram</li>
+            <li><b>Нагадування й оплата</b>клієнт не забуде про візит</li>
+          </ul>
+          <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такого бота">Хочу такого бота</span></a>
+        </div>
+
+        <div class="demo__visual" data-reveal>
+          <div class="phone">
+            <div class="phone__head">
+              <span class="chat__ava" aria-hidden="true">Л</span>
+              <span class="chat__who">Салон «Лак»<small>бот · онлайн</small></span>
+            </div>
+            <div class="phone__feed" id="bot-feed" role="log" aria-live="polite" aria-label="Розмова з демо-ботом"></div>
+            <div class="phone__keys" id="bot-keys" aria-label="Варіанти відповіді"></div>
+          </div>
+          <div class="notice" id="bot-notice" hidden>
+            <span class="notice__title">Адміністратору в Telegram</span>
+            <span class="notice__text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Сучасний сайт -->
+    <section class="section" id="modern">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Сучасний сайт</span></p>
+          <h2 class="section__title">Сучасний вигляд, який <em>працює</em> на вас</h2>
+          <p class="section__lead">Сучасний сайт відрізняється не лише гарною картинкою. Він швидко відкривається, зручний на телефоні, і відвідувач з першого екрана розуміє, що ви пропонуєте. Цей сайт зроблено за тими самими принципами: наведіть курсор на кнопки й картки, щоб побачити анімації.</p>
+        </header>
+
+        <ul class="feats" data-reveal>
+          <li class="feat">
+            <div class="feat__pic feat__pic--design" aria-hidden="true">
+              <span class="sw" style="--c:#FF6A3D"></span><span class="sw" style="--c:#FF3F8E"></span><span class="sw" style="--c:#3F63FF"></span><span class="sw" style="--c:#101522"></span>
+              <b class="aa">Aa</b>
+            </div>
+            <h3 class="feat__title">Унікальний дизайн</h3>
+            <p class="feat__text">Розробляємо дизайн під ваш бізнес і ваших клієнтів. Без готових шаблонів, які вже бачили на сотнях інших сайтів.</p>
+          </li>
+          <li class="feat">
+            <div class="feat__pic feat__pic--motion">
+              <a class="btn btn--primary btn--sm" href="#modern" tabindex="-1"><span class="btn__label" data-text="Ось так">Наведіть на мене</span></a>
+            </div>
+            <h3 class="feat__title">Анімації в міру</h3>
+            <p class="feat__text">Кнопки й картки м’яко реагують на курсор, блоки плавно з’являються під час прокрутки. Анімація допомагає, а не відволікає.</p>
+          </li>
+          <li class="feat">
+            <div class="feat__pic feat__pic--speed" aria-hidden="true">
+              <span class="ring"><b>90+</b><small>PageSpeed</small></span>
+            </div>
+            <h3 class="feat__title">Швидке завантаження</h3>
+            <p class="feat__text">Стискаємо зображення й не підключаємо зайвого. Перед здачею перевіряємо швидкість у Google PageSpeed, наша ціль від 90 балів.</p>
+          </li>
+          <li class="feat">
+            <div class="feat__pic feat__pic--mobile" aria-hidden="true">
+              <span class="mini-phone"><i></i><i></i><i></i></span>
+              <span class="mini-phone mini-phone--sm"><i></i><i></i></span>
+            </div>
+            <h3 class="feat__title">Зручно з телефона</h3>
+            <p class="feat__text">Більшість відвідувачів приходить зі смартфона. Тому кожен блок ми перевіряємо на екранах від 320&nbsp;px до великих моніторів.</p>
+          </li>
+          <li class="feat">
+            <div class="feat__pic feat__pic--seo" aria-hidden="true">
+              <span class="serp"><small>vash-biznes.com.ua</small><b>Манікюр у центрі Києва</b><span>Онлайн-запис 24/7. Вільні години сьогодні…</span></span>
+            </div>
+            <h3 class="feat__title">Готовий до Google</h3>
+            <p class="feat__text">Заголовки, описи, розмітка й карта сайту налаштовані з першого дня, щоб пошуковики швидше знайшли ваші сторінки.</p>
+          </li>
+          <li class="feat">
+            <div class="feat__pic feat__pic--lang" aria-hidden="true">
+              <span class="chip-lang is-on">UA</span><span class="chip-lang">RU</span><span class="chip-lang">EN</span>
+            </div>
+            <h3 class="feat__title">Три мови</h3>
+            <p class="feat__text">Українська, російська й англійська версії з правильними налаштуваннями для пошуку, щоб кожна мова знаходилася в Google окремо.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Роботи -->
+    <section class="section section--works" id="works">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Роботи</span></p>
+          <h2 class="section__title">Що вже <em>зробили</em></h2>
+          <p class="section__lead">Проєкти, які вже працюють для клієнтів. На дзвінку покажемо їх детальніше й розповімо, як вони влаштовані.</p>
+        </header>
+
+        <div class="works" data-reveal>
+          <a class="work" href="https://luxe-apartment.com/" target="_blank" rel="noopener">
+            <span class="work__pic work__pic--site">
+              <img class="work__desk" src="assets/img/luxe-desktop.jpg" width="1440" height="900" loading="lazy" alt="Головна сторінка сайту Luxe Apartment">
+              <img class="work__mob" src="assets/img/luxe-mobile.jpg" width="390" height="844" loading="lazy" alt="Мобільна версія сайту Luxe Apartment">
+            </span>
+            <span class="work__body">
+              <span class="work__kind">Сайт + Telegram-міні-апп</span>
+              <span class="work__title">Luxe Apartment</span>
+              <span class="work__text">Подобова оренда квартир у Києві. Каталог із 70 квартир, пошук за датами й бронювання через Telegram.</span>
+              <span class="btn btn--ghost btn--sm"><span class="btn__label" data-text="Дивитися сайт">Дивитися сайт</span></span>
+            </span>
+          </a>
+
+          <article class="work">
+            <span class="work__pic work__pic--bot" aria-hidden="true">
+              <span class="bot-card">
+                <span class="chat__head"><span class="chat__ava">І</span><span class="chat__who">Помічник ІКСТ<small>бот · онлайн</small></span></span>
+                <span class="msg msg--bot">Вітаю! Я бот-помічник програми ІКСТ. Підкажу, як влаштоване навчання і з чого почати.</span>
+                <span class="msg msg--me">Скільки триває навчання?</span>
+                <span class="msg msg--bot">Розповім коротко і, якщо захочете, з’єднаю з координаторкою.</span>
+                <span class="chips"><span>Про програму</span><span>Поговорити з людиною</span></span>
+              </span>
+              <span class="lead-card"><b>Нова заявка</b>Готовий до розмови · формат онлайн</span>
+            </span>
+            <span class="work__body">
+              <span class="work__kind">Telegram-бот з ШІ</span>
+              <span class="work__title">Бот навчальної програми ІКСТ</span>
+              <span class="work__text">Автоворонка для курсу. Бот веде людину кнопками, на вільні запитання відповідає за допомогою ШІ, а готові заявки передає координаторці з усією історією розмови.</span>
+              <span class="work__note">Демо покажемо на дзвінку</span>
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Як працюємо -->
+    <section class="section section--process" id="process">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Як працюємо</span></p>
+          <h2 class="section__title">Що означає <em>«під ключ»</em></h2>
+          <p class="section__lead">Усі технічні питання ми беремо на себе. Ось як проходить робота, від першої розмови до життя сайту після запуску, і що на кожному кроці потрібно від вас.</p>
+        </header>
+
+        <ol class="steps" data-reveal>
+          <li class="step">
+            <span class="step__num">1</span>
+            <h3 class="step__title">Знайомство</h3>
+            <p class="step__text">Дзвінок або листування на 15–20 хвилин. Обговорюємо ваш бізнес, клієнтів і задачу сайту. Якщо сайт не найкращий інструмент для вашої задачі, ми про це скажемо.</p>
+            <p class="step__you"><b>Від вас:</b> розповісти про бізнес і показати сайти, які подобаються.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">2</span>
+            <h3 class="step__title">Пропозиція й ціна</h3>
+            <p class="step__text">Протягом доби надсилаємо структуру сайту, вартість і терміни. Після погодження ціна фіксується й більше не змінюється.</p>
+            <p class="step__you"><b>Від вас:</b> погодити пропозицію.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">3</span>
+            <h3 class="step__title">Дизайн</h3>
+            <p class="step__text">Спочатку показуємо перший екран, щоб узгодити стиль, кольори й шрифти. Потім робимо решту сторінок. Дві хвилі правок входять у вартість.</p>
+            <p class="step__you"><b>Від вас:</b> відгук на дизайн.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">4</span>
+            <h3 class="step__title">Розробка й наповнення</h3>
+            <p class="step__text">Верстаємо сайт, пишемо тексти, підбираємо фото, підключаємо форми, Telegram і аналітику. Прогрес ви бачите за робочим посиланням.</p>
+            <p class="step__you"><b>Від вас:</b> ваші фото, ціни й контакти, якщо вони є.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">5</span>
+            <h3 class="step__title">Запуск</h3>
+            <p class="step__text">Радимо надійний хостинг і домен, оформлюємо їх на вас, підключаємо захищене з’єднання (SSL) і додаємо сайт у Google. Перевіряємо роботу на телефонах і комп’ютерах.</p>
+            <p class="step__you"><b>Від вас:</b> оплатити домен і хостинг напряму провайдеру.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">6</span>
+            <h3 class="step__title">Навчання й підтримка</h3>
+            <p class="step__text">Показуємо, як змінювати тексти, фото й ціни, і залишаємо коротку інструкцію. Два тижні правок безкоштовні. Далі можна підключити підтримку або звертатися разово.</p>
+            <p class="step__you"><b>Від вас:</b> нічого, ми на зв’язку.</p>
+          </li>
+        </ol>
+
+        <div class="incl" data-reveal>
+          <div class="incl__col">
+            <h3 class="incl__title">Входить у вартість</h3>
+            <ul class="incl__list incl__list--yes">
+              <li>Дизайн і дві хвилі правок</li>
+              <li>Верстка під телефони й комп’ютери</li>
+              <li>Тексти й підбір фото</li>
+              <li>Форми, кнопки месенджерів і аналітика</li>
+              <li>Налаштування хостингу, домену й SSL</li>
+              <li>Базове SEO й додавання сайту в Google</li>
+              <li>Навчання роботі з сайтом</li>
+              <li>2 тижні безкоштовних правок після запуску</li>
+            </ul>
+          </div>
+          <div class="incl__col">
+            <h3 class="incl__title">Оплачується окремо</h3>
+            <ul class="incl__list">
+              <li>Домен, зазвичай $10–20 на рік</li>
+              <li>Хостинг, зазвичай $3–10 на місяць</li>
+              <li>Реклама в Google чи Instagram, за бажанням</li>
+              <li>Професійна фотозйомка, за потреби</li>
+            </ul>
+            <p class="incl__note">Домен і хостинг оформлюються на вас і оплачуються напряму провайдеру. Так сайт завжди залишається вашою власністю.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Чому ми -->
+    <section class="section section--why" id="why">
+      <div class="wrap why">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Чому ми</span></p>
+          <h2 class="section__title">Працюємо <em>прозоро</em></h2>
+          <p class="section__lead">Ми розуміємо, що замовити сайт уперше непросто. Тому заздалегідь домовляємося про ціну, терміни й те, що буде після запуску.</p>
+        </header>
+        <ul class="whys" data-reveal>
+          <li class="why__item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 7.5c0-1.9 2.2-3 5-3s5 1.1 5 3-2.2 2.6-5 3-5 1.1-5 3 2.2 3 5 3 5-1.1 5-3"/></svg>
+            <h3>Фіксована вартість</h3>
+            <p>Ціну погоджуємо до старту. Додаткові роботи можливі лише за вашою згодою й окремою домовленістю.</p>
+          </li>
+          <li class="why__item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M16 6l3 3M14 8l2 2"/></svg>
+            <h3>Сайт належить вам</h3>
+            <p>Домен, хостинг і всі доступи оформлюємо на вас. Ви не залежите від нас і можете змінити підрядника будь-коли.</p>
+          </li>
+          <li class="why__item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            <h3>Одна людина на зв’язку</h3>
+            <p>Від першої розмови до запуску з вами спілкується одна людина, яка знає ваш проєкт і відповідає за результат.</p>
+          </li>
+          <li class="why__item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+            <h3>Підтримка після запуску</h3>
+            <p>Правки, резервні копії й оновлення. Сайт не залишиться без нагляду, а ви без відповіді на запитання.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. Питання й відповіді -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <header class="section__head" data-reveal>
+          <p class="tag"><span>Питання</span></p>
+          <h2 class="section__title">Вперше робите <em>сайт?</em></h2>
+          <p class="section__lead">Тут відповіді на питання, які найчастіше ставлять перед замовленням. Якщо вашого питання немає, напишіть нам.</p>
+        </header>
+
+        <div class="faq" data-reveal>
+          <details class="faq__item" open>
+            <summary>Скільки коштує сайт і з чого складається ціна?</summary>
+            <div class="faq__a"><p>Ціна залежить від кількості сторінок, мов і функцій. Лендинг коштує від $500, сайт компанії від $1&nbsp;200, інтернет-магазин від $2&nbsp;500. У вартість входять дизайн, розробка, тексти, налаштування й навчання. Окремо ви сплачуєте лише домен і хостинг, напряму провайдеру. Точну суму ми фіксуємо до початку робіт.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Скільки часу займе розробка?</summary>
+            <div class="faq__a"><p>Лендинг запускаємо за 7–10 днів, сайт компанії за 3–4 тижні, магазин за 5–7 тижнів. Найчастіше терміни зсуваються через матеріали: тексти, фото, ціни. Тому список потрібного ми надсилаємо одразу після погодження пропозиції.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Що таке домен і хостинг і хто їх налаштує?</summary>
+            <div class="faq__a"><p>Домен є адресою сайту, наприклад vash-biznes.com.ua. Хостинг є сервером, на якому сайт зберігається й працює. Ми порадимо надійного провайдера, оформимо обидва на вас і все налаштуємо. Зазвичай домен коштує $10–20 на рік, а хостинг $3–10 на місяць.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Що буде після запуску?</summary>
+            <div class="faq__a"><p>Ми перевіряємо сайт на різних пристроях, підключаємо Google й аналітику та навчаємо вас ним користуватися. Протягом двох тижнів правки безкоштовні. Далі ви можете вести сайт самостійно, звертатися до нас разово або підключити підтримку від $50 на місяць.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Чи зможу я сам змінювати тексти, фото й ціни?</summary>
+            <div class="faq__a"><p>Так. Ми підключаємо зручну адмінку, проводимо навчання на 30 хвилин і залишаємо коротку інструкцію. Якщо не хочете цим займатися, оновлення можемо взяти на себе.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Хто додаватиме товари й змінюватиме ціни в магазині?</summary>
+            <div class="faq__a"><p>Є три варіанти: ви самі через адмінку, наш спеціаліст у межах підтримки або автоматичне завантаження з Excel, вашої облікової системи чи від постачальника. На знайомстві підкажемо, що зручніше саме для вас.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Як люди знайдуть мій сайт?</summary>
+            <div class="faq__a"><p>Ми налаштовуємо базове SEO, додаємо сайт у Google і допомагаємо з профілем компанії в Google Maps. Це основа, з якою сайт з’являється в пошуку. Для швидшого результату можна підключити рекламу в Google, її ми налаштовуємо окремо.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Навіщо бот, якщо є сайт?</summary>
+            <div class="faq__a"><p>Сайт розповідає про вас, а бот працює з клієнтом у месенджері: записує, нагадує, відповідає на типові запитання й передає заявки вам. Багатьом людям зручніше написати в Telegram, ніж заповнювати форму.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Як приймати заявки й оплату?</summary>
+            <div class="faq__a"><p>Заявки з форм приходять вам у Telegram. Для оплати онлайн підключаємо платіжний сервіс, наприклад LiqPay, WayForPay чи monobank. Гроші надходять безпосередньо на ваш рахунок.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Заявка (тёмный блок) -->
+    <section class="section section--contact" id="contact" data-palette="night">
+      <div class="contact__bg" aria-hidden="true"></div>
+      <div class="wrap contact">
+        <div class="contact__text" data-reveal>
+          <p class="tag"><span>Заявка</span></p>
+          <h2 class="section__title">Розкажіть про ваш <em>проєкт</em></h2>
+          <p class="section__lead">Відповімо протягом години в робочий час і запропонуємо, з чого почати. Якщо зручніше написати в месенджер, оберіть Telegram або WhatsApp.</p>
+          <!-- TODO: настоящие ссылки на Telegram и WhatsApp владельца (пока ведут к форме) -->
+          <div class="contact__msgr">
+            <a class="btn btn--primary" href="#contact-form"><span class="btn__label" data-text="Telegram">Telegram</span></a>
+            <a class="btn btn--ghost" href="#contact-form"><span class="btn__label" data-text="WhatsApp">WhatsApp</span></a>
+          </div>
+        </div>
+
+        <!-- TODO: при публикации отправлять заявку в Telegram владельцу (сейчас только показывает «Дякуємо») -->
+        <form class="form" id="contact-form" data-reveal novalidate>
+          <div class="form__row">
+            <label class="field"><span>Ім’я</span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span>Telegram або телефон</span><input name="contact" autocomplete="tel" required></label>
+          </div>
+          <fieldset class="field">
+            <legend>Що потрібно</legend>
+            <div class="pick">
+              <label><input type="checkbox" name="need" value="Лендинг"><span>Лендинг</span></label>
+              <label><input type="checkbox" name="need" value="Сайт"><span>Сайт</span></label>
+              <label><input type="checkbox" name="need" value="Магазин"><span>Магазин</span></label>
+              <label><input type="checkbox" name="need" value="Бот"><span>Бот</span></label>
+              <label><input type="checkbox" name="need" value="Сайт + бот"><span>Сайт + бот</span></label>
+              <label><input type="checkbox" name="need" value="Не знаю"><span>Ще не знаю</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Бюджет</legend>
+            <div class="pick">
+              <label><input type="radio" name="budget" value="до $500"><span>до $500</span></label>
+              <label><input type="radio" name="budget" value="$500–1500"><span>$500–1&nbsp;500</span></label>
+              <label><input type="radio" name="budget" value="$1500+"><span>$1&nbsp;500+</span></label>
+              <label><input type="radio" name="budget" value="не знаю"><span>Ще не знаю</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><span>Коротко про вашу справу</span><textarea name="about" rows="3" placeholder="Наприклад: салон манікюру в Києві, хочемо онлайн-запис"></textarea></label>
+          <p class="form__err" id="form-err" hidden>Вкажіть, будь ласка, ім’я та контакт, щоб ми могли відповісти.</p>
+          <button class="btn btn--primary form__send" type="submit"><span class="btn__label" data-text="Надіслати заявку">Надіслати заявку</span></button>
+          <p class="form__fine">Дані потрібні лише для відповіді на заявку й нікому не передаються.</p>
+          <div class="form__done" id="form-done" hidden>
+            <b>Дякуємо, заявку отримано.</b>
+            <span>Ми напишемо вам сьогодні.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-palette="night">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="logo" href="./" aria-label="Kolo Studio — на головну">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="4.5"/>
+            <circle cx="25" cy="7" r="4.5" fill="var(--accent)"/>
+          </svg>
+          <span class="logo__word">kolo<span>studio</span></span>
+        </a>
+        <p class="footer__line">Сайти й Telegram-боти для бізнесу. Від першої розмови до підтримки після запуску.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в підвалі">
+        <a href="#services">Послуги</a>
+        <a href="#works">Роботи</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#faq">Питання</a>
+        <a href="#contact">Заявка</a>
+      </nav>
+      <div class="footer__end">
+        <div class="lang" aria-label="Мова сайту">
+          <span aria-current="true">UA</span>
+          <a href="ru/" hreflang="ru">RU</a>
+          <a href="en/" hreflang="en">EN</a>
+        </div>
+        <p class="footer__copy">© 2026 Kolo Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Плавающая кнопка: появляется после первого экрана, прячется у блока заявки -->
+  <div class="float" id="float">
+    <div class="float__menu" id="float-menu" hidden>
+      <!-- TODO: настоящие ссылки на Telegram и WhatsApp -->
+      <a href="#contact-form">Telegram</a>
+      <a href="#contact-form">WhatsApp</a>
+      <a href="#contact-form">Заповнити форму</a>
+    </div>
+    <button class="float__btn" type="button" aria-expanded="false" aria-controls="float-menu">
+      <span class="float__ava" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="25" cy="7" r="4.5" fill="#FF4F7B"/></svg>
+      </span>
+      <span>Напишіть нам</span>
+    </button>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
