@@ -105,25 +105,30 @@
   }
 })();
 
-// Примеры по нишам (блок 3): мини-сайт в окне браузера. Зум под ширину окна, автопрокрутка с остановками,
-// фильтры, обране, кошик. Прокручивается только окно, страница не двигается.
+// Примеры по нишам (блок 3): мини-сайты в одном окне браузера, вкладки переключают панели.
+// Зум под ширину окна, автопрокрутка с остановками у видимой панели, интерактив каждого мини-сайта.
+// Прокручивается только окно, страница не двигается.
 (() => {
   const box = document.getElementById('browser');
   if (!box) return;
-  const view = box.querySelector('.browser__view');
-  const site = view.querySelector('.kroi');
-  const head = site.querySelector('.k-head');
+  const views = [...box.querySelectorAll('.browser__view')];
+  const tabs = [...document.querySelectorAll('.show__tab[aria-controls]')];
+  const infos = [...document.querySelectorAll('.show__info[data-for]')];
+  const url = box.querySelector('.browser__url');
   const playBtn = box.querySelector('.browser__play');
   const bar = box.querySelector('.browser__progress i');
   const toast = box.querySelector('.browser__toast');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // текущая панель: окно, мини-сайт в нём и его липкая шапка (от неё считаются остановки)
+  let view = views[0], site = view.firstElementChild, head = site.querySelector('[data-sticky]');
 
-  // Мини-сайт свёрстан под 960 px (или 360, если окно уже 640) и масштабируется под окно.
+  // Мини-сайты свёрстаны под 960 px (или 360, если окно уже 640) и масштабируются под окно.
+  // Ширину берём у самого окна (box): у скрытых панелей она 0.
   const fit = () => {
-    const w = view.clientWidth;
+    const w = box.clientWidth;
     const narrow = w < 640;
     box.classList.toggle('is-narrow', narrow);
-    site.style.zoom = w / (narrow ? 360 : 960);
+    views.forEach((v) => { v.firstElementChild.style.zoom = w / (narrow ? 360 : 960); });
     stops = null;   // позиции остановок пересчитать
   };
 
@@ -131,7 +136,7 @@
     const max = view.scrollHeight - view.clientHeight;
     bar.style.setProperty('--p', max > 0 ? (view.scrollTop / max).toFixed(4) : 0);
   };
-  view.addEventListener('scroll', progress, { passive: true });
+  views.forEach((v) => v.addEventListener('scroll', () => { if (v === view) progress(); }, { passive: true }));
 
   // ---- Автопрокрутка: едет вниз, у каждого [data-stop] стоит data-stop мс, в конце возвращается наверх.
   // Стоит, пока есть хоть одна причина: блок не на экране, курсор над окном, человек листает сам, пауза кнопкой.
@@ -183,6 +188,32 @@
   };
   const pause = (r) => { reasons.add(r); sync(); };
   const play = (r) => { reasons.delete(r); sync(); };
+  // Колесо, касание, клавиатура, переход по кнопке внутри мини-сайта: человек листает сам. Продолжаем через 6 с тишины.
+  let idleT = 0;
+  const own = () => { pause('user'); clearTimeout(idleT); idleT = setTimeout(() => play('user'), 6000); };
+
+  // Плавно прокрутить окно к элементу мини-сайта (под липкую шапку).
+  const scrollToEl = (el) => {
+    own();
+    const y = el.getBoundingClientRect().top - site.getBoundingClientRect().top - head.getBoundingClientRect().height;
+    view.scrollTo({ top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth' });
+  };
+
+  // Вкладки ниш: своя панель, свой адрес в строке, свой список «Що отримає…» под окном.
+  const activate = (tab) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    views.forEach((v) => { v.hidden = v.id !== tab.getAttribute('aria-controls'); });
+    view = views.find((v) => !v.hidden);
+    site = view.firstElementChild;
+    head = site.querySelector('[data-sticky]');
+    infos.forEach((i) => { i.hidden = i.dataset.for !== view.id; });
+    url.textContent = view.dataset.url;
+    view.scrollTop = 0;
+    pos = 0; next = 0; stops = null; atEnd = false;
+    holdUntil = performance.now() + 1500;
+    progress();
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => { if (t.getAttribute('aria-selected') !== 'true') activate(t); }));
 
   if (calm) {
     reasons.add('calm');      // «уменьшить движение» в системе: без автопрокрутки, человек листает сам
@@ -193,30 +224,30 @@
       else pause('manual');
     });
 
-    let leaveT = 0, idleT = 0;
-    view.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      clearTimeout(leaveT); pause('hover');
+    let leaveT = 0;
+    views.forEach((v) => {
+      v.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(leaveT); pause('hover');
+      });
+      v.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        leaveT = setTimeout(() => play('hover'), 1200);
+      });
+      ['wheel', 'touchstart', 'keydown'].forEach((ev) => v.addEventListener(ev, own, { passive: true }));
     });
-    view.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      leaveT = setTimeout(() => play('hover'), 1200);
-    });
-    // Колесо, касание, клавиатура: человек листает сам. Продолжаем через 6 с тишины.
-    const own = () => { pause('user'); clearTimeout(idleT); idleT = setTimeout(() => play('user'), 6000); };
-    ['wheel', 'touchstart', 'keydown'].forEach((ev) => view.addEventListener(ev, own, { passive: true }));
     document.addEventListener('visibilitychange', () => (document.hidden ? pause('hidden') : play('hidden')));
   }
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => (e.isIntersecting ? play('offscreen') : pause('offscreen')), { threshold: .35 }).observe(box);
-    // Шрифт мини-сайта нужен только здесь: грузим, когда блок рядом.
+    // Шрифты мини-сайтов (KROI — Cormorant Garamond, «Лак» — Nunito) нужны только здесь: грузим, когда блок рядом.
     const fio = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       fio.disconnect();
       const l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@600;800&display=swap';
       document.head.append(l);
       document.fonts.ready.then(() => { stops = null; });
     }, { rootMargin: '800px 0px' });
@@ -224,19 +255,7 @@
   }
 
   fit();
-  new ResizeObserver(fit).observe(view);
-
-  // ---- Магазин: фильтры, обране, быстрое добавление в кошик.
-  const bag = site.querySelector('.k-bag');
-  const count = bag.querySelector('.k-count');
-  const panel = site.querySelector('.k-cart');
-  const list = panel.querySelector('.k-cart__list');
-  const empty = panel.querySelector('.k-cart__empty');
-  const sum = panel.querySelector('.k-cart__sum');
-  const go = panel.querySelector('.k-cart__go');
-  const note = panel.querySelector('.k-cart__note');
-  const cart = [];
-  const money = (n) => `${n.toLocaleString('uk-UA').replace(/\s/g, ' ')} ₴`;
+  new ResizeObserver(fit).observe(box);
 
   let toastT = 0;
   const say = (text) => {
@@ -245,6 +264,19 @@
     clearTimeout(toastT);
     toastT = setTimeout(() => toast.classList.remove('is-on'), 2400);
   };
+  const money = (n) => `${n.toLocaleString('uk-UA').replace(/\s/g, ' ')} ₴`;
+
+  // ---- Магазин KROI: фильтры, обране, быстрое добавление в кошик.
+  const shop = box.querySelector('.kroi');
+  const bag = shop.querySelector('.k-bag');
+  const count = bag.querySelector('.k-count');
+  const panel = shop.querySelector('.k-cart');
+  const list = panel.querySelector('.k-cart__list');
+  const empty = panel.querySelector('.k-cart__empty');
+  const sum = panel.querySelector('.k-cart__sum');
+  const go = panel.querySelector('.k-cart__go');
+  const note = panel.querySelector('.k-cart__note');
+  const cart = [];
 
   const renderCart = () => {
     count.textContent = cart.length;
@@ -269,18 +301,18 @@
     bag.setAttribute('aria-expanded', String(open));
     if (open) pause('cart'); else play('cart');
   };
-  const closeCards = (except) => site.querySelectorAll('.k-card.is-open').forEach((c) => {
+  const closeCards = (except) => shop.querySelectorAll('.k-card.is-open').forEach((c) => {
     if (c === except) return;
     c.classList.remove('is-open');
     c.querySelector('.k-plus').setAttribute('aria-expanded', 'false');
   });
 
-  site.addEventListener('click', (e) => {
+  shop.addEventListener('click', (e) => {
     const t = e.target;
     const chip = t.closest('.k-chip');
     if (chip) {
-      site.querySelectorAll('.k-chip').forEach((c) => c.classList.toggle('is-on', c === chip));
-      site.querySelectorAll('.k-card').forEach((c) => { c.hidden = chip.dataset.f !== 'all' && c.dataset.cat !== chip.dataset.f; });
+      shop.querySelectorAll('.k-chip').forEach((c) => c.classList.toggle('is-on', c === chip));
+      shop.querySelectorAll('.k-card').forEach((c) => { c.hidden = chip.dataset.f !== 'all' && c.dataset.cat !== chip.dataset.f; });
       stops = null;
       return;
     }
@@ -316,10 +348,102 @@
     if (!t.closest('.k-cart')) setCart(false);
     if (!t.closest('.k-card')) closeCards();
   });
-  site.addEventListener('keydown', (e) => {
+  shop.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!panel.hidden) { setCart(false); bag.focus(); }
     closeCards();
+  });
+
+  // ---- Салон «Лак»: онлайн-запис (послуга → майстер → день → час). Кнопки «Записатися» ведуть до запису.
+  const salon = box.querySelector('.lak');
+  const book = salon.querySelector('.l-book');
+  const bookForm = salon.querySelector('.l-form');
+  const bookDone = salon.querySelector('.l-done');
+  const daysEl = salon.querySelector('.l-days');
+  const timesEl = salon.querySelector('.l-times');
+  const sumEl = salon.querySelector('.l-sum__text');
+  const confirmBtn = salon.querySelector('.l-confirm');
+  const TIMES = ['10:00', '11:30', '13:00', '14:30', '16:00', '18:00'];
+  const pick = { master: 'будь-який майстер' };
+
+  // 7 днів від сьогодні: справжні дати, щоб запис виглядав живим
+  const today = new Date();
+  for (let i = 0; i < 7; i += 1) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const b = document.createElement('button');
+    const small = document.createElement('small');
+    const num = document.createElement('b');
+    b.type = 'button';
+    b.className = 'l-opt l-day';
+    b.dataset.g = 'day';
+    b.dataset.i = i;
+    b.dataset.v = ['сьогодні', 'завтра'][i] || d.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
+    small.textContent = ['Сьогодні', 'Завтра'][i] || d.toLocaleDateString('uk-UA', { weekday: 'short' });
+    num.textContent = d.getDate();
+    b.append(small, num);
+    daysEl.append(b);
+  }
+  const renderTimes = () => timesEl.replaceChildren(...TIMES.map((t, j) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'l-opt l-time';
+    b.dataset.g = 'time';
+    b.dataset.v = t;
+    b.textContent = t;
+    // без дня всі години неактивні; зайняті години залежать від дня, щоб розклад відрізнявся
+    b.disabled = pick.dayI === undefined || (pick.dayI * 2 + j * 3) % 5 === 0;
+    return b;
+  }));
+  const renderSum = () => {
+    const when = pick.day && `${pick.day}${pick.time ? ` о ${pick.time}` : ''}`;
+    const parts = [pick.svc, pick.master !== 'будь-який майстер' && pick.master, when].filter(Boolean);
+    sumEl.textContent = parts.length ? `${parts.join(', ')}${pick.price ? ` · ${money(pick.price)}` : ''}` : 'Оберіть послугу, день і час';
+    confirmBtn.disabled = !(pick.svc && pick.day && pick.time);
+  };
+  const choose = (btn) => {
+    const g = btn.dataset.g;
+    salon.querySelectorAll(`.l-opt[data-g="${g}"]`).forEach((o) => o.classList.toggle('is-on', o === btn));
+    pick[g] = btn.dataset.v;
+    if (g === 'svc') pick.price = Number(btn.dataset.price);
+    if (g === 'day') { pick.dayI = Number(btn.dataset.i); delete pick.time; renderTimes(); }
+    renderSum();
+  };
+  renderTimes();
+  renderSum();
+
+  salon.addEventListener('click', (e) => {
+    const t = e.target;
+    const go2 = t.closest('[data-book]');
+    if (go2) {
+      const svc = go2.dataset.svc && salon.querySelector(`.l-opt[data-g="svc"][data-v="${go2.dataset.svc}"]`);
+      if (svc) choose(svc);
+      scrollToEl(book);
+      return;
+    }
+    const opt = t.closest('.l-opt');
+    if (opt && !opt.disabled) { choose(opt); return; }
+    if (t.closest('.l-confirm') && !confirmBtn.disabled) {
+      const when = `${pick.day} о ${pick.time}`;
+      bookDone.querySelector('.l-done__text').textContent =
+        `${pick.svc}, ${when}. Майстер: ${pick.master}. Нагадаємо в Telegram за 2 години до візиту.`;
+      bookForm.hidden = true;
+      bookDone.hidden = false;
+      say(`Адміністратору в Telegram: новий запис, ${pick.svc.toLowerCase()}, ${when}`);
+      stops = null;
+      return;
+    }
+    if (t.closest('.l-again')) {
+      salon.querySelectorAll('.l-opt.is-on').forEach((o) => o.classList.remove('is-on'));
+      Object.keys(pick).forEach((k) => delete pick[k]);
+      pick.master = 'будь-який майстер';
+      salon.querySelector('.l-opt[data-g="master"]').classList.add('is-on');
+      renderTimes();
+      renderSum();
+      bookDone.hidden = true;
+      bookForm.hidden = false;
+      stops = null;
+    }
   });
 })();
 

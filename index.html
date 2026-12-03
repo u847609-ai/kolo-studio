@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261204">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204d">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -201,8 +201,8 @@
               <span class="show__name">Готель <span class="show__soon">Готуємо</span></span>
               <span class="show__get">Номери, календар цін і бронювання</span>
             </button>
-            <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#FF4F7B">
-              <span class="show__name">Салон краси <span class="show__soon">Готуємо</span></span>
+            <button class="show__tab" type="button" role="tab" id="tab-salon" aria-controls="site-salon" aria-selected="false" style="--tint:#C23B6C">
+              <span class="show__name">Салон краси</span>
               <span class="show__get">Послуги, майстри й онлайн-запис</span>
             </button>
             <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#1E8E5A">
@@ -211,7 +211,7 @@
             </button>
           </div>
 
-          <div class="show__info">
+          <div class="show__info" data-for="site-shop">
             <h3 class="show__title">Що отримає ваш магазин</h3>
             <ul class="show__list">
               <li>Каталог із фільтрами за категорією, розміром і кольором</li>
@@ -221,6 +221,17 @@
               <li>Повідомлення про нове замовлення у ваш Telegram</li>
             </ul>
             <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий магазин">Хочу такий магазин</span></a>
+          </div>
+          <div class="show__info" data-for="site-salon" hidden>
+            <h3 class="show__title">Що отримає ваш салон</h3>
+            <ul class="show__list">
+              <li>Онлайн-запис із вибором послуги, майстра й часу</li>
+              <li>Ціни й тривалість кожної послуги на одній сторінці</li>
+              <li>Картки майстрів і галерея робіт</li>
+              <li>Нагадування клієнтам у Telegram за 2 години до візиту</li>
+              <li>Повідомлення адміністратору про кожен новий запис</li>
+            </ul>
+            <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий сайт">Хочу такий сайт</span></a>
           </div>
 
           <div class="browser" id="browser">
@@ -235,8 +246,8 @@
             <p class="browser__toast" role="status" aria-live="polite"></p>
 
             <!-- Мінісайт KROI: магазин одягу. Свій шрифт (Cormorant Garamond) підвантажується, коли блок поруч. -->
-            <div class="browser__view" id="site-shop" role="tabpanel" aria-labelledby="tab-shop" tabindex="0">
-              <div class="kroi">
+            <div class="browser__view" id="site-shop" role="tabpanel" aria-labelledby="tab-shop" tabindex="0" data-url="вашмагазин.укр">
+              <div class="mini kroi">
                 <svg width="0" height="0" class="k-sprite" aria-hidden="true">
                   <symbol id="k-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
                   <symbol id="k-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
@@ -245,7 +256,7 @@
 
                 <p class="k-promo">Безкоштовна доставка від 2&nbsp;000&nbsp;₴ · Обмін і повернення 14 днів</p>
 
-                <div class="k-head">
+                <div class="k-head" data-sticky>
                   <span class="k-burger" aria-hidden="true"><i></i></span>
                   <span class="k-logo">KROI</span>
                   <span class="k-nav"><span>Новинки</span><span>Жінкам</span><span>Чоловікам</span><span>Аксесуари</span><span class="k-sale">Sale</span></span>
@@ -396,11 +407,146 @@
                 </div>
               </div>
             </div>
+
+            <!-- Мінісайт «Лак»: салон краси, той самий салон, що в демо-боті блоку 5. Шрифт заголовків Nunito. -->
+            <div class="browser__view" id="site-salon" role="tabpanel" aria-labelledby="tab-salon" tabindex="0" data-url="вашсалон.укр" hidden>
+              <div class="mini lak">
+                <div class="l-head" data-sticky>
+                  <span class="l-logo">лак<i>.</i></span>
+                  <span class="l-nav"><span>Послуги</span><span>Майстри</span><span>Роботи</span><span>Контакти</span></span>
+                  <button class="l-btn l-btn--sm" type="button" data-book>Записатися</button>
+                </div>
+
+                <div class="l-hero" data-stop="2200">
+                  <div class="l-hero__text">
+                    <p class="l-kicker">Студія манікюру в центрі Києва</p>
+                    <p class="l-h1">Красиві нігті без&nbsp;поспіху</p>
+                    <p class="l-lead">Стерильні інструменти, покриття, що тримається до 4 тижнів, і вільні вікна вже сьогодні.</p>
+                    <span class="l-ctas">
+                      <button class="l-btn" type="button" data-book>Записатися онлайн</button>
+                      <span class="l-rate"><b>★ 4,9</b> 320 відгуків у Google</span>
+                    </span>
+                  </div>
+                  <div class="l-hero__pic">
+                    <img src="assets/img/lak/hero.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Руки з нюдовим манікюром на темній тканині">
+                    <span class="l-slot"><i></i><span>Найближче вільне вікно<b>сьогодні о 18:00</b></span></span>
+                  </div>
+                </div>
+
+                <div class="l-sec" data-stop="1600">
+                  <p class="l-h2">Послуги й ціни</p>
+                  <ul class="l-svcs">
+                    <li class="l-svc"><img src="assets/img/lak/s-mani.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Манікюр</p><p class="l-svc__meta">1 год · від 450&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Манікюр">Записатися →</button></li>
+                    <li class="l-svc"><img src="assets/img/lak/s-gel.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Гель-лак</p><p class="l-svc__meta">1,5 год · від 650&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Гель-лак">Записатися →</button></li>
+                    <li class="l-svc"><img src="assets/img/lak/s-pedi.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Педикюр</p><p class="l-svc__meta">1,5 год · від 700&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Педикюр">Записатися →</button></li>
+                    <li class="l-svc"><img src="assets/img/lak/s-brows.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Брови й вії</p><p class="l-svc__meta">45 хв · від 400&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Брови й вії">Записатися →</button></li>
+                  </ul>
+                </div>
+
+                <div class="l-sec">
+                  <p class="l-h2">Майстри</p>
+                  <ul class="l-masters">
+                    <li><span class="l-ava" style="--a:#F6C9D4;--b:#F9E1C8">О</span><p><b>Олена</b>Топ-майстер манікюру</p><span class="l-badge">8 років · ★ 5,0</span></li>
+                    <li><span class="l-ava" style="--a:#D9E4F7;--b:#F3D6E8">М</span><p><b>Марта</b>Педикюр і SPA-догляд</p><span class="l-badge">6 років · ★ 4,9</span></li>
+                    <li><span class="l-ava" style="--a:#F9E1C8;--b:#DDEFD9">І</span><p><b>Ірина</b>Брови й вії</p><span class="l-badge">5 років · ★ 4,9</span></li>
+                  </ul>
+                </div>
+
+                <div class="l-sec l-book" data-stop="3200">
+                  <div class="l-book__box">
+                    <p class="l-h2">Онлайн-запис</p>
+                    <p class="l-book__lead">Оберіть послугу й зручний час. Підтвердження прийде в Telegram.</p>
+                    <div class="l-form">
+                      <p class="l-step">1. Послуга</p>
+                      <div class="l-opts">
+                        <button class="l-opt" type="button" data-g="svc" data-v="Манікюр" data-price="450">Манікюр</button>
+                        <button class="l-opt" type="button" data-g="svc" data-v="Гель-лак" data-price="650">Гель-лак</button>
+                        <button class="l-opt" type="button" data-g="svc" data-v="Педикюр" data-price="700">Педикюр</button>
+                        <button class="l-opt" type="button" data-g="svc" data-v="Брови й вії" data-price="400">Брови й вії</button>
+                      </div>
+                      <p class="l-step">2. Майстер</p>
+                      <div class="l-opts">
+                        <button class="l-opt is-on" type="button" data-g="master" data-v="будь-який майстер">Будь-який</button>
+                        <button class="l-opt" type="button" data-g="master" data-v="Олена">Олена</button>
+                        <button class="l-opt" type="button" data-g="master" data-v="Марта">Марта</button>
+                        <button class="l-opt" type="button" data-g="master" data-v="Ірина">Ірина</button>
+                      </div>
+                      <p class="l-step">3. День</p>
+                      <div class="l-opts l-days"></div>
+                      <p class="l-step">4. Час</p>
+                      <div class="l-opts l-times"></div>
+                      <div class="l-sum">
+                        <p class="l-sum__text"></p>
+                        <button class="l-btn l-confirm" type="button" disabled>Записатися</button>
+                      </div>
+                    </div>
+                    <div class="l-done" hidden>
+                      <span class="l-done__icon" aria-hidden="true">✓</span>
+                      <p class="l-h2">Ви записані</p>
+                      <p class="l-done__text"></p>
+                      <button class="l-link l-again" type="button">Записатися ще раз</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="l-sec" data-stop="1400">
+                  <div class="l-row"><p class="l-h2">Наші роботи</p><span class="l-more">Більше в Instagram →</span></div>
+                  <div class="l-gallery">
+                    <img class="is-big" src="assets/img/lak/g-pink.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-french.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-violet.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-strass.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-flower.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                  </div>
+                </div>
+
+                <div class="l-sec">
+                  <p class="l-h2">Відгуки</p>
+                  <ul class="l-reviews">
+                    <li><span class="l-stars" aria-label="5 з 5">★★★★★</span><p>Покриття тримається третій тиждень без жодного відколу. Записуюсь онлайн за хвилину.</p><b>Анна</b></li>
+                    <li><span class="l-stars" aria-label="5 з 5">★★★★★</span><p>Олена підібрала саме той відтінок, який я показала на фото. Акуратно й затишно.</p><b>Катерина</b></li>
+                    <li><span class="l-stars" aria-label="5 з 5">★★★★★</span><p>Зручно, що нагадування приходить у Telegram. Більше не забуваю про запис.</p><b>Юлія</b></li>
+                  </ul>
+                </div>
+
+                <div class="l-contact">
+                  <div class="l-map" aria-hidden="true"><i class="l-pin"></i></div>
+                  <div class="l-contact__text">
+                    <p class="l-h2">Як нас знайти</p>
+                    <p>Київ, вул. Січових Стрільців</p>
+                    <p>Щодня з 9:00 до 20:00</p>
+                    <span class="l-ctas">
+                      <button class="l-btn" type="button" data-book>Записатися</button>
+                      <span class="l-btn l-btn--ghost">Telegram</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="l-foot"><span class="l-logo">лак<i>.</i></span><span>© 2026 Лак. Концепт сайту від Kolo Studio</span></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <p class="niches__note">Це концепції, а не виконані проєкти. Назва KROI вигадана. Фото з Wikimedia Commons (CC0), автори:
-          freestocks.org, Pete Bellis, Remy_Loz, Valerie Elash, Isaac Castillejos, Dami Adebayo, Kira Ikonnikova.</p>
+        <p class="niches__note">Це концепції, а не виконані проєкти. Назви KROI і «Лак» вигадані. Фото з Wikimedia Commons.
+          Магазин (CC0): freestocks.org, Pete Bellis, Remy_Loz, Valerie Elash, Isaac Castillejos, Dami Adebayo, Kira Ikonnikova.
+          Салон: Kris Atomic, Roman Kraft (CC0),
+          <a href="https://commons.wikimedia.org/wiki/File:Manikyr.jpg" rel="noopener" target="_blank">Siljeharstad</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Biab_nagels.jpg" rel="noopener" target="_blank">Jasminmaaroufi</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Nail_Art_Strass.jpg" rel="noopener" target="_blank">Maëlyne.Nagel</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:French_Manicure_with_Glitter_nail_art_on_ring_finger.jpg" rel="noopener" target="_blank">Theknowhau</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Estybeauty_Эффект_ламинирование_ресниц_и_бровей.jpg" rel="noopener" target="_blank">Эстория</a> (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Dark_violete_nail_polish_and_shimmer.jpg" rel="noopener" target="_blank">Lelê Breveglieri</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Flower_nail_art.jpg" rel="noopener" target="_blank">Lelê Breveglieri</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:French_pedicure.jpg" rel="noopener" target="_blank">Heather Hutchinson</a> (CC BY 2.0).</p>
       </div>
     </section>
 
@@ -941,6 +1087,6 @@
     </button>
   </div>
 
-  <script src="assets/js/main.js?v=20261204" defer></script>
+  <script src="assets/js/main.js?v=20261204d" defer></script>
 </body>
 </html>
