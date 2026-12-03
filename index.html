@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261204d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204g">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -197,8 +197,8 @@
               <span class="show__name">Магазин одягу</span>
               <span class="show__get">Каталог, розміри, кошик і оплата</span>
             </button>
-            <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#3F63FF">
-              <span class="show__name">Готель <span class="show__soon">Готуємо</span></span>
+            <button class="show__tab" type="button" role="tab" id="tab-hotel" aria-controls="site-hotel" aria-selected="false" style="--tint:#2F5D4A">
+              <span class="show__name">Готель</span>
               <span class="show__get">Номери, календар цін і бронювання</span>
             </button>
             <button class="show__tab" type="button" role="tab" id="tab-salon" aria-controls="site-salon" aria-selected="false" style="--tint:#C23B6C">
@@ -230,6 +230,17 @@
               <li>Картки майстрів і галерея робіт</li>
               <li>Нагадування клієнтам у Telegram за 2 години до візиту</li>
               <li>Повідомлення адміністратору про кожен новий запис</li>
+            </ul>
+            <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий сайт">Хочу такий сайт</span></a>
+          </div>
+          <div class="show__info" data-for="site-hotel" hidden>
+            <h3 class="show__title">Що отримає ваш готель</h3>
+            <ul class="show__list">
+              <li>Пряме бронювання без комісії сервісів-посередників</li>
+              <li>Календар із підрахунком ночей і вартості</li>
+              <li>Картки номерів із ціною, площею й кількістю гостей</li>
+              <li>Сторінки відпочинку, сніданків і дороги до вас</li>
+              <li>Повідомлення адміністратору про кожне бронювання в Telegram</li>
             </ul>
             <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий сайт">Хочу такий сайт</span></a>
           </div>
@@ -533,11 +544,130 @@
                 <div class="l-foot"><span class="l-logo">лак<i>.</i></span><span>© 2026 Лак. Концепт сайту від Kolo Studio</span></div>
               </div>
             </div>
+
+            <!-- Мінісайт «Смерека»: бутик-готель у Карпатах. Заголовки Oswald, зелений, кремовий і латунь. -->
+            <div class="browser__view" id="site-hotel" role="tabpanel" aria-labelledby="tab-hotel" tabindex="0" data-url="вашготель.укр" hidden>
+              <div class="mini smereka">
+                <div class="h-head" data-sticky>
+                  <span class="h-logo">Смерека<small>готель у Карпатах</small></span>
+                  <span class="h-nav"><span>Номери</span><span>Відпочинок</span><span>Як дістатися</span></span>
+                  <button class="h-btn h-btn--sm" type="button" data-go-book>Забронювати</button>
+                </div>
+
+                <div class="h-hero" data-stop="2200">
+                  <img class="h-hero__wide" src="assets/img/hotel/hero.webp" width="1280" height="700" loading="lazy" decoding="async" alt="Хвойний ліс на схилі гори в тумані">
+                  <img class="h-hero__tall" src="assets/img/hotel/hero-m.webp" width="720" height="900" loading="lazy" decoding="async" alt="">
+                  <div class="h-hero__text">
+                    <p class="h-kicker">Яремче · 900 м над рівнем моря</p>
+                    <p class="h-h1">Тиша, туман і гарячий чан</p>
+                  </div>
+                  <button class="h-bar" type="button" data-go-book>
+                    <span><small>Заїзд</small><b class="h-bar__in">Оберіть дату</b></span>
+                    <span><small>Виїзд</small><b class="h-bar__out">Оберіть дату</b></span>
+                    <span><small>Гості</small><b class="h-bar__guests">2 гості</b></span>
+                    <span class="h-btn">Перевірити ціни</span>
+                  </button>
+                </div>
+
+                <div class="h-sec" data-stop="1800">
+                  <p class="h-h2">Номери</p>
+                  <ul class="h-rooms">
+                    <li class="h-room"><img src="assets/img/hotel/r-std.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Стандарт</p><p class="h-room__meta">До 2 гостей · 22 м² · вид на ліс</p>
+                      <p class="h-room__price">від <b>2&nbsp;400&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="std">Обрати →</button></li>
+                    <li class="h-room"><img src="assets/img/hotel/r-dlx.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Делюкс</p><p class="h-room__meta">До 3 гостей · 30 м² · балкон</p>
+                      <p class="h-room__price">від <b>3&nbsp;200&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="dlx">Обрати →</button></li>
+                    <li class="h-room"><img src="assets/img/hotel/r-attic.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Мансарда з видом</p><p class="h-room__meta">До 2 гостей · 26 м² · панорамне вікно</p>
+                      <p class="h-room__price">від <b>3&nbsp;600&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="attic">Обрати →</button></li>
+                    <li class="h-room"><img src="assets/img/hotel/r-chalet.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Шале</p><p class="h-room__meta">До 4 гостей · 60 м² · власний чан</p>
+                      <p class="h-room__price">від <b>6&nbsp;800&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="chalet">Обрати →</button></li>
+                  </ul>
+                </div>
+
+                <div class="h-sec">
+                  <p class="h-h2">Що на вас чекає</p>
+                  <ul class="h-x">
+                    <li><img src="assets/img/hotel/x-food.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><p><b>Сніданки</b>Сирники, бануш і кава з місцевої обсмажки</p></li>
+                    <li><img src="assets/img/hotel/x-fire.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><p><b>Чан і камін</b>Щовечора, після прогулянки в горах</p></li>
+                    <li><img src="assets/img/hotel/x-walk.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><p><b>Стежки</b>Маршрути на Маковицю й до водоспаду Пробій</p></li>
+                  </ul>
+                </div>
+
+                <div class="h-sec h-book" data-stop="3200">
+                  <p class="h-h2">Бронювання</p>
+                  <div class="h-book__grid">
+                    <div class="h-cal">
+                      <p class="h-cal__title"></p>
+                      <p class="h-cal__hint">Оберіть дату заїзду, потім дату виїзду.</p>
+                      <div class="h-cal__week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+                      <div class="h-cal__grid"></div>
+                    </div>
+                    <div class="h-sum">
+                      <div class="h-form">
+                        <p class="h-step">Номер</p>
+                        <div class="h-opts">
+                          <button class="h-opt" type="button" data-room="std" data-name="Стандарт" data-price="2400" data-max="2">Стандарт</button>
+                          <button class="h-opt" type="button" data-room="dlx" data-name="Делюкс" data-price="3200" data-max="3">Делюкс</button>
+                          <button class="h-opt" type="button" data-room="attic" data-name="Мансарда" data-price="3600" data-max="2">Мансарда</button>
+                          <button class="h-opt" type="button" data-room="chalet" data-name="Шале" data-price="6800" data-max="4">Шале</button>
+                        </div>
+                        <p class="h-step">Гості</p>
+                        <div class="h-guests">
+                          <button class="h-pm" type="button" data-step="-1" aria-label="Менше гостей">−</button>
+                          <b class="h-guests__n">2</b>
+                          <button class="h-pm" type="button" data-step="1" aria-label="Більше гостей">+</button>
+                          <small class="h-guests__max"></small>
+                        </div>
+                        <dl class="h-calc">
+                          <div><dt>Дати</dt><dd class="h-calc__dates">не обрано</dd></div>
+                          <div><dt>Ночей</dt><dd class="h-calc__nights">0</dd></div>
+                          <div><dt>Сніданок</dt><dd>включено</dd></div>
+                          <div class="h-calc__total"><dt>Разом</dt><dd class="h-calc__sum">—</dd></div>
+                        </dl>
+                        <button class="h-btn h-confirm" type="button" disabled>Забронювати</button>
+                      </div>
+                      <div class="h-done" hidden>
+                        <span class="h-done__icon" aria-hidden="true">✓</span>
+                        <p class="h-h2">Бронювання прийнято</p>
+                        <p class="h-done__text"></p>
+                        <button class="h-link h-again" type="button">Нове бронювання</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="h-perks">
+                  <li>Сніданок включено</li><li>Безкоштовне паркування</li><li>Трансфер із вокзалу</li><li>Можна із собакою</li>
+                </ul>
+
+                <div class="h-sec h-way">
+                  <p class="h-h2">Як дістатися</p>
+                  <ul class="h-way__list">
+                    <li><b>Автомобілем</b>Півтори години від Івано-Франківська, парковка біля готелю</li>
+                    <li><b>Потягом</b>До станції Яремче, звідти трансфер за 10 хвилин</li>
+                    <li><b>Заїзд і виїзд</b>Заїзд із 14:00, виїзд до 12:00</li>
+                  </ul>
+                </div>
+
+                <div class="h-foot">
+                  <span class="h-logo">Смерека<small>готель у Карпатах</small></span>
+                  <span>© 2026 Смерека. Концепт сайту від Kolo Studio</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <p class="niches__note">Це концепції, а не виконані проєкти. Назви KROI і «Лак» вигадані. Фото з Wikimedia Commons.
+        <p class="niches__note">Це концепції, а не виконані проєкти. Назви KROI, «Лак» і «Смерека» вигадані. Фото з Wikimedia Commons.
           Магазин (CC0): freestocks.org, Pete Bellis, Remy_Loz, Valerie Elash, Isaac Castillejos, Dami Adebayo, Kira Ikonnikova.
+          Готель (CC0): Jon Flobrant, Bekah Russom, Ali Inay, Viktoria Hall-Waldhauser, Patrick Tomasso, Anthony Delanoix, Peter Forster, Emily Morter.
           Салон: Kris Atomic, Roman Kraft (CC0),
           <a href="https://commons.wikimedia.org/wiki/File:Manikyr.jpg" rel="noopener" target="_blank">Siljeharstad</a>,
           <a href="https://commons.wikimedia.org/wiki/File:Biab_nagels.jpg" rel="noopener" target="_blank">Jasminmaaroufi</a>,
@@ -1087,6 +1217,6 @@
     </button>
   </div>
 
-  <script src="assets/js/main.js?v=20261204d" defer></script>
+  <script src="assets/js/main.js?v=20261204g" defer></script>
 </body>
 </html>

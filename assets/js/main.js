@@ -180,6 +180,7 @@
     const paused = ['manual', 'user', 'hover'].some((r) => reasons.has(r));
     playBtn.setAttribute('aria-pressed', String(paused));
     playBtn.querySelector('.browser__state').textContent = paused ? 'Гортати' : 'Пауза';
+    box.dataset.paused = [...reasons].join(' ');   // для проверок в браузере: почему стоит
     if (!reasons.size && !raf) {
       last = performance.now();
       if (Math.abs(view.scrollTop - pos) > 4) { pos = view.scrollTop; stops = null; }
@@ -241,13 +242,13 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => (e.isIntersecting ? play('offscreen') : pause('offscreen')), { threshold: .35 }).observe(box);
-    // Шрифты мини-сайтов (KROI — Cormorant Garamond, «Лак» — Nunito) нужны только здесь: грузим, когда блок рядом.
+    // Шрифты мини-сайтов (KROI — Cormorant Garamond, «Лак» — Nunito, «Смерека» — Oswald) нужны только здесь: грузим, когда блок рядом.
     const fio = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       fio.disconnect();
       const l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@600;800&display=swap';
+      l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@600;800&family=Oswald:wght@500;600&display=swap';
       document.head.append(l);
       document.fonts.ready.then(() => { stops = null; });
     }, { rootMargin: '800px 0px' });
@@ -445,6 +446,117 @@
       stops = null;
     }
   });
+
+  // ---- Готель «Смерека»: календар (заїзд → виїзд), номер, гості, ночі й сума, бронювання.
+  const hotel = box.querySelector('.smereka');
+  const hBook = hotel.querySelector('.h-book');
+  const calGrid = hotel.querySelector('.h-cal__grid');
+  const hForm = hotel.querySelector('.h-form');
+  const hDone = hotel.querySelector('.h-done');
+  const hConfirm = hotel.querySelector('.h-confirm');
+  const DAY = 864e5;
+  const st = { in: null, out: null, room: null, guests: 2 };
+  const fmt = (t, o) => new Date(t).toLocaleDateString('uk-UA', o);
+  const dm = (t) => fmt(t, { day: 'numeric', month: 'long' });
+  const guestsWord = (n) => `${n} ${n === 1 ? 'гість' : n < 5 ? 'гості' : 'гостей'}`;
+  const datesText = () => {
+    if (!st.in) return 'не обрано';
+    if (!st.out) return `${dm(st.in)} – ?`;
+    const sameMonth = new Date(st.in).getMonth() === new Date(st.out).getMonth();
+    return sameMonth ? `${new Date(st.in).getDate()}–${dm(st.out)}` : `${dm(st.in)} – ${dm(st.out)}`;
+  };
+
+  // 4 тижні від понеділка поточного тижня, минулі дні неактивні.
+  // Дати беремо опівдні: зсув на годину при переході на літній час не змінює число.
+  const now = new Date();
+  const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12).getTime();
+  const calStart = today0 - ((now.getDay() + 6) % 7) * DAY;
+  for (let i = 0; i < 28; i += 1) {
+    const t = calStart + i * DAY;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'h-day';
+    b.dataset.t = t;
+    b.textContent = new Date(t).getDate();
+    b.disabled = t < today0 - DAY / 2;
+    if (Math.abs(t - today0) < DAY / 2) b.classList.add('is-today');
+    b.setAttribute('aria-label', fmt(t, { weekday: 'long', day: 'numeric', month: 'long' }));
+    calGrid.append(b);
+  }
+  const calEnd = calStart + 27 * DAY;
+  const noYear = (s) => s.replace(/\s?р\.$/, '');
+  hotel.querySelector('.h-cal__title').textContent = new Date(today0).getMonth() === new Date(calEnd).getMonth()   // месяц — от сегодня, прошедшие дни не в счёт
+    ? noYear(fmt(calEnd, { month: 'long', year: 'numeric' }))
+    : `${fmt(today0, { month: 'long' })} — ${noYear(fmt(calEnd, { month: 'long', year: 'numeric' }))}`;
+
+  const paint = () => {
+    calGrid.classList.toggle('has-range', Boolean(st.out));
+    calGrid.querySelectorAll('.h-day').forEach((d) => {
+      const t = Number(d.dataset.t);
+      d.classList.toggle('is-in', t === st.in);
+      d.classList.toggle('is-out', t === st.out);
+      d.classList.toggle('is-range', Boolean(st.out) && t > st.in && t < st.out);
+    });
+    const room = st.room && hotel.querySelector(`.h-opt[data-room="${st.room}"]`);
+    const max = room ? Number(room.dataset.max) : 4;
+    st.guests = Math.min(st.guests, max);
+    hotel.querySelector('.h-guests__n').textContent = st.guests;
+    hotel.querySelector('.h-pm[data-step="-1"]').disabled = st.guests <= 1;
+    hotel.querySelector('.h-pm[data-step="1"]').disabled = st.guests >= max;
+    hotel.querySelector('.h-guests__max').textContent = room ? `до ${max} у номері «${room.dataset.name}»` : '';
+    const nights = st.out ? Math.round((st.out - st.in) / DAY) : 0;
+    hotel.querySelector('.h-calc__dates').textContent = datesText();
+    hotel.querySelector('.h-calc__nights').textContent = nights;
+    hotel.querySelector('.h-calc__sum').textContent = room && nights ? money(nights * Number(room.dataset.price)) : '—';
+    hConfirm.disabled = !(room && nights);
+    // рядок бронювання на першому екрані показує той самий вибір
+    hotel.querySelector('.h-bar__in').textContent = st.in ? dm(st.in) : 'Оберіть дату';
+    hotel.querySelector('.h-bar__out').textContent = st.out ? dm(st.out) : 'Оберіть дату';
+    hotel.querySelector('.h-bar__guests').textContent = guestsWord(st.guests);
+  };
+  const pickRoom = (id) => {
+    st.room = id;
+    hotel.querySelectorAll('.h-opt').forEach((o) => o.classList.toggle('is-on', o.dataset.room === id));
+    paint();
+  };
+
+  hotel.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('[data-go-book]')) { scrollToEl(hBook); return; }
+    const pr = t.closest('[data-pick-room]');
+    if (pr) { pickRoom(pr.dataset.pickRoom); scrollToEl(hBook); return; }
+    const day = t.closest('.h-day');
+    if (day && !day.disabled) {
+      const v = Number(day.dataset.t);
+      if (!st.in || st.out || v <= st.in) { st.in = v; st.out = null; } else { st.out = v; }
+      paint();
+      return;
+    }
+    const opt = t.closest('.h-opt');
+    if (opt) { pickRoom(opt.dataset.room); return; }
+    const pm = t.closest('.h-pm');
+    if (pm && !pm.disabled) { st.guests += Number(pm.dataset.step); paint(); return; }
+    if (t.closest('.h-confirm') && !hConfirm.disabled) {
+      const room = hotel.querySelector('.h-opt.is-on').dataset.name;
+      const dates = datesText();
+      hDone.querySelector('.h-done__text').textContent =
+        `${room}, ${dates}, ${guestsWord(st.guests)}. Разом ${hotel.querySelector('.h-calc__sum').textContent}. Підтвердження надіслали в Telegram.`;
+      hForm.hidden = true;
+      hDone.hidden = false;
+      say(`Адміністратору в Telegram: нове бронювання, ${room}, ${dates}`);
+      stops = null;
+      return;
+    }
+    if (t.closest('.h-again')) {
+      Object.assign(st, { in: null, out: null, room: null, guests: 2 });
+      hotel.querySelectorAll('.h-opt').forEach((o) => o.classList.remove('is-on'));
+      hDone.hidden = true;
+      hForm.hidden = false;
+      paint();
+      stops = null;
+    }
+  });
+  paint();
 })();
 
 // Форма заявки (блок 11). Пока без отправки: проверяем имя и контакт, показываем «Дякуємо».
