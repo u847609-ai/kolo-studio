@@ -8,6 +8,71 @@
   <meta name="theme-color" content="#FFFBF7">
   <!-- Черновик: не индексировать. Убрать при публикации на боевом домене. -->
   <meta name="robots" content="noindex, nofollow">
+
+  <!-- Иконки -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях. Адреса абсолютные, пока это черновик на GitHub Pages:
+       на боевом домене заменить https://u847609-ai.github.io/kolo-studio/ здесь и в JSON-LD ниже. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kolo Studio">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://u847609-ai.github.io/kolo-studio/">
+  <meta property="og:title" content="Kolo Studio — сайти та Telegram-боти під ключ">
+  <meta property="og:description" content="Розробляємо сайти й Telegram-ботів під ключ, від дизайну й текстів до запуску. Вартість фіксуємо до початку робіт, ціни від $500.">
+  <meta property="og:image" content="https://u847609-ai.github.io/kolo-studio/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kolo Studio. Сайти та боти, які приводять клієнтів. Ціни від $500.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Разметка Schema.org. FAQ ниже дублирует блок «Питання»: правите вопрос на странице, правьте и здесь. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://u847609-ai.github.io/kolo-studio/#studio",
+        "name": "Kolo Studio",
+        "url": "https://u847609-ai.github.io/kolo-studio/",
+        "image": "https://u847609-ai.github.io/kolo-studio/assets/img/og.jpg",
+        "logo": "https://u847609-ai.github.io/kolo-studio/apple-touch-icon.png",
+        "description": "Розробляємо сайти й Telegram-ботів під ключ, від дизайну й текстів до запуску. Вартість фіксуємо до початку робіт.",
+        "areaServed": { "@type": "Country", "name": "Україна" },
+        "knowsLanguage": ["uk", "ru", "en"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Послуги та ціни",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Лендинг", "description": "Одна сторінка під послугу чи акцію" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 500, "priceCurrency": "USD" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт компанії", "description": "До 8 сторінок, 3 мови, SEO-основа" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1200, "priceCurrency": "USD" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Каталог / інтернет-магазин", "description": "Товари, фільтри, кошик, оплата" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 2500, "priceCurrency": "USD" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram-бот", "description": "Запис, заявки, відповіді на питання" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 400, "priceCurrency": "USD" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайт + бот", "description": "Заявки й бронь із сайту одразу в бот" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "USD" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Підтримка", "description": "Хостинг, правки, копії, оновлення" }, "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": 50, "priceCurrency": "USD", "unitCode": "MON" } }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Скільки коштує сайт і з чого складається ціна?", "acceptedAnswer": { "@type": "Answer", "text": "Ціна залежить від кількості сторінок, мов і функцій. Лендинг коштує від $500, сайт компанії від $1 200, інтернет-магазин від $2 500. У вартість входять дизайн, розробка, тексти, налаштування й навчання. Окремо ви сплачуєте лише домен і хостинг, напряму провайдеру. Точну суму ми фіксуємо до початку робіт." } },
+          { "@type": "Question", "name": "Скільки часу займе розробка?", "acceptedAnswer": { "@type": "Answer", "text": "Лендинг запускаємо за 7–10 днів, сайт компанії за 3–4 тижні, магазин за 5–7 тижнів. Найчастіше терміни зсуваються через матеріали: тексти, фото, ціни. Тому список потрібного ми надсилаємо одразу після погодження пропозиції." } },
+          { "@type": "Question", "name": "Що таке домен і хостинг і хто їх налаштує?", "acceptedAnswer": { "@type": "Answer", "text": "Домен є адресою сайту, наприклад vash-biznes.com.ua. Хостинг є сервером, на якому сайт зберігається й працює. Ми порадимо надійного провайдера, оформимо обидва на вас і все налаштуємо. Зазвичай домен коштує $10–20 на рік, а хостинг $3–10 на місяць." } },
+          { "@type": "Question", "name": "Що буде після запуску?", "acceptedAnswer": { "@type": "Answer", "text": "Ми перевіряємо сайт на різних пристроях, підключаємо Google й аналітику та навчаємо вас ним користуватися. Протягом двох тижнів правки безкоштовні. Далі ви можете вести сайт самостійно, звертатися до нас разово або підключити підтримку від $50 на місяць." } },
+          { "@type": "Question", "name": "Чи зможу я сам змінювати тексти, фото й ціни?", "acceptedAnswer": { "@type": "Answer", "text": "Так. Ми підключаємо зручну адмінку, проводимо навчання на 30 хвилин і залишаємо коротку інструкцію. Якщо не хочете цим займатися, оновлення можемо взяти на себе." } },
+          { "@type": "Question", "name": "Хто додаватиме товари й змінюватиме ціни в магазині?", "acceptedAnswer": { "@type": "Answer", "text": "Є три варіанти: ви самі через адмінку, наш спеціаліст у межах підтримки або автоматичне завантаження з Excel, вашої облікової системи чи від постачальника. На знайомстві підкажемо, що зручніше саме для вас." } },
+          { "@type": "Question", "name": "Як люди знайдуть мій сайт?", "acceptedAnswer": { "@type": "Answer", "text": "Ми налаштовуємо базове SEO, додаємо сайт у Google і допомагаємо з профілем компанії в Google Maps. Це основа, з якою сайт з’являється в пошуку. Для швидшого результату можна підключити рекламу в Google, її ми налаштовуємо окремо." } },
+          { "@type": "Question", "name": "Навіщо бот, якщо є сайт?", "acceptedAnswer": { "@type": "Answer", "text": "Сайт розповідає про вас, а бот працює з клієнтом у месенджері: записує, нагадує, відповідає на типові запитання й передає заявки вам. Багатьом людям зручніше написати в Telegram, ніж заповнювати форму." } },
+          { "@type": "Question", "name": "Як приймати заявки й оплату?", "acceptedAnswer": { "@type": "Answer", "text": "Заявки з форм приходять вам у Telegram. Для оплати онлайн підключаємо платіжний сервіс, наприклад LiqPay, WayForPay чи monobank. Гроші надходять безпосередньо на ваш рахунок." } }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap">
@@ -89,7 +154,7 @@
               <span class="arrow" aria-hidden="true"><b>↗</b><b>↗</b></span>
             </span>
             <span class="showcase__shot">
-              <img src="assets/img/luxe-desktop.jpg" width="1440" height="900" alt="Головна сторінка сайту Luxe Apartment з пошуком квартир">
+              <img src="assets/img/luxe-desktop.webp" width="1440" height="900" fetchpriority="high" alt="Головна сторінка сайту Luxe Apartment з пошуком квартир">
             </span>
           </a>
 
@@ -138,7 +203,7 @@
           </li>
           <li class="niche" style="--tint:#FF4F7B">
             <div class="niche__site">
-              <img src="assets/img/concepts/salon.jpg" width="960" height="720" loading="lazy" alt="Руки зі свіжим нюдовим манікюром на темній тканині">
+              <img src="assets/img/concepts/salon.webp" width="960" height="720" loading="lazy" alt="Руки зі свіжим нюдовим манікюром на темній тканині">
               <span class="niche__nav"><b>Лак</b><i></i><i></i><i></i></span>
               <span class="niche__hero"><strong>Манікюр без черги</strong><span class="niche__btn">Записатися</span></span>
             </div>
@@ -147,7 +212,7 @@
           </li>
           <li class="niche" style="--tint:#3F63FF">
             <div class="niche__site">
-              <img src="assets/img/concepts/rent.jpg" width="960" height="960" loading="lazy" alt="Відчинене вікно спальні з кованим балконом над ліжком">
+              <img src="assets/img/concepts/rent.webp" width="960" height="960" loading="lazy" alt="Відчинене вікно спальні з кованим балконом над ліжком">
               <span class="niche__nav"><b>Дім на день</b><i></i><i></i><i></i></span>
               <span class="niche__hero"><strong>Квартири подобово в&nbsp;центрі</strong><span class="niche__btn">Обрати дати</span></span>
             </div>
@@ -156,7 +221,7 @@
           </li>
           <li class="niche" style="--tint:#1E8E5A">
             <div class="niche__site">
-              <img src="assets/img/concepts/shop.jpg" width="960" height="624" loading="lazy" alt="Стос складених вовняних пледів на дерев’яному столі">
+              <img src="assets/img/concepts/shop.webp" width="960" height="624" loading="lazy" alt="Стос складених вовняних пледів на дерев’яному столі">
               <span class="niche__nav"><b>Тепло</b><i></i><i></i><i></i></span>
               <span class="niche__hero"><strong>Пледи й текстиль для дому</strong><span class="niche__btn">До каталогу</span></span>
             </div>
@@ -165,7 +230,7 @@
           </li>
           <li class="niche" style="--tint:#FFC23D;--tint-ink:#101522">
             <div class="niche__site">
-              <img src="assets/img/concepts/auto.jpg" width="960" height="1438" loading="lazy" alt="Майстер ремонтує підвіску піднятого автомобіля в гаражі">
+              <img src="assets/img/concepts/auto.webp" width="960" height="1438" loading="lazy" alt="Майстер ремонтує підвіску піднятого автомобіля в гаражі">
               <span class="niche__nav"><b>Гараж&nbsp;12</b><i></i><i></i><i></i></span>
               <span class="niche__hero"><strong>Ремонт підвіски за&nbsp;1&nbsp;день</strong><span class="niche__btn">Записатися</span></span>
             </div>
@@ -174,7 +239,7 @@
           </li>
           <li class="niche" style="--tint:#7B4DFF">
             <div class="niche__site">
-              <img src="assets/img/concepts/course.jpg" width="960" height="640" loading="lazy" alt="Людина пише в блокноті поруч із ноутбуком">
+              <img src="assets/img/concepts/course.webp" width="960" height="640" loading="lazy" alt="Людина пише в блокноті поруч із ноутбуком">
               <span class="niche__nav"><b>Почни писати</b><i></i><i></i><i></i></span>
               <span class="niche__hero"><strong>Онлайн-курс копірайтингу</strong><span class="niche__btn">Програма</span></span>
             </div>
@@ -438,8 +503,8 @@
         <div class="works" data-reveal>
           <a class="work" href="https://luxe-apartment.com/" target="_blank" rel="noopener">
             <span class="work__pic work__pic--site">
-              <img class="work__desk" src="assets/img/luxe-desktop.jpg" width="1440" height="900" loading="lazy" alt="Головна сторінка сайту Luxe Apartment">
-              <img class="work__mob" src="assets/img/luxe-mobile.jpg" width="390" height="844" loading="lazy" alt="Мобільна версія сайту Luxe Apartment">
+              <img class="work__desk" src="assets/img/luxe-desktop.webp" width="1440" height="900" loading="lazy" alt="Головна сторінка сайту Luxe Apartment">
+              <img class="work__mob" src="assets/img/luxe-mobile.webp" width="390" height="844" loading="lazy" alt="Мобільна версія сайту Luxe Apartment">
             </span>
             <span class="work__body">
               <span class="work__kind">Сайт + Telegram-міні-апп</span>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Добавить, когда будет домен и sitemap.xml:
+# Sitemap: https://ДОМЕН/sitemap.xml
