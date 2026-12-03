@@ -76,7 +76,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -182,79 +182,225 @@
       </ul>
     </section>
 
-    <!-- 3. Для кого -->
-    <section class="section" id="for-whom">
+    <!-- 3. Як міг би виглядати ваш сайт: живі мінісайти за нішами (замість карток «Для кого», 04.12.2026) -->
+    <section class="section" id="examples">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <p class="tag"><span>Для кого</span></p>
-          <h2 class="section__title">Зробимо сайт для <em>вашої справи</em></h2>
-          <p class="section__lead">Оберіть свою сферу, щоб побачити, як може виглядати ваш сайт і які задачі він візьме на себе.</p>
+          <p class="tag"><span>Приклади за нішами</span></p>
+          <h2 class="section__title">Як міг би виглядати <em>ваш сайт</em></h2>
+          <p class="section__lead">Оберіть сферу, щоб побачити живий приклад. Сайт гортається сам. Наведіть на нього курсор, і ви зможете гортати й натискати самостійно.</p>
         </header>
 
-        <ul class="niches" data-reveal>
-          <li class="niche" style="--tint:#FF8A3D">
-            <div class="niche__site">
-              <img src="assets/img/concepts/cafe.webp" width="960" height="640" loading="lazy" alt="Офіціант несе тацю з чотирма чашками кави вздовж барної стійки">
-              <span class="niche__nav"><b>Зерно</b><i></i><i></i><i></i></span>
-              <span class="niche__hero"><strong>Кава й сніданки з&nbsp;8:00</strong><span class="niche__btn">Меню</span></span>
-            </div>
-            <h3 class="niche__name">Кафе й ресторани</h3>
-            <p class="niche__get">Меню з фото, бронь столика й доставка</p>
-          </li>
-          <li class="niche" style="--tint:#FF4F7B">
-            <div class="niche__site">
-              <img src="assets/img/concepts/salon.webp" width="960" height="720" loading="lazy" alt="Руки зі свіжим нюдовим манікюром на темній тканині">
-              <span class="niche__nav"><b>Лак</b><i></i><i></i><i></i></span>
-              <span class="niche__hero"><strong>Манікюр без черги</strong><span class="niche__btn">Записатися</span></span>
-            </div>
-            <h3 class="niche__name">Клініки й салони</h3>
-            <p class="niche__get">Онлайн-запис і нагадування в Telegram</p>
-          </li>
-          <li class="niche" style="--tint:#3F63FF">
-            <div class="niche__site">
-              <img src="assets/img/concepts/rent.webp" width="960" height="960" loading="lazy" alt="Відчинене вікно спальні з кованим балконом над ліжком">
-              <span class="niche__nav"><b>Дім на день</b><i></i><i></i><i></i></span>
-              <span class="niche__hero"><strong>Квартири подобово в&nbsp;центрі</strong><span class="niche__btn">Обрати дати</span></span>
-            </div>
-            <h3 class="niche__name">Нерухомість і оренда</h3>
-            <p class="niche__get">Каталог із фільтрами, календар і бронь</p>
-          </li>
-          <li class="niche" style="--tint:#1E8E5A">
-            <div class="niche__site">
-              <img src="assets/img/concepts/shop.webp" width="960" height="624" loading="lazy" alt="Стос складених вовняних пледів на дерев’яному столі">
-              <span class="niche__nav"><b>Тепло</b><i></i><i></i><i></i></span>
-              <span class="niche__hero"><strong>Пледи й текстиль для дому</strong><span class="niche__btn">До каталогу</span></span>
-            </div>
-            <h3 class="niche__name">Магазини</h3>
-            <p class="niche__get">Каталог, кошик і оплата карткою</p>
-          </li>
-          <li class="niche" style="--tint:#FFC23D;--tint-ink:#101522">
-            <div class="niche__site">
-              <img src="assets/img/concepts/auto.webp" width="960" height="1438" loading="lazy" alt="Майстер ремонтує підвіску піднятого автомобіля в гаражі">
-              <span class="niche__nav"><b>Гараж&nbsp;12</b><i></i><i></i><i></i></span>
-              <span class="niche__hero"><strong>Ремонт підвіски за&nbsp;1&nbsp;день</strong><span class="niche__btn">Записатися</span></span>
-            </div>
-            <h3 class="niche__name">Послуги: майстри, ремонт, авто</h3>
-            <p class="niche__get">Ціни на послуги й заявка за хвилину</p>
-          </li>
-          <li class="niche" style="--tint:#7B4DFF">
-            <div class="niche__site">
-              <img src="assets/img/concepts/course.webp" width="960" height="640" loading="lazy" alt="Людина пише в блокноті поруч із ноутбуком">
-              <span class="niche__nav"><b>Почни писати</b><i></i><i></i><i></i></span>
-              <span class="niche__hero"><strong>Онлайн-курс копірайтингу</strong><span class="niche__btn">Програма</span></span>
-            </div>
-            <h3 class="niche__name">Курси й експерти</h3>
-            <p class="niche__get">Програма, оплата й доступ до уроків у боті</p>
-          </li>
-        </ul>
+        <div class="show" data-reveal>
+          <div class="show__tabs" role="tablist" aria-label="Ніші">
+            <button class="show__tab" type="button" role="tab" id="tab-shop" aria-controls="site-shop" aria-selected="true" style="--tint:#B4532A">
+              <span class="show__name">Магазин одягу</span>
+              <span class="show__get">Каталог, розміри, кошик і оплата</span>
+            </button>
+            <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#3F63FF">
+              <span class="show__name">Готель <span class="show__soon">Готуємо</span></span>
+              <span class="show__get">Номери, календар цін і бронювання</span>
+            </button>
+            <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#FF4F7B">
+              <span class="show__name">Салон краси <span class="show__soon">Готуємо</span></span>
+              <span class="show__get">Послуги, майстри й онлайн-запис</span>
+            </button>
+            <button class="show__tab" type="button" role="tab" aria-selected="false" aria-disabled="true" style="--tint:#1E8E5A">
+              <span class="show__name">Магазин техніки <span class="show__soon">Готуємо</span></span>
+              <span class="show__get">Фільтри, порівняння й характеристики</span>
+            </button>
+          </div>
 
-        <p class="niches__note">Це приклади концепцій, а не виконані проєкти. Фото з Wikimedia Commons, автори:
-          <a href="https://commons.wikimedia.org/wiki/File:Serving_coffee_in_a_cafe_during_the_morning_hours_with_a_waiter_carrying_a_tray_of_drinks_for_customers.jpg" rel="noopener" target="_blank">Shixart1985</a> (CC BY 2.0),
-          <a href="https://commons.wikimedia.org/wiki/File:Manikyr.jpg" rel="noopener" target="_blank">Siljeharstad</a> (CC BY-SA 4.0),
-          <a href="https://commons.wikimedia.org/wiki/File:Open_bedroom_window_in_Paris.jpg" rel="noopener" target="_blank">John Towner</a> (CC0),
-          <a href="https://commons.wikimedia.org/wiki/File:Kelly_Sikkema_2016-03-09_(Unsplash).jpg" rel="noopener" target="_blank">Kelly Sikkema</a> (CC0),
-          <a href="https://commons.wikimedia.org/wiki/File:Car_mechanic_worker_repairing_suspension_of_lifted_automobile_at_auto_repair_garage_shop.jpg" rel="noopener" target="_blank">Shixart1985</a>,
-          <a href="https://commons.wikimedia.org/wiki/File:Person_writing_in_notebook_while_using_laptop_at_a_modern_workspace.jpg" rel="noopener" target="_blank">Shixart1985</a> (CC BY 2.0).</p>
+          <div class="show__info">
+            <h3 class="show__title">Що отримає ваш магазин</h3>
+            <ul class="show__list">
+              <li>Каталог із фільтрами за категорією, розміром і кольором</li>
+              <li>Швидке додавання в кошик прямо з картки товару</li>
+              <li>Оплата карткою, Apple Pay і частинами</li>
+              <li>Доставка Новою поштою з вибором відділення</li>
+              <li>Повідомлення про нове замовлення у ваш Telegram</li>
+            </ul>
+            <a class="btn btn--primary" href="#contact"><span class="btn__label" data-text="Хочу такий магазин">Хочу такий магазин</span></a>
+          </div>
+
+          <div class="browser" id="browser">
+            <div class="browser__bar">
+              <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser__url">вашмагазин.укр</span>
+              <button class="browser__play" type="button" aria-pressed="false" hidden>
+                <span class="browser__icon" aria-hidden="true"></span><span class="browser__state">Пауза</span>
+              </button>
+            </div>
+            <span class="browser__progress" aria-hidden="true"><i></i></span>
+            <p class="browser__toast" role="status" aria-live="polite"></p>
+
+            <!-- Мінісайт KROI: магазин одягу. Свій шрифт (Cormorant Garamond) підвантажується, коли блок поруч. -->
+            <div class="browser__view" id="site-shop" role="tabpanel" aria-labelledby="tab-shop" tabindex="0">
+              <div class="kroi">
+                <svg width="0" height="0" class="k-sprite" aria-hidden="true">
+                  <symbol id="k-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+                  <symbol id="k-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+                  <symbol id="k-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+                </svg>
+
+                <p class="k-promo">Безкоштовна доставка від 2&nbsp;000&nbsp;₴ · Обмін і повернення 14 днів</p>
+
+                <div class="k-head">
+                  <span class="k-burger" aria-hidden="true"><i></i></span>
+                  <span class="k-logo">KROI</span>
+                  <span class="k-nav"><span>Новинки</span><span>Жінкам</span><span>Чоловікам</span><span>Аксесуари</span><span class="k-sale">Sale</span></span>
+                  <span class="k-tools">
+                    <span class="k-icon k-icon--hide"><svg><use href="#k-search"/></svg></span>
+                    <span class="k-icon k-icon--hide"><svg><use href="#k-heart"/></svg></span>
+                    <button class="k-icon k-bag" type="button" aria-expanded="false" aria-label="Кошик, товарів: 0"><svg><use href="#k-bag"/></svg><b class="k-count">0</b></button>
+                  </span>
+                  <div class="k-cart" hidden>
+                    <p class="k-cart__title">Кошик</p>
+                    <ul class="k-cart__list"></ul>
+                    <p class="k-cart__empty">Кошик порожній. Оберіть розмір на картці товару.</p>
+                    <p class="k-cart__sum" hidden>Разом <b></b></p>
+                    <button class="k-btn k-cart__go" type="button" hidden>Оформити замовлення</button>
+                    <p class="k-cart__note" hidden>Тут буде оплата карткою, Apple Pay або частинами. Це демо, замовлення не створюється.</p>
+                  </div>
+                </div>
+
+                <div class="k-hero" data-stop="2200">
+                  <img class="k-hero__wide" src="assets/img/kroi/hero.webp" width="1280" height="667" loading="lazy" decoding="async" alt="Жінка в сонцезахисних окулярах і пальті з пакетами покупок">
+                  <img class="k-hero__tall" src="assets/img/kroi/hero-m.webp" width="720" height="900" loading="lazy" decoding="async" alt="">
+                  <div class="k-hero__text">
+                    <p class="k-kicker">Осінь і зима 2026</p>
+                    <p class="k-h1">Тепло, яке пасує</p>
+                    <span class="k-btn">Дивитися колекцію</span>
+                  </div>
+                </div>
+
+                <div class="k-sec" data-stop="1000">
+                  <div class="k-cats">
+                    <figure class="k-cat"><img src="assets/img/kroi/cat-women.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><figcaption>Жінкам</figcaption></figure>
+                    <figure class="k-cat"><img src="assets/img/kroi/cat-men.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><figcaption>Чоловікам</figcaption></figure>
+                    <figure class="k-cat"><img src="assets/img/kroi/cat-acc.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><figcaption>Аксесуари</figcaption></figure>
+                  </div>
+                </div>
+
+                <div class="k-sec" data-stop="2600">
+                  <div class="k-row">
+                    <p class="k-h2">Новинки</p>
+                    <span class="k-filters" role="group" aria-label="Фільтр товарів">
+                      <button class="k-chip is-on" type="button" data-f="all">Усі</button>
+                      <button class="k-chip" type="button" data-f="outer">Верхній одяг</button>
+                      <button class="k-chip" type="button" data-f="knit">Трикотаж</button>
+                      <button class="k-chip" type="button" data-f="dress">Сукні</button>
+                    </span>
+                  </div>
+                  <ul class="k-grid">
+                    <li class="k-card" data-cat="knit" data-name="Светр оверсайз" data-price="1890">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-sweater.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="k-badge">Новинка</span>
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Светр оверсайз з вовною</p>
+                      <p class="k-card__price">1&nbsp;890&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#EDE4D6"></i><i style="--c:#5B544C"></i><i style="--c:#9C3B2E"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Джинсова куртка" data-price="2490">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-denim.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Джинсова куртка вільного крою</p>
+                      <p class="k-card__price">2&nbsp;490&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#7DA2C8"></i><i style="--c:#2E3A4E"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Пуховик із капюшоном" data-price="4290">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-puffer.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="k-badge k-badge--sale">−20%</span>
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></div>
+                      </div>
+                      <p class="k-card__name">Пуховик із капюшоном</p>
+                      <p class="k-card__price"><b>4&nbsp;290&nbsp;₴</b> <s>5&nbsp;360&nbsp;₴</s></p>
+                      <span class="k-dots"><i style="--c:#2B3445"></i><i style="--c:#1A1A1A"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Куртка зі шкіри" data-price="5990">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-leather.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></div>
+                      </div>
+                      <p class="k-card__name">Куртка зі шкіри, коньячна</p>
+                      <p class="k-card__price">5&nbsp;990&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#8A5236"></i><i style="--c:#1A1A1A"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Жилет зі штучного хутра" data-price="3290">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-fur.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="k-badge">Новинка</span>
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Жилет зі штучного хутра</p>
+                      <p class="k-card__price">3&nbsp;290&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#B9B6B1"></i><i style="--c:#E9E2D6"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="dress" data-name="Сукня міді" data-price="2190">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-dress.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Сукня міді з відкритою спиною</p>
+                      <p class="k-card__price">2&nbsp;190&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#1A1A1A"></i><i style="--c:#6E2A35"></i></span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="k-look" data-stop="1000">
+                  <img src="assets/img/kroi/look.webp" width="1280" height="534" loading="lazy" decoding="async" alt="">
+                  <div class="k-look__text">
+                    <p class="k-kicker">Lookbook</p>
+                    <p class="k-h2">Осінь у місті: 12 образів</p>
+                    <span class="k-btn k-btn--light">Дивитися</span>
+                  </div>
+                </div>
+
+                <ul class="k-perks">
+                  <li><b>Доставка за 1–2 дні</b>Новою поштою по всій Україні</li>
+                  <li><b>Примірка при отриманні</b>Оплачуєте лише те, що підійшло</li>
+                  <li><b>Оплата частинами</b>До 4 платежів без переплати</li>
+                  <li><b>Обмін 14 днів</b>Без пояснення причин</li>
+                </ul>
+
+                <div class="k-sub">
+                  <p class="k-h2">−10% на перше замовлення</p>
+                  <p>Новинки й закриті розпродажі в нашому Telegram-каналі.</p>
+                  <span class="k-btn">Підписатися</span>
+                </div>
+
+                <div class="k-foot">
+                  <span class="k-logo">KROI</span>
+                  <p><b>Покупцям</b><span>Доставка й оплата</span><span>Обмін і повернення</span><span>Таблиця розмірів</span></p>
+                  <p><b>KROI</b><span>Про бренд</span><span>Магазини</span><span>Контакти</span></p>
+                  <p><b>Ми в мережі</b><span>Instagram</span><span>Telegram</span><span>TikTok</span></p>
+                  <p class="k-copy">© 2026 KROI. Концепт сайту від Kolo Studio</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="niches__note">Це концепції, а не виконані проєкти. Назва KROI вигадана. Фото з Wikimedia Commons (CC0), автори:
+          freestocks.org, Pete Bellis, Remy_Loz, Valerie Elash, Isaac Castillejos, Dami Adebayo, Kira Ikonnikova.</p>
       </div>
     </section>
 
@@ -795,6 +941,6 @@
     </button>
   </div>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=20261204" defer></script>
 </body>
 </html>
