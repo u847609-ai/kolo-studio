@@ -11,14 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206c">
   <script>
-    /* js — можно прятать то, что потом проявится; seen — знак уже перещёлкивался в этой сессии */
+    /* js — можно прятать то, что потом проявится; seen — знак уже перещёлкивался в этой сессии;
+       intro — заставка 1711 → 1S11 при первом открытии за сессию, не при «уменьшить движение» */
     (function (d) {
       d.classList.add('js');
       try {
         var a = sessionStorage.getItem('accent'); if (a) d.dataset.accent = a;
         if (sessionStorage.getItem('seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-seen');
+        else d.classList.add('has-intro');
       } catch (e) {}
     })(document.documentElement);
   </script>
@@ -34,6 +36,38 @@
       <path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/>
     </symbol>
   </svg>
+
+  <!-- Заставка: 1711 поднимается из-под маски, «7» перещёлкивается в «S», линия, экран расходится -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__half intro__half--top"></div>
+    <div class="intro__half intro__half--bottom"></div>
+    <div class="intro__mark">
+      <svg class="intro__logo" viewBox="0 -30 3394 1460">
+        <defs>
+          <linearGradient id="intro-chrome" gradientUnits="userSpaceOnUse" x1="1697" y1="-30" x2="1697" y2="1400">
+            <stop offset="0" stop-color="#FBFBF9"/>
+            <stop offset=".3" stop-color="#C9CBCF"/>
+            <stop offset=".49" stop-color="#6F7177"/>
+            <stop offset=".53" stop-color="#232427"/>
+            <stop offset=".58" stop-color="#8A8C92"/>
+            <stop offset=".78" stop-color="#E4E5E8"/>
+            <stop offset="1" stop-color="#8C8E94"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#intro-chrome)">
+          <path class="intro__gl" style="--i:0" d="M316 1400V360L0 472V181L598 -30H620V1400Z"/>
+          <g class="intro__gl" style="--i:1"><g class="intro__roll">
+            <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
+            <path transform="translate(0 1500)" d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
+          </g></g>
+          <path class="intro__gl" style="--i:2" d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/>
+          <path class="intro__gl" style="--i:3" d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/>
+        </g>
+      </svg>
+      <span class="intro__rule"></span>
+      <span class="intro__sub mono">Studio · сайти та боти</span>
+    </div>
+  </div>
 
   <header class="header">
     <div class="wrap header__row">
@@ -517,6 +551,6 @@
     <button type="button" data-set="chrome" aria-pressed="false"><i style="background:linear-gradient(180deg,#F6F6F4,#9A9DA3)"></i>Хром</button>
   </div>
 
-  <script src="assets/js/main.js?v=20261206b" defer></script>
+  <script src="assets/js/main.js?v=20261206c" defer></script>
 </body>
 </html>

@@ -5,8 +5,10 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const wide = matchMedia('(min-width: 1200px)');
   const seen = root.classList.contains('is-seen');
+  const intro = root.classList.contains('has-intro');   /* 1711 → 1S11 показала заставка */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   try { sessionStorage.setItem('seen', '1'); } catch (e) {}
+  if (intro) setTimeout(() => document.querySelector('.intro')?.remove(), 2800);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 
   /* ---------- Знак: 1711 → 1S11, блик от курсора ---------- */
@@ -18,7 +20,7 @@
   const setS = (on) => plate.classList.toggle('is-s', on);
   let live = false;                                  /* вход закончен — можно трогать */
 
-  if (seen) {
+  if (seen || intro) {
     plate.classList.add('no-tr'); setS(true);
     plate.getBoundingClientRect();
     requestAnimationFrame(() => plate.classList.remove('no-tr'));
@@ -54,7 +56,7 @@
     };
     requestAnimationFrame(step);
   };
-  setTimeout(sweep, reduce ? 0 : seen ? 900 : 2150);
+  setTimeout(sweep, reduce ? 0 : seen ? 900 : intro ? 2700 : 2150);   /* = --t0 + 0,75 с */
 
   if (fine && !reduce) {
     hero.addEventListener('pointermove', (e) => {
