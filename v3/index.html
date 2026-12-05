@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206d">
-  <link rel="stylesheet" href="assets/css/niches.css?v=20261206d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206e">
+  <link rel="stylesheet" href="assets/css/niches.css?v=20261206e">
   <script>
     /* js — можно прятать то, что потом проявится; seen — знак уже перещёлкивался в этой сессии;
        intro — заставка 1711 → 1S11 при первом открытии за сессию, не при «уменьшить движение» */
@@ -28,14 +28,13 @@
 </head>
 <body>
 
-  <!-- Знак для шапки и подвала: контуры Geologica 700, острые узлы (../site-v2/DESIGN.md) -->
+  <!-- Знаки для шапки и подвала: контуры Geologica 700, острые узлы (../site-v2/DESIGN.md). «7» — для смены S → 7 при наведении -->
   <svg width="0" height="0" class="sprite" aria-hidden="true">
-    <symbol id="logo" viewBox="0 -30 3394 1460">
-      <path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/>
-      <path d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
-      <path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/>
-      <path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/>
-    </symbol>
+    <defs>
+      <path id="g1" d="M316 1400V360L0 472V181L598 -30H620V1400Z"/>
+      <path id="gS" d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
+      <path id="g7" d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
+    </defs>
   </svg>
 
   <!-- Заставка: 1711 поднимается из-под маски, «7» перещёлкивается в «S», линия, экран расходится -->
@@ -73,7 +72,7 @@
   <header class="header">
     <div class="wrap header__row">
       <a class="logo" href="./" aria-label="1711 Studio — на головну">
-        <svg class="logo__mark" viewBox="0 -30 3394 1460" aria-hidden="true"><use href="#logo"/></svg>
+        <svg class="logo__mark" viewBox="0 -30 3394 1460" aria-hidden="true"><use href="#g1"/><use href="#g1" x="1986"/><use href="#g1" x="2774"/><g class="logo__roll"><use href="#gS"/><use href="#g7" y="-1500"/></g></svg>
         <span class="logo__word mono">Studio</span>
       </a>
       <nav class="nav" id="nav" aria-label="Основне меню">
@@ -446,75 +445,53 @@
           <p class="sec__lead" data-reveal>Проєкти, які вже працюють для клієнтів. На дзвінку покажемо їх детальніше й розповімо, як вони влаштовані.</p>
         </header>
 
-        <article class="case">
-          <div class="case__info" data-reveal>
-            <p class="case__kind mono">Сайт + Telegram-міні-апп</p>
-            <h3 class="case__t">Luxe Apartment</h3>
-            <p class="case__txt">Подобова оренда квартир у Києві. Каталог із 70 квартир, пошук за датами й бронювання через Telegram.</p>
-            <dl class="case__spec">
-              <div><dt class="mono">Каталог</dt><dd>70 квартир</dd></div>
-              <div><dt class="mono">Пошук</dt><dd>за датами й гостями</dd></div>
-              <div><dt class="mono">Бронювання</dt><dd>у Telegram</dd></div>
-            </dl>
-            <a class="case__link" href="https://luxe-apartment.com/" target="_blank" rel="noopener">Відкрити сайт<span class="ext" aria-hidden="true"></span></a>
-          </div>
-
-          <figure class="case__shot marked" data-reveal>
-            <div class="case__bar mono">
-              <span>luxe-apartment.com</span>
-              <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
-            </div>
-            <div class="case__screen">
-              <picture>
-                <source media="(max-width: 599px)" type="image/webp" srcset="assets/img/luxe-m-780.webp 780w, assets/img/luxe-m-1170.webp 1170w" sizes="calc(100vw - 40px)" width="390" height="686">
-                <img src="assets/img/luxe-d-1440.webp" srcset="assets/img/luxe-d-1440.webp 1440w, assets/img/luxe-d-2880.webp 2880w" sizes="(min-width: 1200px) 66vw, calc(100vw - 64px)" width="1440" height="702" loading="lazy" decoding="async" alt="Перший екран сайту Luxe Apartment: заголовок «Не готель. Краще.» і пошук квартир за датами та кількістю гостей">
-              </picture>
-              <div class="lens" aria-hidden="true">
-                <picture>
-                  <source media="(max-width: 599px)" srcset="assets/img/plan-m.svg">
-                  <img src="assets/img/plan-d.svg" alt="" loading="lazy">
-                </picture>
+        <div class="cases">
+          <article class="case">
+            <figure class="case__shot marked" data-reveal>
+              <div class="case__bar mono">
+                <span>luxe-apartment.com</span>
+                <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
               </div>
-              <span class="ring" aria-hidden="true"></span>
-            </div>
-            <figcaption class="case__cap mono"><span class="v-d">Наведіть курсор: під сайтом видно креслення</span><span>Креслення знято з живого сайту за замірами</span></figcaption>
-          </figure>
-        </article>
-
-        <article class="case case--flip">
-          <div class="case__info" data-reveal>
-            <p class="case__kind mono">Лендинг + заявки в Telegram</p>
-            <h3 class="case__t">ІКСТ</h3>
-            <p class="case__txt">Школа інтегративної краніосакральної терапії. Сторінка річної програми навчання: програма, формат, тренери, вартість і заявка, яка одразу приходить адміністратору в Telegram.</p>
-            <dl class="case__spec">
-              <div><dt class="mono">Формат</dt><dd>одна сторінка</dd></div>
-              <div><dt class="mono">Розділи</dt><dd>програма, тренери, питання</dd></div>
-              <div><dt class="mono">Заявки</dt><dd>у Telegram</dd></div>
-            </dl>
-            <a class="case__link" href="https://ikst.com.ua/" target="_blank" rel="noopener">Відкрити сайт<span class="ext" aria-hidden="true"></span></a>
-          </div>
-
-          <figure class="case__shot marked" data-reveal>
-            <div class="case__bar mono">
-              <span>ikst.com.ua</span>
-              <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
-            </div>
-            <div class="case__screen">
-              <picture>
-                <source media="(max-width: 599px)" type="image/webp" srcset="assets/img/ikst-m-780.webp 780w, assets/img/ikst-m-1170.webp 1170w" sizes="calc(100vw - 40px)" width="390" height="686">
-                <img src="assets/img/ikst-d-1440.webp" srcset="assets/img/ikst-d-1440.webp 1440w, assets/img/ikst-d-2880.webp 2880w" sizes="(min-width: 1200px) 66vw, calc(100vw - 64px)" width="1440" height="702" loading="lazy" decoding="async" alt="Перший екран сайту ІКСТ: заголовок «Почни з тіла.», фото практики в колі й картки формату навчання">
-              </picture>
-              <div class="lens" aria-hidden="true">
-                <picture>
-                  <source media="(max-width: 599px)" srcset="assets/img/ikst-plan-m.svg">
-                  <img src="assets/img/ikst-plan-d.svg" alt="" loading="lazy">
-                </picture>
+              <span class="case__progress" aria-hidden="true"><i></i></span>
+              <div class="case__screen" tabindex="0" aria-label="Luxe Apartment: сайт у вікні, його можна гортати">
+                <div class="case__page">
+                  <img src="assets/img/luxe-page-1440.webp" srcset="assets/img/luxe-page-1440.webp 1440w, assets/img/luxe-page-2880.webp 2880w" sizes="(min-width: 1024px) calc(50vw - 60px), calc(100vw - 40px)" width="1440" height="2520" loading="lazy" decoding="async" alt="Сайт Luxe Apartment: перший екран «Не готель. Краще.» з пошуком за датами, зручності, пропозиція на місяць і житлові комплекси">
+                  <div class="lens" aria-hidden="true"><img src="assets/img/luxe-plan.svg" alt="" width="1440" height="2520" loading="lazy"></div>
+                  <span class="ring" aria-hidden="true"></span>
+                </div>
               </div>
-              <span class="ring" aria-hidden="true"></span>
+            </figure>
+            <div class="case__info" data-reveal>
+              <p class="case__kind mono">Сайт + Telegram-міні-апп</p>
+              <h3 class="case__t">Luxe Apartment</h3>
+              <a class="case__link" href="https://luxe-apartment.com/" target="_blank" rel="noopener">Відкрити сайт<span class="ext" aria-hidden="true"></span></a>
+              <p class="case__txt">Подобова оренда квартир у Києві: каталог, пошук за датами й бронювання через Telegram.</p>
             </div>
-            <figcaption class="case__cap mono"><span class="v-d">Наведіть курсор: під сайтом видно креслення</span><span>Креслення знято з живого сайту за замірами</span></figcaption>
-          </figure>
-        </article>
+          </article>
+          <article class="case">
+            <figure class="case__shot marked" data-reveal>
+              <div class="case__bar mono">
+                <span>ikst.com.ua</span>
+                <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
+              </div>
+              <span class="case__progress" aria-hidden="true"><i></i></span>
+              <div class="case__screen" tabindex="0" aria-label="ІКСТ: сайт у вікні, його можна гортати">
+                <div class="case__page">
+                  <img src="assets/img/ikst-page-1440.webp" srcset="assets/img/ikst-page-1440.webp 1440w, assets/img/ikst-page-2880.webp 2880w" sizes="(min-width: 1024px) calc(50vw - 60px), calc(100vw - 40px)" width="1440" height="3634" loading="lazy" decoding="async" alt="Сайт ІКСТ: перший екран «Почни з тіла.» з фото практики в колі, блок про формат навчання й програма модулів">
+                  <div class="lens" aria-hidden="true"><img src="assets/img/ikst-plan.svg" alt="" width="1440" height="3634" loading="lazy"></div>
+                  <span class="ring" aria-hidden="true"></span>
+                </div>
+              </div>
+            </figure>
+            <div class="case__info" data-reveal>
+              <p class="case__kind mono">Лендинг + заявки в Telegram</p>
+              <h3 class="case__t">ІКСТ</h3>
+              <a class="case__link" href="https://ikst.com.ua/" target="_blank" rel="noopener">Відкрити сайт<span class="ext" aria-hidden="true"></span></a>
+              <p class="case__txt">Школа інтегративної краніосакральної терапії: річна програма навчання, формат, тренери й заявка, яка одразу приходить адміністратору в Telegram.</p>
+            </div>
+          </article>
+        </div>
+        <p class="works__cap mono"><span class="v-d">Гортайте сайти у вікнах. Наведіть курсор: під сайтом видно креслення, зняте з живого сайту за замірами</span><span class="v-t">Гортайте сайти у вікнах. «Показати креслення» відкриває креслення, зняте з живого сайту за замірами</span></p>
       </div>
     </section>
 
@@ -1142,7 +1119,7 @@
       <footer class="foot">
         <div class="wrap foot__in">
           <a class="logo" href="./" aria-label="1711 Studio — на головну">
-            <svg class="logo__mark" viewBox="0 -30 3394 1460" aria-hidden="true"><use href="#logo"/></svg>
+            <svg class="logo__mark" viewBox="0 -30 3394 1460" aria-hidden="true"><use href="#g1"/><use href="#g1" x="1986"/><use href="#g1" x="2774"/><g class="logo__roll"><use href="#gS"/><use href="#g7" y="-1500"/></g></svg>
             <span class="logo__word mono">Studio</span>
           </a>
           <p class="foot__what">Сайти та Telegram-боти для бізнесу</p>
@@ -1163,7 +1140,7 @@
     <button type="button" data-set="chrome" aria-pressed="false"><i style="background:linear-gradient(180deg,#F6F6F4,#9A9DA3)"></i>Хром</button>
   </div>
 
-  <script src="assets/js/main.js?v=20261206d" defer></script>
-  <script src="assets/js/niches.js?v=20261206d" defer></script>
+  <script src="assets/js/main.js?v=20261206e" defer></script>
+  <script src="assets/js/niches.js?v=20261206e" defer></script>
 </body>
 </html>

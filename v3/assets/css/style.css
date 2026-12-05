@@ -196,7 +196,10 @@ img, svg { display: block; max-width: 100%; }
 .logo__word { color: var(--fg-3); padding-left: 12px; border-left: 1px solid var(--line); line-height: 20px; }
 .header .logo { transition: opacity .45s var(--ease), translate .45s var(--ease); }
 .header.is-plate .logo { opacity: 0; translate: 0 -8px; pointer-events: none; }   /* пока виден большой знак */
-@media (hover: hover) and (pointer: fine) { .logo:hover .logo__mark { transform: translateY(-2px); } }
+/* наведение: «S» уходит вниз, сверху приходит «7» — 1S11 читается как 1711, как на большом знаке */
+.logo__mark { overflow: hidden; }
+.logo__roll { transition: transform .5s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .logo:hover .logo__roll { transform: translateY(1500px); } }
 
 .nav { grid-column: 4 / 9; display: flex; gap: 32px; }
 .nav a { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 14px; font-weight: 500; color: var(--fg-2); transition: color .3s var(--ease); }
@@ -458,22 +461,19 @@ img, svg { display: block; max-width: 100%; }
 .incl__c:last-child li .mono { color: var(--fg-2); }
 .incl__note { margin-top: 16px; color: var(--fg-2); font-size: 14px; max-width: 34em; }
 
-/* ============ 04. Роботи ============ */
-.case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-.case + .case { margin-top: var(--sp); }
-@media (min-width: 1200px) {   /* второй кейс зеркально: окно слева, описание справа */
-  .case--flip .case__info { grid-column: 9 / 13; grid-row: 1; padding: 0 0 0 40px; }
-  .case--flip .case__shot { grid-column: 1 / 9; grid-row: 1; }
-}
-.case__info { grid-column: 1 / 5; padding-right: 40px; display: grid; gap: 20px; align-content: start; }
-.case__kind { color: var(--t3); }
-.case__t { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
-.case__txt { color: var(--t2); font-size: 18px; line-height: 28px; text-wrap: pretty; }
-.case__spec > div, .contact__spec > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--ln); }
-.case__spec > div:last-child, .contact__spec > div:last-child { border-bottom: 1px solid var(--ln); }
-.case__spec dt, .contact__spec dt { color: var(--t3); }
-.case__spec dd, .contact__spec dd { font-weight: 500; text-align: right; }
-.case__link { justify-self: start; position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; font-weight: 500; }
+/* ============ 04. Роботи: два окна рядом, сайт у зменшеному масштабі гортається всередині ============
+   Знімок — 1440 px сторінки на кілька екранів; у вікні ~660 px він ×0,46, тож видно 1,5–2 екрани. */
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 40px; align-items: start; }
+.case { display: grid; gap: 28px; align-content: start; }
+.case__info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; }
+.case__kind { grid-column: 1 / -1; color: var(--t3); }
+.case__t { font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+.case__txt { grid-column: 1 / -1; max-width: 34em; color: var(--t2); text-wrap: pretty; }
+.contact__spec > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--ln); }
+.contact__spec > div:last-child { border-bottom: 1px solid var(--ln); }
+.contact__spec dt { color: var(--t3); }
+.contact__spec dd { font-weight: 500; text-align: right; }
+.case__link { justify-self: end; position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; font-weight: 500; white-space: nowrap; }
 .case__link::after { content: ""; position: absolute; left: 0; right: 20px; bottom: 9px; height: 1px; background: currentColor; transform-origin: left; transition: transform .45s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .case__link:hover::after { transform: scaleX(0); transform-origin: right; }
@@ -481,17 +481,25 @@ img, svg { display: block; max-width: 100%; }
   .case__link:hover .ext::after { transform: none; }
 }
 
-.case__shot { grid-column: 5 / 13; border: 1px solid var(--rule); background: var(--paper); }
+.case__shot { border: 1px solid var(--rule); background: var(--paper); }
 .case__bar { display: flex; align-items: center; justify-content: space-between; height: 45px; padding-left: 16px; border-bottom: 1px solid var(--rule); color: var(--t3); }
 .case__toggle { height: 44px; padding: 0 16px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--t2); border-left: 1px solid var(--rule); transition: color .3s var(--ease); }
 .case__toggle[aria-pressed="true"] { color: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .case__toggle:hover { color: var(--accent); } }
+.case__progress { position: absolute; z-index: 2; left: 0; right: 0; top: 44px; height: 1px; pointer-events: none; }   /* поверх нижней линии строки адреса, как у «Прикладів» */
+.case__progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; }
 
 @property --r { syntax: '<length-percentage>'; inherits: true; initial-value: 0px; }
-.case__screen { position: relative; aspect-ratio: 1440 / 702; overflow: hidden; background: var(--bg-1); --r: 0px; transition: --r .45s var(--ease); }
-.case__screen picture, .case__screen img { width: 100%; height: 100%; }
-.case__screen > picture img { object-fit: cover; }
+.case__screen {
+  position: relative; aspect-ratio: 1; overflow: hidden auto; scrollbar-width: none;
+  background: var(--bg-1); --r: 0px; transition: --r .45s var(--ease);
+}
+.case__screen::-webkit-scrollbar { display: none; }
+.case__screen:focus-visible { outline-offset: -2px; }
+.case__page { position: relative; }            /* длинный снимок, чертёж и кольцо прокручиваются вместе */
+.case__page img { width: 100%; height: auto; }
 .lens { position: absolute; inset: 0; background: var(--bg-1); clip-path: circle(var(--r) at var(--mx, 50%) var(--my, 50%)); }
+.lens img { height: 100%; }
 .ring {
   position: absolute; left: 0; top: 0; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
   border: 1px solid rgba(237, 237, 234, .55); pointer-events: none;
@@ -502,8 +510,9 @@ img, svg { display: block; max-width: 100%; }
 .case__screen.is-lens .ring { scale: 1; opacity: 1; }
 .case__screen.is-plan { --r: 150%; }
 .case__screen.is-plan .ring { opacity: 0; }
-.case__cap { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--rule); color: var(--t3); }
-@media not ((hover: hover) and (pointer: fine)) { .case__cap .v-d { display: none; } }
+.works__cap { margin-top: 40px; color: var(--t3); }
+@media not ((hover: hover) and (pointer: fine)) { .works__cap .v-d { display: none; } }
+@media (hover: hover) and (pointer: fine) { .works__cap .v-t { display: none; } }
 
 /* ============ 05. Приклади: вкладки ниш + окно с живым мини-сайтом ============
    Рамка — в системе 1711 (строки с линиями, моно-индексы, окно как у кейсов). Сами мини-сайты — niches.css. */
@@ -665,10 +674,6 @@ img, svg { display: block; max-width: 100%; }
   .step::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease); }
   .step.is-on::after { transform: none; }
 
-  .case__info { grid-column: 1 / -1; padding-right: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin-bottom: 40px; }
-  .case__info > :not(.case__spec) { grid-column: 1; }
-  .case__spec { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
-  .case__shot { grid-column: 1 / -1; }
 
   .show { grid-template-rows: none; }
   .show__tabs { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; padding-right: 0; margin-bottom: 32px; }
@@ -697,6 +702,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 @media (max-width: 1023px) {
+  .cases { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }   /* окно во всю ширину: два по 330 px на 768 — мелко */
   .sec__idx, .h2, .sec__lead { grid-column: 1 / -1; }
   .sec__idx { padding-top: 0; }
   .sec__head { margin-bottom: 56px; }
@@ -761,11 +767,8 @@ img, svg { display: block; max-width: 100%; }
   .steps { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .step { padding-right: 0; }
 
-  .case__info { grid-template-columns: minmax(0, 1fr); }
-  .case__spec { grid-column: 1; grid-row: auto; }
-  .case__t { font-size: 32px; }
-  .case__screen { aspect-ratio: 390 / 686; }
-  .case__cap { flex-direction: column; gap: 4px; }
+  .case { gap: 20px; }
+  .case__t { font-size: 28px; }
 
   .show__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .show__tab { grid-template-columns: 32px minmax(0, 1fr); padding: 14px 0 15px; }
@@ -783,7 +786,6 @@ img, svg { display: block; max-width: 100%; }
   .tune button { padding: 0 8px; }
 }
 
-@media (min-width: 600px) and (max-width: 767px) { .case__screen { aspect-ratio: 1440 / 702; } }
 
 /* ============ Без движения: всё сразу в конечном виде ============ */
 @media (prefers-reduced-motion: reduce) {

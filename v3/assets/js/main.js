@@ -184,16 +184,25 @@
   onScroll();
 
   /* ---------- Роботи: рентген под курсором и кнопка «Показати креслення» ---------- */
+  /* Снимок длинный и гортается внутри окна: координаты рентгена — от верха снимка, а не окна */
   document.querySelectorAll('.case__shot').forEach((shot) => {
     const scr = shot.querySelector('.case__screen');
+    const pg = shot.querySelector('.case__page');
     const tog = shot.querySelector('.case__toggle');
+    const bar = shot.querySelector('.case__progress i');
+    let px = 0, py = 0;
+    const aim = () => {
+      const r = pg.getBoundingClientRect();
+      pg.style.setProperty('--mx', `${(px - r.left).toFixed(1)}px`);
+      pg.style.setProperty('--my', `${(py - r.top).toFixed(1)}px`);
+    };
+    scr.addEventListener('scroll', () => {
+      const max = scr.scrollHeight - scr.clientHeight;
+      bar.style.setProperty('--p', max > 0 ? (scr.scrollTop / max).toFixed(4) : 0);
+      if (scr.classList.contains('is-lens')) aim();   /* колесо двигает сайт — круг остаётся под курсором */
+    }, { passive: true });
     if (fine) {
-      scr.addEventListener('pointermove', (e) => {
-        const r = scr.getBoundingClientRect();
-        scr.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
-        scr.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
-        scr.classList.add('is-lens');
-      });
+      scr.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; aim(); scr.classList.add('is-lens'); });
       scr.addEventListener('pointerleave', () => scr.classList.remove('is-lens'));
     }
     tog.addEventListener('click', () => {
