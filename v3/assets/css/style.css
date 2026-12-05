@@ -192,8 +192,6 @@ img, svg { display: block; max-width: 100%; }
 /* 21 px по высоте знака с выносами = 3394 × 1460 ед. → 48.8 px; размер задан явно, чтобы колонка не ужимала знак */
 .logo__mark { flex: none; width: 48.8px; height: 21px; max-width: none; fill: var(--fg); transition: transform .45s var(--spring); }
 .logo__word { color: var(--fg-3); padding-left: 12px; border-left: 1px solid var(--line); line-height: 20px; }
-.header .logo { transition: opacity .45s var(--ease), translate .45s var(--ease); }
-.header.is-plate .logo { opacity: 0; translate: 0 -8px; pointer-events: none; }   /* пока виден большой знак */
 /* наведение: «S» уходит вниз, сверху приходит «7» — 1S11 читается как 1711, как на большом знаке */
 .logo__mark { overflow: hidden; }
 .logo__roll { transition: transform .5s var(--ease); }

@@ -133,12 +133,10 @@
     });
   }
 
-  /* ---------- Шапка: фон после 20 px; знак в шапке прячется, пока виден большой; меню ---------- */
+  /* ---------- Шапка: фон после 20 px; меню. Виден ли большой знак — для его самосмены раз в 12 с ---------- */
   const header = document.querySelector('.header');
   let plateIn = true;
-  const syncHeader = () => header.classList.toggle('is-plate', plateIn && wide.matches);
-  new IntersectionObserver((es) => { plateIn = es[0].isIntersecting; syncHeader(); }, { rootMargin: '-72px 0px 0px 0px' }).observe(svg);
-  wide.addEventListener('change', syncHeader);
+  new IntersectionObserver((es) => { plateIn = es[0].isIntersecting; }, { rootMargin: '-72px 0px 0px 0px' }).observe(svg);
 
   const burger = header.querySelector('.burger');
   const setMenu = (open) => {
