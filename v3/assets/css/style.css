@@ -35,8 +35,6 @@
   --sp: 136px;                /* отступ секции */
   --t0: .15s;                 /* старт каскада первого экрана */
 }
-[data-accent="carmine"] { --accent: #DF3A4A; --fill: #DF3A4A; }
-[data-accent="chrome"]  { --accent: #A9ADB5; --fill: #FFFFFF; --on-fill: #0D0D0F; }
 @media (max-width: 1023px) { :root { --m: 32px; --sp: 104px; } }
 @media (max-width: 767px)  { :root { --m: 20px; --hh: 64px; --sp: 80px; } }
 
@@ -453,7 +451,8 @@ img, svg { display: block; max-width: 100%; }
 .incl__c:first-child { grid-column: 1 / 7; padding-right: 32px; }
 .incl__c:last-child { grid-column: 7 / 13; padding-left: 32px; border-left: 1px solid var(--line); }
 .incl__t { color: var(--fg-3); margin-bottom: 16px; font-weight: 400; }
-.incl__c:first-child ul { columns: 2; column-gap: 32px; }
+/* сеткой, а не columns: пункты идут парами по строкам, обе колонки кончаются на одной линии (8 = 4 × 2) */
+.incl__c:first-child ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
 .incl li { position: relative; break-inside: avoid; padding: 7px 0 7px 22px; }
 .incl li::before { content: ""; position: absolute; left: 0; top: 18px; width: 10px; height: 1px; background: var(--accent); }
 .incl__c:last-child li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-left: 0; border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -483,36 +482,33 @@ img, svg { display: block; max-width: 100%; }
 
 .case__shot { border: 1px solid var(--rule); background: var(--paper); }
 .case__bar { display: flex; align-items: center; justify-content: space-between; height: 45px; padding-left: 16px; border-bottom: 1px solid var(--rule); color: var(--t3); }
-.case__toggle { height: 44px; padding: 0 16px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--t2); border-left: 1px solid var(--rule); transition: color .3s var(--ease); }
-.case__toggle[aria-pressed="true"] { color: var(--accent); }
-@media (hover: hover) and (pointer: fine) { .case__toggle:hover { color: var(--accent); } }
+.case__host { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.case__view { flex: none; display: flex; }
+.case__view button {
+  height: 44px; padding: 0 16px; border-left: 1px solid var(--rule); color: var(--t3);
+  font: inherit; letter-spacing: inherit; text-transform: inherit; transition: color .3s var(--ease);
+}
+.case__view button[aria-pressed="true"] { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .case__view button:hover { color: var(--t1); } .case__view button[aria-pressed="true"]:hover { color: var(--accent); } }
+.v-short { display: none; }
 .case__progress { position: absolute; z-index: 2; left: 0; right: 0; top: 44px; height: 1px; pointer-events: none; }   /* поверх нижней линии строки адреса, как у «Прикладів» */
 .case__progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; }
 
-@property --r { syntax: '<length-percentage>'; inherits: true; initial-value: 0px; }
-.case__screen {
-  position: relative; aspect-ratio: 1; overflow: hidden auto; scrollbar-width: none;
-  background: var(--bg-1); --r: 0px; transition: --r .45s var(--ease);
+/* Окно квадратное. «Телефон»: экран сайта сжимается в смартфон по центру (высота окна − 2 × 24, пропорции 390 × 844),
+   внутри — мобильная версия. Ширина телефона = (100cqh − 48px) × 390 / 844, половина — × .2311 */
+.case__screen { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--bg-1); container-type: size; }
+.case__dev {
+  position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none;
+  border: 1px solid transparent; background: var(--bg-1);
+  transition: inset .7s var(--ease), border-radius .7s var(--ease), border-color .7s var(--ease);
 }
-.case__screen::-webkit-scrollbar { display: none; }
-.case__screen:focus-visible { outline-offset: -2px; }
-.case__page { position: relative; }            /* длинный снимок, чертёж и кольцо прокручиваются вместе */
-.case__page img { width: 100%; height: auto; }
-.lens { position: absolute; inset: 0; background: var(--bg-1); clip-path: circle(var(--r) at var(--mx, 50%) var(--my, 50%)); }
-.lens img { height: 100%; }
-.ring {
-  position: absolute; left: 0; top: 0; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
-  border: 1px solid rgba(237, 237, 234, .55); pointer-events: none;
-  transform: translate(var(--mx, 50%), var(--my, 50%)); scale: 0; opacity: 0;
-  transition: scale .45s var(--spring), opacity .3s var(--ease);
-}
-.case__screen.is-lens { --r: 120px; cursor: crosshair; }
-.case__screen.is-lens .ring { scale: 1; opacity: 1; }
-.case__screen.is-plan { --r: 150%; }
-.case__screen.is-plan .ring { opacity: 0; }
+.case__dev::-webkit-scrollbar { display: none; }
+.case__dev:focus-visible { outline-offset: -2px; }
+.case__screen.is-m .case__dev { inset: 24px calc(50% - (100cqh - 48px) * .2311); border-radius: 28px; border-color: rgba(237, 237, 234, .3); }
+.case__img { width: 100%; height: auto; transition: opacity .22s var(--ease); }
+.case__dev.is-fade .case__img { opacity: 0; }
+.case__img[hidden] { display: none; }            /* img { display: block } перебивает атрибут hidden */
 .works__cap { margin-top: 40px; color: var(--t3); }
-@media not ((hover: hover) and (pointer: fine)) { .works__cap .v-d { display: none; } }
-@media (hover: hover) and (pointer: fine) { .works__cap .v-t { display: none; } }
 
 /* ============ 05. Приклади: вкладки ниш + окно с живым мини-сайтом ============
    Рамка — в системе 1711 (строки с линиями, моно-индексы, окно как у кейсов). Сами мини-сайты — niches.css. */
@@ -592,9 +588,15 @@ img, svg { display: block; max-width: 100%; }
   border: 0; border-bottom: 1px solid rgba(237, 237, 234, .28); border-radius: 0; padding: 10px 0 11px; outline: 0;
   transition: border-color .3s var(--ease);
 }
-.field textarea { resize: vertical; min-height: 92px; }
+.field textarea { display: block; resize: vertical; min-height: 92px; }
 .field input:focus, .field textarea:focus { border-color: var(--accent); }
 .field.is-bad input { border-color: var(--bad); }
+/* Мигающий курсор в пустом «Коротко про справу»: видно, что сюда пишут. Настоящий появляется только в фокусе,
+   а фокус при загрузке поднял бы клавиатуру на телефоне. Свой стоит там, где начнётся текст (отступ 10 + (24 − 20) / 2) */
+.field__box { position: relative; display: block; }
+.caret { position: absolute; left: 0; top: 12px; width: 1px; height: 20px; background: var(--fg); pointer-events: none; animation: caret 1.1s steps(1) infinite; }
+.field textarea:focus + .caret, .field textarea:not(:placeholder-shown) + .caret { display: none; }
+@keyframes caret { 50% { opacity: 0; } }
 
 .chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; }
@@ -624,17 +626,6 @@ img, svg { display: block; max-width: 100%; }
 .foot__nav a { display: inline-flex; align-items: center; height: 44px; color: var(--fg-3); transition: color .3s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .foot__nav a:hover { color: var(--fg); } }
 .foot__c { grid-column: 11 / 13; justify-self: end; color: var(--fg-3); }
-
-/* ============ Переключатель акцента (временный) ============ */
-.tune {
-  position: fixed; left: 16px; bottom: 16px; z-index: 50;
-  display: flex; align-items: center; gap: 2px; padding: 0 4px 0 14px;
-  background: var(--bg-1); border: 1px solid var(--line); color: var(--fg-3);
-}
-.tune__t { padding-right: 8px; }
-.tune button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px; font: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--fg-3); }
-.tune button[aria-pressed="true"] { color: var(--fg); }
-.tune i { width: 10px; height: 10px; }
 
 /* ============ Адаптив ============ */
 @media (min-width: 1200px) {
@@ -724,6 +715,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 @media (max-width: 767px) {
+  .incl__c:first-child ul { column-gap: 20px; }
   .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cols i:nth-child(n+5) { display: none; }
   .cols i:nth-child(4) { border-right: 1px solid var(--line-2); }
@@ -769,6 +761,10 @@ img, svg { display: block; max-width: 100%; }
 
   .case { gap: 20px; }
   .case__t { font-size: 28px; }
+  .v-long { display: none; }
+  .v-short { display: inline; }
+  .case__view button { padding: 0 12px; }
+  .case__screen.is-m .case__dev { inset: 12px calc(50% - (100cqh - 24px) * .2311); border-radius: 18px; }
 
   .show__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .show__tab { grid-template-columns: 32px minmax(0, 1fr); padding: 14px 0 15px; }
@@ -781,9 +777,6 @@ img, svg { display: block; max-width: 100%; }
 
   .form__grid { grid-template-columns: minmax(0, 1fr); }
   .form__end .btn { width: 100%; }
-  .tune { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; padding: 0 4px; }
-  .tune__t { display: none; }
-  .tune button { padding: 0 8px; }
 }
 
 

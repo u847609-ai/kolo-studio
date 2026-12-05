@@ -72,7 +72,16 @@
   const sHit = plate.querySelector('.gl--s');
   sHit.addEventListener('pointerenter', (e) => { if (live && e.pointerType === 'mouse') setS(false); });
   sHit.addEventListener('pointerleave', (e) => { if (live && e.pointerType === 'mouse') setS(true); });
-  sHit.addEventListener('click', (e) => { if (live && e.pointerType !== 'mouse') setS(!plate.classList.contains('is-s')); });
+  /* Нажатие на знак (телефон и компьютер) и сам знак раз в 12 с: «7» на 1,4 с и обратно «S», по металлу проходит блик.
+     Сам — только когда знак на экране, вкладка открыта и курсор не над первым экраном */
+  let busy = false;
+  const flip = () => {
+    if (!live || busy || reduce) return;
+    busy = true; setS(false); sweep();
+    setTimeout(() => { setS(true); busy = false; }, 1400);
+  };
+  plate.addEventListener('click', flip);
+  if (!reduce) setInterval(() => { if (plateIn && !document.hidden && !hero.matches(':hover')) flip(); }, 12000);
 
   /* ---------- Замер: за сколько открылась эта страница (first-contentful-paint) ---------- */
   const fcpEl = document.querySelector('.fcp');
@@ -183,34 +192,53 @@
   addEventListener('resize', queue);
   onScroll();
 
-  /* ---------- Роботи: рентген под курсором и кнопка «Показати креслення» ---------- */
-  /* Снимок длинный и гортается внутри окна: координаты рентгена — от верха снимка, а не окна */
-  document.querySelectorAll('.case__shot').forEach((shot) => {
+  /* ---------- Роботи: «Комп’ютер / Телефон». Окно сжимается в смартфон, внутри — мобильная версия того же сайта ----------
+     Порядок: окно начинает сжиматься с десктопным снимком (видно, что это тот же сайт) → через 0,3 с снимок гаснет →
+     подменяется мобильным с той же долей прокрутки → проявляется. Каждое окно один раз само показывает переход,
+     когда впервые видно на 60 %: на телефон через 1,2 с, обратно ещё через 3,2 с. Любое касание окна это отменяет. */
+  document.querySelectorAll('.case__shot').forEach((shot, idx) => {
     const scr = shot.querySelector('.case__screen');
-    const pg = shot.querySelector('.case__page');
-    const tog = shot.querySelector('.case__toggle');
+    const dev = shot.querySelector('.case__dev');
+    const img = { d: dev.querySelector('[data-v="d"]'), m: dev.querySelector('[data-v="m"]') };
+    const btns = [...shot.querySelectorAll('.case__view button')];
     const bar = shot.querySelector('.case__progress i');
-    let px = 0, py = 0;
-    const aim = () => {
-      const r = pg.getBoundingClientRect();
-      pg.style.setProperty('--mx', `${(px - r.left).toFixed(1)}px`);
-      pg.style.setProperty('--my', `${(py - r.top).toFixed(1)}px`);
+    let v = 'd', steps = [], demo = [], touched = false;
+
+    const progress = () => {
+      const max = dev.scrollHeight - dev.clientHeight;
+      bar.style.setProperty('--p', max > 0 ? (dev.scrollTop / max).toFixed(4) : 0);
     };
-    scr.addEventListener('scroll', () => {
-      const max = scr.scrollHeight - scr.clientHeight;
-      bar.style.setProperty('--p', max > 0 ? (scr.scrollTop / max).toFixed(4) : 0);
-      if (scr.classList.contains('is-lens')) aim();   /* колесо двигает сайт — круг остаётся под курсором */
-    }, { passive: true });
-    if (fine) {
-      scr.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; aim(); scr.classList.add('is-lens'); });
-      scr.addEventListener('pointerleave', () => scr.classList.remove('is-lens'));
+    dev.addEventListener('scroll', progress, { passive: true });
+    const load = () => { if (!img.m.src) img.m.src = img.m.dataset.src; };
+
+    const set = (next) => {
+      if (next === v) return;
+      steps.forEach(clearTimeout); steps = [];
+      v = next; load();
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+      const max = dev.scrollHeight - dev.clientHeight, k = max > 0 ? dev.scrollTop / max : 0;
+      scr.classList.toggle('is-m', v === 'm');
+      const at = (ms, fn) => steps.push(setTimeout(fn, reduce ? 0 : ms));
+      at(v === 'm' ? 300 : 0, () => dev.classList.add('is-fade'));
+      at(v === 'm' ? 520 : 220, () => {
+        img.d.hidden = v !== 'd'; img.m.hidden = v !== 'm';
+        dev.scrollTop = k * (dev.scrollHeight - dev.clientHeight);
+        dev.classList.remove('is-fade'); progress();
+      });
+    };
+    const stopDemo = () => { touched = true; demo.forEach(clearTimeout); };
+    btns.forEach((b) => b.addEventListener('click', () => { stopDemo(); set(b.dataset.v); }));
+    ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((ev) => dev.addEventListener(ev, stopDemo, { passive: true }));
+
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(scr);
+    if (!reduce) {
+      new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting || touched) return;
+        o.disconnect();
+        const d0 = 1200 + idx * 700;                    /* окна рядом — второе чуть позже, не синхронно */
+        demo = [setTimeout(() => { if (!touched) set('m'); }, d0), setTimeout(() => { if (!touched) set('d'); }, d0 + 3200)];
+      }, { threshold: .6 }).observe(scr);
     }
-    tog.addEventListener('click', () => {
-      const on = !scr.classList.contains('is-plan');
-      scr.classList.toggle('is-plan', on);
-      tog.setAttribute('aria-pressed', String(on));
-      tog.textContent = on ? 'Показати сайт' : 'Показати креслення';
-    });
   });
 
   /* ---------- Заявка: формат из услуг, проверка полей. Пока никуда не отправляет ---------- */
@@ -233,14 +261,4 @@
     form.classList.add('is-sent');
     form.querySelector('.form__ok').hidden = false;
   });
-
-  /* ---------- Переключатель акцента (временный, для выбора) ---------- */
-  const tune = document.querySelectorAll('.tune button');
-  const mark = () => tune.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === (root.dataset.accent || 'cobalt'))));
-  tune.forEach((b) => b.addEventListener('click', () => {
-    root.dataset.accent = b.dataset.set;
-    try { sessionStorage.setItem('accent', b.dataset.set); } catch (e) {}
-    mark();
-  }));
-  mark();
 })();

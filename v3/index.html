@@ -11,15 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206e">
-  <link rel="stylesheet" href="assets/css/niches.css?v=20261206e">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206g">
+  <link rel="stylesheet" href="assets/css/niches.css?v=20261206g">
   <script>
     /* js — можно прятать то, что потом проявится; seen — знак уже перещёлкивался в этой сессии;
        intro — заставка 1711 → 1S11 при первом открытии за сессию, не при «уменьшить движение» */
+    /* сайт всегда открывается с первого экрана: без этого браузер при перезагрузке возвращает прошлое место */
+    if ('scrollRestoration' in history && !location.hash) history.scrollRestoration = 'manual';
     (function (d) {
       d.classList.add('js');
       try {
-        var a = sessionStorage.getItem('accent'); if (a) d.dataset.accent = a;
         if (sessionStorage.getItem('seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-seen');
         else d.classList.add('has-intro');
       } catch (e) {}
@@ -449,15 +450,17 @@
           <article class="case">
             <figure class="case__shot marked" data-reveal>
               <div class="case__bar mono">
-                <span>luxe-apartment.com</span>
-                <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
+                <span class="case__host">luxe-apartment.com</span>
+                <div class="case__view" role="group" aria-label="Версія сайту">
+                  <button type="button" data-v="d" aria-pressed="true"><span class="v-long">Комп’ютер</span><span class="v-short">ПК</span></button>
+                  <button type="button" data-v="m" aria-pressed="false">Телефон</button>
+                </div>
               </div>
               <span class="case__progress" aria-hidden="true"><i></i></span>
-              <div class="case__screen" tabindex="0" aria-label="Luxe Apartment: сайт у вікні, його можна гортати">
-                <div class="case__page">
-                  <img src="assets/img/luxe-page-1440.webp" srcset="assets/img/luxe-page-1440.webp 1440w, assets/img/luxe-page-2880.webp 2880w" sizes="(min-width: 1024px) calc(50vw - 60px), calc(100vw - 40px)" width="1440" height="2520" loading="lazy" decoding="async" alt="Сайт Luxe Apartment: перший екран «Не готель. Краще.» з пошуком за датами, зручності, пропозиція на місяць і житлові комплекси">
-                  <div class="lens" aria-hidden="true"><img src="assets/img/luxe-plan.svg" alt="" width="1440" height="2520"></div>
-                  <span class="ring" aria-hidden="true"></span>
+              <div class="case__screen">
+                <div class="case__dev" tabindex="0" aria-label="Luxe Apartment: сайт у вікні, його можна гортати">
+                  <img class="case__img" data-v="d" src="assets/img/luxe-page-1440.webp" srcset="assets/img/luxe-page-1440.webp 1440w, assets/img/luxe-page-2880.webp 2880w" sizes="(min-width: 1024px) calc(50vw - 60px), calc(100vw - 40px)" width="1440" height="2520" loading="lazy" decoding="async" alt="Сайт Luxe Apartment: перший екран «Не готель. Краще.» з пошуком за датами, зручності, пропозиція на місяць і житлові комплекси">
+                  <img class="case__img" data-v="m" data-src="assets/img/luxe-phone-780.webp" width="390" height="2737" decoding="async" alt="Мобільна версія сайту Luxe Apartment: перший екран із пошуком квартир, зручності й пропозиція на місяць" hidden>
                 </div>
               </div>
             </figure>
@@ -471,15 +474,17 @@
           <article class="case">
             <figure class="case__shot marked" data-reveal>
               <div class="case__bar mono">
-                <span>ikst.com.ua</span>
-                <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
+                <span class="case__host">ikst.com.ua</span>
+                <div class="case__view" role="group" aria-label="Версія сайту">
+                  <button type="button" data-v="d" aria-pressed="true"><span class="v-long">Комп’ютер</span><span class="v-short">ПК</span></button>
+                  <button type="button" data-v="m" aria-pressed="false">Телефон</button>
+                </div>
               </div>
               <span class="case__progress" aria-hidden="true"><i></i></span>
-              <div class="case__screen" tabindex="0" aria-label="ІКСТ: сайт у вікні, його можна гортати">
-                <div class="case__page">
-                  <img src="assets/img/ikst-page-1440.webp" srcset="assets/img/ikst-page-1440.webp 1440w, assets/img/ikst-page-2880.webp 2880w" sizes="(min-width: 1024px) calc(50vw - 60px), calc(100vw - 40px)" width="1440" height="3634" loading="lazy" decoding="async" alt="Сайт ІКСТ: перший екран «Почни з тіла.» з фото практики в колі, блок про формат навчання й програма модулів">
-                  <div class="lens" aria-hidden="true"><img src="assets/img/ikst-plan.svg" alt="" width="1440" height="3634"></div>
-                  <span class="ring" aria-hidden="true"></span>
+              <div class="case__screen">
+                <div class="case__dev" tabindex="0" aria-label="ІКСТ: сайт у вікні, його можна гортати">
+                  <img class="case__img" data-v="d" src="assets/img/ikst-page-1440.webp" srcset="assets/img/ikst-page-1440.webp 1440w, assets/img/ikst-page-2880.webp 2880w" sizes="(min-width: 1024px) calc(50vw - 60px), calc(100vw - 40px)" width="1440" height="3634" loading="lazy" decoding="async" alt="Сайт ІКСТ: перший екран «Почни з тіла.» з фото практики в колі, блок про формат навчання й програма модулів">
+                  <img class="case__img" data-v="m" data-src="assets/img/ikst-phone-780.webp" width="390" height="4072" decoding="async" alt="Мобільна версія сайту ІКСТ: «Почни з тіла.», фото практики в колі й блок про формат навчання" hidden>
                 </div>
               </div>
             </figure>
@@ -491,7 +496,7 @@
             </div>
           </article>
         </div>
-        <p class="works__cap mono"><span class="v-d">Гортайте сайти у вікнах. Наведіть курсор: під сайтом видно креслення, зняте з живого сайту за замірами</span><span class="v-t">Гортайте сайти у вікнах. «Показати креслення» відкриває креслення, зняте з живого сайту за замірами</span></p>
+        <p class="works__cap mono">Гортайте сайти у вікнах. Кнопка «Телефон» показує, як той самий сайт виглядає на смартфоні</p>
       </div>
     </section>
 
@@ -1101,7 +1106,7 @@
             <label><input type="radio" name="need" value="care"><span>Підтримка</span></label>
             <label><input type="radio" name="need" value="unsure"><span>Ще не знаю</span></label>
           </fieldset>
-          <label class="field"><span class="field__l mono">Коротко про справу</span><textarea name="about" rows="3"></textarea></label>
+          <label class="field"><span class="field__l mono">Коротко про справу</span><span class="field__box"><textarea name="about" rows="3" placeholder=" "></textarea><i class="caret" aria-hidden="true"></i></span></label>
           <div class="form__end">
             <button class="btn btn--main" type="submit">
               <span class="btn__label"><span data-text="Надіслати заявку">Надіслати заявку</span></span>
@@ -1132,15 +1137,7 @@
     </section>
   </main>
 
-  <!-- Только на время выбора: переключатель акцента (../site-v2/DESIGN.md, «Цвет») -->
-  <div class="tune mono" role="group" aria-label="Колір акценту, для вибору">
-    <span class="tune__t">Акцент</span>
-    <button type="button" data-set="cobalt" aria-pressed="true"><i style="background:#496EE9"></i>Кобальт</button>
-    <button type="button" data-set="carmine" aria-pressed="false"><i style="background:#DF3A4A"></i>Кармін</button>
-    <button type="button" data-set="chrome" aria-pressed="false"><i style="background:linear-gradient(180deg,#F6F6F4,#9A9DA3)"></i>Хром</button>
-  </div>
-
-  <script src="assets/js/main.js?v=20261206e" defer></script>
-  <script src="assets/js/niches.js?v=20261206e" defer></script>
+  <script src="assets/js/main.js?v=20261206g" defer></script>
+  <script src="assets/js/niches.js?v=20261206g" defer></script>
 </body>
 </html>
