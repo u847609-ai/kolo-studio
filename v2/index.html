@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>1711 Studio — сайти та Telegram-боти для бізнесу</title>
+  <meta name="description" content="Проєктуємо й запускаємо сайти та Telegram-боти для бізнесу. Вартість фіксуємо до початку робіт, ціни від $500.">
+  <meta name="theme-color" content="#0F1013">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1013'/%3E%3Crect x='22' y='9' width='3' height='14' fill='%23FF5A1F'/%3E%3Ctext x='4' y='22' font-family='Arial' font-weight='700' font-size='14' fill='%23F2F2EF'%3E17%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205a">
+  <script>
+    /* Вход показываем один раз за сессию и не показываем при «уменьшить движение» */
+    try {
+      if (!sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('has-intro');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Вход: XVII·XI набирается по буквам, потом экран расходится шторкой -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__half intro__half--top"></div>
+    <div class="intro__half intro__half--bottom"></div>
+    <div class="intro__mark">
+      <span class="intro__word"><i>X</i><i>V</i><i>I</i><i>I</i><i class="intro__dot">·</i><i>X</i><i>I</i></span>
+      <span class="intro__sub">1711 studio</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="logo" href="./" aria-label="1711 Studio — на головну">
+        <span class="logo__num">1711</span>
+        <span class="logo__word">studio</span>
+      </a>
+      <nav class="nav" aria-label="Основне меню">
+        <a href="#services">Послуги</a>
+        <a href="#works">Роботи</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#prices">Ціни</a>
+        <a href="#faq">Питання</a>
+      </nav>
+      <div class="header__side">
+        <div class="lang" aria-label="Мова сайту">
+          <span aria-current="true">UA</span><a href="ru/" hreflang="ru">RU</a><a href="en/" hreflang="en">EN</a>
+        </div>
+        <a class="btn btn--accent btn--sm" href="#contact"><span class="btn__label" data-text="Обговорити проєкт">Обговорити проєкт</span></a>
+        <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero__row">
+
+        <div class="hero__text">
+          <p class="label" data-enter style="--d:0">
+            <span class="label__idx">/01</span>
+            <span class="status"><i></i>Приймаємо нові проєкти</span>
+          </p>
+          <h1 class="hero__title" id="hero-title" data-enter style="--d:1">
+            <span>Сайти та боти,</span>
+            <span>які приводять</span>
+            <span>клієнтів<b class="caret" aria-hidden="true"></b></span>
+          </h1>
+          <p class="hero__lead" data-enter style="--d:2">Проєктуємо, пишемо тексти й запускаємо сайти та Telegram-боти для бізнесу. Вартість фіксуємо до початку робіт, ціни від&nbsp;$500.</p>
+          <div class="hero__actions" data-enter style="--d:3">
+            <a class="btn btn--accent" href="#contact">
+              <span class="btn__label" data-text="Обговорити проєкт">Обговорити проєкт</span>
+              <span class="btn__arrow" aria-hidden="true"></span>
+            </a>
+            <a class="btn btn--line" href="#works"><span class="btn__label" data-text="Подивитися роботи">Подивитися роботи</span></a>
+          </div>
+          <ul class="hero__notes" data-enter style="--d:4">
+            <li>Відповідаємо протягом години</li>
+            <li>Без передоплати за бриф</li>
+          </ul>
+        </div>
+
+        <!-- Чертёж, который становится сайтом -->
+        <figure class="stage" data-enter style="--d:2">
+          <div class="rig">
+          <div class="dim dim--top" aria-hidden="true"><span>1440 px</span></div>
+          <div class="dim dim--side" aria-hidden="true"><span>900</span></div>
+
+          <a class="frame" href="https://luxe-apartment.com/" target="_blank" rel="noopener" aria-label="Відкрити сайт Luxe Apartment">
+            <span class="frame__bar">
+              <span class="frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="frame__url">luxe-apartment.com</span>
+              <span class="frame__go" aria-hidden="true">↗</span>
+            </span>
+            <span class="frame__screen">
+              <img class="shot shot--plan" src="assets/img/luxe-desktop.webp" width="1440" height="900" alt="" aria-hidden="true">
+              <span class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <img class="shot shot--live" src="assets/img/luxe-desktop.webp" width="1440" height="900" fetchpriority="high" alt="Головна сторінка сайту Luxe Apartment з пошуком квартир">
+              <span class="lens" aria-hidden="true">
+                <img class="shot shot--plan" src="assets/img/luxe-desktop.webp" width="1440" height="900" alt="">
+                <span class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </span>
+              <span class="scan" aria-hidden="true"></span>
+              <span class="ring" aria-hidden="true"></span>
+            </span>
+          </a>
+          </div>
+
+          <figcaption class="stage__meta">
+            <span><b>Luxe Apartment</b> · сайт + Telegram-міні-апп</span>
+            <span class="stage__hint">Наведіть курсор, щоб побачити креслення</span>
+          </figcaption>
+
+          <div class="ping" aria-label="Приклад сповіщення від бота">
+            <span class="ping__icon" aria-hidden="true"></span>
+            <span class="ping__body">
+              <span class="ping__top"><b>Нова заявка з сайту</b><time>щойно</time></span>
+              <span class="ping__text">Квартира на Печерську · 12–14 грудня · 2 гостя</span>
+            </span>
+          </div>
+        </figure>
+      </div>
+
+      <ul class="wrap facts" aria-label="Коротко про нас">
+        <li data-enter style="--d:5"><span class="facts__idx">01</span><b>від 7 днів</b><span>Запуск лендингу від брифу до робочого сайту.</span></li>
+        <li data-enter style="--d:6"><span class="facts__idx">02</span><b>Фіксована ціна</b><span>Погоджуємо до старту й не змінюємо в процесі.</span></li>
+        <li data-enter style="--d:7"><span class="facts__idx">03</span><b>3 мови</b><span>Українська, російська й англійська версії.</span></li>
+        <li data-enter style="--d:8"><span class="facts__idx">04</span><b>Підтримка</b><span>Правки, резервні копії й оновлення після запуску.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js?v=20261205a" defer></script>
+</body>
+</html>
