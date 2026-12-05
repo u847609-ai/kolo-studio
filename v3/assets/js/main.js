@@ -184,22 +184,24 @@
   onScroll();
 
   /* ---------- Роботи: рентген под курсором и кнопка «Показати креслення» ---------- */
-  const scr = document.querySelector('.case__screen');
-  const tog = document.querySelector('.case__toggle');
-  if (fine) {
-    scr.addEventListener('pointermove', (e) => {
-      const r = scr.getBoundingClientRect();
-      scr.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
-      scr.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
-      scr.classList.add('is-lens');
+  document.querySelectorAll('.case__shot').forEach((shot) => {
+    const scr = shot.querySelector('.case__screen');
+    const tog = shot.querySelector('.case__toggle');
+    if (fine) {
+      scr.addEventListener('pointermove', (e) => {
+        const r = scr.getBoundingClientRect();
+        scr.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+        scr.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+        scr.classList.add('is-lens');
+      });
+      scr.addEventListener('pointerleave', () => scr.classList.remove('is-lens'));
+    }
+    tog.addEventListener('click', () => {
+      const on = !scr.classList.contains('is-plan');
+      scr.classList.toggle('is-plan', on);
+      tog.setAttribute('aria-pressed', String(on));
+      tog.textContent = on ? 'Показати сайт' : 'Показати креслення';
     });
-    scr.addEventListener('pointerleave', () => scr.classList.remove('is-lens'));
-  }
-  tog.addEventListener('click', () => {
-    const on = !scr.classList.contains('is-plan');
-    scr.classList.toggle('is-plan', on);
-    tog.setAttribute('aria-pressed', String(on));
-    tog.textContent = on ? 'Показати сайт' : 'Показати креслення';
   });
 
   /* ---------- Заявка: формат из услуг, проверка полей. Пока никуда не отправляет ---------- */

@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206c">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206d">
+  <link rel="stylesheet" href="assets/css/niches.css?v=20261206d">
   <script>
     /* js — можно прятать то, что потом проявится; seen — знак уже перещёлкивался в этой сессии;
        intro — заставка 1711 → 1S11 при первом открытии за сессию, не при «уменьшить движение» */
@@ -479,15 +480,626 @@
             <figcaption class="case__cap mono"><span class="v-d">Наведіть курсор: під сайтом видно креслення</span><span>Креслення знято з живого сайту за замірами</span></figcaption>
           </figure>
         </article>
+
+        <article class="case case--flip">
+          <div class="case__info" data-reveal>
+            <p class="case__kind mono">Лендинг + заявки в Telegram</p>
+            <h3 class="case__t">ІКСТ</h3>
+            <p class="case__txt">Школа інтегративної краніосакральної терапії. Сторінка річної програми навчання: програма, формат, тренери, вартість і заявка, яка одразу приходить адміністратору в Telegram.</p>
+            <dl class="case__spec">
+              <div><dt class="mono">Формат</dt><dd>одна сторінка</dd></div>
+              <div><dt class="mono">Розділи</dt><dd>програма, тренери, питання</dd></div>
+              <div><dt class="mono">Заявки</dt><dd>у Telegram</dd></div>
+            </dl>
+            <a class="case__link" href="https://ikst.com.ua/" target="_blank" rel="noopener">Відкрити сайт<span class="ext" aria-hidden="true"></span></a>
+          </div>
+
+          <figure class="case__shot marked" data-reveal>
+            <div class="case__bar mono">
+              <span>ikst.com.ua</span>
+              <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
+            </div>
+            <div class="case__screen">
+              <picture>
+                <source media="(max-width: 599px)" type="image/webp" srcset="assets/img/ikst-m-780.webp 780w, assets/img/ikst-m-1170.webp 1170w" sizes="calc(100vw - 40px)" width="390" height="686">
+                <img src="assets/img/ikst-d-1440.webp" srcset="assets/img/ikst-d-1440.webp 1440w, assets/img/ikst-d-2880.webp 2880w" sizes="(min-width: 1200px) 66vw, calc(100vw - 64px)" width="1440" height="702" loading="lazy" decoding="async" alt="Перший екран сайту ІКСТ: заголовок «Почни з тіла.», фото практики в колі й картки формату навчання">
+              </picture>
+              <div class="lens" aria-hidden="true">
+                <picture>
+                  <source media="(max-width: 599px)" srcset="assets/img/ikst-plan-m.svg">
+                  <img src="assets/img/ikst-plan-d.svg" alt="" loading="lazy">
+                </picture>
+              </div>
+              <span class="ring" aria-hidden="true"></span>
+            </div>
+            <figcaption class="case__cap mono"><span class="v-d">Наведіть курсор: під сайтом видно креслення</span><span>Креслення знято з живого сайту за замірами</span></figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
-    <!-- ============ 05. Заявка ============ -->
+    <!-- ============ 05. Приклади: живі мінісайти за нішами (з першої версії сайту, рамка в системі v3) ============ -->
+    <section class="sec sec--white" id="examples" aria-labelledby="e-title">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="sec__idx mono" data-reveal>/05 Приклади</p>
+          <h2 class="h2" id="e-title" data-reveal>Як міг би виглядати ваш сайт</h2>
+          <p class="sec__lead" data-reveal>Оберіть сферу, щоб побачити живий приклад. Сайт гортається сам. Наведіть на нього курсор, і ви зможете гортати й натискати самостійно.</p>
+        </header>
+
+        <div class="show" data-reveal>
+          <div class="show__tabs" role="tablist" aria-label="Ніші">
+            <button class="show__tab" type="button" role="tab" id="tab-shop" aria-controls="site-shop" aria-selected="true">
+              <span class="show__i mono">01</span><span class="show__name">Магазин одягу</span>
+              <span class="show__get">Каталог, розміри, кошик і оплата</span>
+            </button>
+            <button class="show__tab" type="button" role="tab" id="tab-hotel" aria-controls="site-hotel" aria-selected="false">
+              <span class="show__i mono">02</span><span class="show__name">Готель</span>
+              <span class="show__get">Номери, календар і бронювання</span>
+            </button>
+            <button class="show__tab" type="button" role="tab" id="tab-salon" aria-controls="site-salon" aria-selected="false">
+              <span class="show__i mono">03</span><span class="show__name">Салон краси</span>
+              <span class="show__get">Послуги, майстри й онлайн-запис</span>
+            </button>
+            <button class="show__tab" type="button" role="tab" id="tab-tech" aria-controls="site-tech" aria-selected="false">
+              <span class="show__i mono">04</span><span class="show__name">Магазин техніки</span>
+              <span class="show__get">Фільтри, порівняння й характеристики</span>
+            </button>
+          </div>
+
+          <div class="show__info" data-for="site-shop">
+            <h3 class="show__title mono">Що отримає ваш магазин</h3>
+            <ul class="show__list">
+              <li>Каталог із фільтрами за категорією, розміром і кольором</li>
+              <li>Швидке додавання в кошик прямо з картки товару</li>
+              <li>Оплата карткою, Apple Pay і частинами</li>
+              <li>Доставка Новою поштою з вибором відділення</li>
+              <li>Повідомлення про нове замовлення у ваш Telegram</li>
+            </ul>
+            <a class="btn btn--ink" href="#contact" data-pick="shop"><span class="btn__label"><span data-text="Хочу такий магазин">Хочу такий магазин</span></span></a>
+          </div>
+          <div class="show__info" data-for="site-salon" hidden>
+            <h3 class="show__title mono">Що отримає ваш салон</h3>
+            <ul class="show__list">
+              <li>Онлайн-запис із вибором послуги, майстра й часу</li>
+              <li>Ціни й тривалість кожної послуги на одній сторінці</li>
+              <li>Картки майстрів і галерея робіт</li>
+              <li>Нагадування клієнтам у Telegram за 2 години до візиту</li>
+              <li>Повідомлення адміністратору про кожен новий запис</li>
+            </ul>
+            <a class="btn btn--ink" href="#contact" data-pick="site"><span class="btn__label"><span data-text="Хочу такий сайт">Хочу такий сайт</span></span></a>
+          </div>
+          <div class="show__info" data-for="site-hotel" hidden>
+            <h3 class="show__title mono">Що отримає ваш готель</h3>
+            <ul class="show__list">
+              <li>Пряме бронювання без комісії сервісів-посередників</li>
+              <li>Календар із підрахунком ночей і вартості</li>
+              <li>Картки номерів із ціною, площею й кількістю гостей</li>
+              <li>Сторінки відпочинку, сніданків і дороги до вас</li>
+              <li>Повідомлення адміністратору про кожне бронювання в Telegram</li>
+            </ul>
+            <a class="btn btn--ink" href="#contact" data-pick="site"><span class="btn__label"><span data-text="Хочу такий сайт">Хочу такий сайт</span></span></a>
+          </div>
+          <div class="show__info" data-for="site-tech" hidden>
+            <h3 class="show__title mono">Що отримає ваш магазин</h3>
+            <ul class="show__list">
+              <li>Каталог із фільтрами за категорією й сортуванням за ціною</li>
+              <li>Порівняння товарів за характеристиками в одній таблиці</li>
+              <li>Ціна в розстрочку на кожній картці</li>
+              <li>Вивантаження товарів і залишків з 1С, Excel або від постачальника</li>
+              <li>Повідомлення про нове замовлення у ваш Telegram</li>
+            </ul>
+            <a class="btn btn--ink" href="#contact" data-pick="shop"><span class="btn__label"><span data-text="Хочу такий магазин">Хочу такий магазин</span></span></a>
+          </div>
+
+          <div class="show__view marked">
+          <div class="browser" id="browser">
+            <div class="browser__bar mono">
+              <span class="browser__url">вашмагазин.укр</span>
+              <button class="browser__play" type="button" aria-pressed="false" hidden>
+                <span class="browser__icon" aria-hidden="true"></span><span class="browser__state">Пауза</span>
+              </button>
+            </div>
+            <span class="browser__progress" aria-hidden="true"><i></i></span>
+            <p class="browser__toast" role="status" aria-live="polite"></p>
+
+            <!-- Мінісайт KROI: магазин одягу. Свій шрифт (Cormorant Garamond) підвантажується, коли блок поруч. -->
+            <div class="browser__view" id="site-shop" role="tabpanel" aria-labelledby="tab-shop" tabindex="0" data-url="вашмагазин.укр">
+              <div class="mini kroi">
+                <svg width="0" height="0" class="k-sprite" aria-hidden="true">
+                  <symbol id="k-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+                  <symbol id="k-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+                  <symbol id="k-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+                </svg>
+
+                <p class="k-promo">Безкоштовна доставка від 2&nbsp;000&nbsp;₴ · Обмін і повернення 14 днів</p>
+
+                <div class="k-head" data-sticky>
+                  <span class="k-burger" aria-hidden="true"><i></i></span>
+                  <span class="k-logo">KROI</span>
+                  <span class="k-nav"><span>Новинки</span><span>Жінкам</span><span>Чоловікам</span><span>Аксесуари</span><span class="k-sale">Sale</span></span>
+                  <span class="k-tools">
+                    <span class="k-icon k-icon--hide"><svg><use href="#k-search"/></svg></span>
+                    <span class="k-icon k-icon--hide"><svg><use href="#k-heart"/></svg></span>
+                    <button class="k-icon k-bag" type="button" aria-expanded="false" aria-label="Кошик, товарів: 0"><svg><use href="#k-bag"/></svg><b class="k-count">0</b></button>
+                  </span>
+                  <div class="k-cart" hidden>
+                    <p class="k-cart__title">Кошик</p>
+                    <ul class="k-cart__list"></ul>
+                    <p class="k-cart__empty">Кошик порожній. Оберіть розмір на картці товару.</p>
+                    <p class="k-cart__sum" hidden>Разом <b></b></p>
+                    <button class="k-btn k-cart__go" type="button" hidden>Оформити замовлення</button>
+                    <p class="k-cart__note" hidden>Тут буде оплата карткою, Apple Pay або частинами. Це демо, замовлення не створюється.</p>
+                  </div>
+                </div>
+
+                <div class="k-hero" data-stop="2200">
+                  <img class="k-hero__wide" src="assets/img/kroi/hero.webp" width="1280" height="667" loading="lazy" decoding="async" alt="Жінка в сонцезахисних окулярах і пальті з пакетами покупок">
+                  <img class="k-hero__tall" src="assets/img/kroi/hero-m.webp" width="720" height="900" loading="lazy" decoding="async" alt="">
+                  <div class="k-hero__text">
+                    <p class="k-kicker">Осінь і зима 2026</p>
+                    <p class="k-h1">Тепло, яке пасує</p>
+                    <span class="k-btn">Дивитися колекцію</span>
+                  </div>
+                </div>
+
+                <div class="k-sec" data-stop="1000">
+                  <div class="k-cats">
+                    <figure class="k-cat"><img src="assets/img/kroi/cat-women.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><figcaption>Жінкам</figcaption></figure>
+                    <figure class="k-cat"><img src="assets/img/kroi/cat-men.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><figcaption>Чоловікам</figcaption></figure>
+                    <figure class="k-cat"><img src="assets/img/kroi/cat-acc.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><figcaption>Аксесуари</figcaption></figure>
+                  </div>
+                </div>
+
+                <div class="k-sec" data-stop="2600">
+                  <div class="k-row">
+                    <p class="k-h2">Новинки</p>
+                    <span class="k-filters" role="group" aria-label="Фільтр товарів">
+                      <button class="k-chip is-on" type="button" data-f="all">Усі</button>
+                      <button class="k-chip" type="button" data-f="outer">Верхній одяг</button>
+                      <button class="k-chip" type="button" data-f="knit">Трикотаж</button>
+                      <button class="k-chip" type="button" data-f="dress">Сукні</button>
+                    </span>
+                  </div>
+                  <ul class="k-grid">
+                    <li class="k-card" data-cat="knit" data-name="Светр оверсайз" data-price="1890">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-sweater.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="k-badge">Новинка</span>
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Светр оверсайз з вовною</p>
+                      <p class="k-card__price">1&nbsp;890&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#EDE4D6"></i><i style="--c:#5B544C"></i><i style="--c:#9C3B2E"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Джинсова куртка" data-price="2490">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-denim.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Джинсова куртка вільного крою</p>
+                      <p class="k-card__price">2&nbsp;490&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#7DA2C8"></i><i style="--c:#2E3A4E"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Пуховик із капюшоном" data-price="4290">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-puffer.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="k-badge k-badge--sale">−20%</span>
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></div>
+                      </div>
+                      <p class="k-card__name">Пуховик із капюшоном</p>
+                      <p class="k-card__price"><b>4&nbsp;290&nbsp;₴</b> <s>5&nbsp;360&nbsp;₴</s></p>
+                      <span class="k-dots"><i style="--c:#2B3445"></i><i style="--c:#1A1A1A"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Куртка зі шкіри" data-price="5990">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-leather.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">S</button><button type="button">M</button><button type="button">L</button><button type="button">XL</button></div>
+                      </div>
+                      <p class="k-card__name">Куртка зі шкіри, коньячна</p>
+                      <p class="k-card__price">5&nbsp;990&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#8A5236"></i><i style="--c:#1A1A1A"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="outer" data-name="Жилет зі штучного хутра" data-price="3290">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-fur.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <span class="k-badge">Новинка</span>
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Жилет зі штучного хутра</p>
+                      <p class="k-card__price">3&nbsp;290&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#B9B6B1"></i><i style="--c:#E9E2D6"></i></span>
+                    </li>
+                    <li class="k-card" data-cat="dress" data-name="Сукня міді" data-price="2190">
+                      <div class="k-card__img">
+                        <img src="assets/img/kroi/p-dress.webp" width="600" height="800" loading="lazy" decoding="async" alt="">
+                        <button class="k-fav" type="button" aria-pressed="false" aria-label="В обране"><svg><use href="#k-heart"/></svg></button>
+                        <button class="k-plus" type="button" aria-expanded="false" aria-label="Швидко додати в кошик">+</button>
+                        <div class="k-sizes"><span>Оберіть розмір</span><button type="button">XS</button><button type="button">S</button><button type="button">M</button><button type="button">L</button></div>
+                      </div>
+                      <p class="k-card__name">Сукня міді з відкритою спиною</p>
+                      <p class="k-card__price">2&nbsp;190&nbsp;₴</p>
+                      <span class="k-dots"><i style="--c:#1A1A1A"></i><i style="--c:#6E2A35"></i></span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="k-look" data-stop="1000">
+                  <img src="assets/img/kroi/look.webp" width="1280" height="534" loading="lazy" decoding="async" alt="">
+                  <div class="k-look__text">
+                    <p class="k-kicker">Lookbook</p>
+                    <p class="k-h2">Осінь у місті: 12 образів</p>
+                    <span class="k-btn k-btn--light">Дивитися</span>
+                  </div>
+                </div>
+
+                <ul class="k-perks">
+                  <li><b>Доставка за 1–2 дні</b>Новою поштою по всій Україні</li>
+                  <li><b>Примірка при отриманні</b>Оплачуєте лише те, що підійшло</li>
+                  <li><b>Оплата частинами</b>До 4 платежів без переплати</li>
+                  <li><b>Обмін 14 днів</b>Без пояснення причин</li>
+                </ul>
+
+                <div class="k-sub">
+                  <p class="k-h2">−10% на перше замовлення</p>
+                  <p>Новинки й закриті розпродажі в нашому Telegram-каналі.</p>
+                  <span class="k-btn">Підписатися</span>
+                </div>
+
+                <div class="k-foot">
+                  <span class="k-logo">KROI</span>
+                  <p><b>Покупцям</b><span>Доставка й оплата</span><span>Обмін і повернення</span><span>Таблиця розмірів</span></p>
+                  <p><b>KROI</b><span>Про бренд</span><span>Магазини</span><span>Контакти</span></p>
+                  <p><b>Ми в мережі</b><span>Instagram</span><span>Telegram</span><span>TikTok</span></p>
+                  <p class="k-copy">© 2026 KROI. Концепт сайту від Kolo Studio</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Мінісайт «Лак»: салон краси, той самий салон, що в демо-боті блоку 5. Шрифт заголовків Nunito. -->
+            <div class="browser__view" id="site-salon" role="tabpanel" aria-labelledby="tab-salon" tabindex="0" data-url="вашсалон.укр" hidden>
+              <div class="mini lak">
+                <div class="l-head" data-sticky>
+                  <span class="l-logo">лак<i>.</i></span>
+                  <span class="l-nav"><span>Послуги</span><span>Майстри</span><span>Роботи</span><span>Контакти</span></span>
+                  <button class="l-btn l-btn--sm" type="button" data-book>Записатися</button>
+                </div>
+
+                <div class="l-hero" data-stop="2200">
+                  <div class="l-hero__text">
+                    <p class="l-kicker">Студія манікюру в центрі Києва</p>
+                    <p class="l-h1">Красиві нігті без&nbsp;поспіху</p>
+                    <p class="l-lead">Стерильні інструменти, покриття, що тримається до 4 тижнів, і вільні вікна вже сьогодні.</p>
+                    <span class="l-ctas">
+                      <button class="l-btn" type="button" data-book>Записатися онлайн</button>
+                      <span class="l-rate"><b>★ 4,9</b> 320 відгуків у Google</span>
+                    </span>
+                  </div>
+                  <div class="l-hero__pic">
+                    <img src="assets/img/lak/hero.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Руки з нюдовим манікюром на темній тканині">
+                    <span class="l-slot"><i></i><span>Найближче вільне вікно<b>сьогодні о 18:00</b></span></span>
+                  </div>
+                </div>
+
+                <div class="l-sec" data-stop="1600">
+                  <p class="l-h2">Послуги й ціни</p>
+                  <ul class="l-svcs">
+                    <li class="l-svc"><img src="assets/img/lak/s-mani.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Манікюр</p><p class="l-svc__meta">1 год · від 450&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Манікюр">Записатися →</button></li>
+                    <li class="l-svc"><img src="assets/img/lak/s-gel.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Гель-лак</p><p class="l-svc__meta">1,5 год · від 650&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Гель-лак">Записатися →</button></li>
+                    <li class="l-svc"><img src="assets/img/lak/s-pedi.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Педикюр</p><p class="l-svc__meta">1,5 год · від 700&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Педикюр">Записатися →</button></li>
+                    <li class="l-svc"><img src="assets/img/lak/s-brows.webp" width="600" height="450" loading="lazy" decoding="async" alt="">
+                      <p class="l-svc__name">Брови й вії</p><p class="l-svc__meta">45 хв · від 400&nbsp;₴</p>
+                      <button class="l-link" type="button" data-book data-svc="Брови й вії">Записатися →</button></li>
+                  </ul>
+                </div>
+
+                <div class="l-sec">
+                  <p class="l-h2">Майстри</p>
+                  <ul class="l-masters">
+                    <li><span class="l-ava" style="--a:#F6C9D4;--b:#F9E1C8">О</span><p><b>Олена</b>Топ-майстер манікюру</p><span class="l-badge">8 років · ★ 5,0</span></li>
+                    <li><span class="l-ava" style="--a:#D9E4F7;--b:#F3D6E8">М</span><p><b>Марта</b>Педикюр і SPA-догляд</p><span class="l-badge">6 років · ★ 4,9</span></li>
+                    <li><span class="l-ava" style="--a:#F9E1C8;--b:#DDEFD9">І</span><p><b>Ірина</b>Брови й вії</p><span class="l-badge">5 років · ★ 4,9</span></li>
+                  </ul>
+                </div>
+
+                <div class="l-sec l-book" data-stop="3200">
+                  <div class="l-book__box">
+                    <p class="l-h2">Онлайн-запис</p>
+                    <p class="l-book__lead">Оберіть послугу й зручний час. Підтвердження прийде в Telegram.</p>
+                    <div class="l-form">
+                      <p class="l-step">1. Послуга</p>
+                      <div class="l-opts">
+                        <button class="l-opt" type="button" data-g="svc" data-v="Манікюр" data-price="450">Манікюр</button>
+                        <button class="l-opt" type="button" data-g="svc" data-v="Гель-лак" data-price="650">Гель-лак</button>
+                        <button class="l-opt" type="button" data-g="svc" data-v="Педикюр" data-price="700">Педикюр</button>
+                        <button class="l-opt" type="button" data-g="svc" data-v="Брови й вії" data-price="400">Брови й вії</button>
+                      </div>
+                      <p class="l-step">2. Майстер</p>
+                      <div class="l-opts">
+                        <button class="l-opt is-on" type="button" data-g="master" data-v="будь-який майстер">Будь-який</button>
+                        <button class="l-opt" type="button" data-g="master" data-v="Олена">Олена</button>
+                        <button class="l-opt" type="button" data-g="master" data-v="Марта">Марта</button>
+                        <button class="l-opt" type="button" data-g="master" data-v="Ірина">Ірина</button>
+                      </div>
+                      <p class="l-step">3. День</p>
+                      <div class="l-opts l-days"></div>
+                      <p class="l-step">4. Час</p>
+                      <div class="l-opts l-times"></div>
+                      <div class="l-sum">
+                        <p class="l-sum__text"></p>
+                        <button class="l-btn l-confirm" type="button" disabled>Записатися</button>
+                      </div>
+                    </div>
+                    <div class="l-done" hidden>
+                      <span class="l-done__icon" aria-hidden="true">✓</span>
+                      <p class="l-h2">Ви записані</p>
+                      <p class="l-done__text"></p>
+                      <button class="l-link l-again" type="button">Записатися ще раз</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="l-sec" data-stop="1400">
+                  <div class="l-row"><p class="l-h2">Наші роботи</p><span class="l-more">Більше в Instagram →</span></div>
+                  <div class="l-gallery">
+                    <img class="is-big" src="assets/img/lak/g-pink.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-french.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-violet.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-strass.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                    <img src="assets/img/lak/g-flower.webp" width="500" height="500" loading="lazy" decoding="async" alt="">
+                  </div>
+                </div>
+
+                <div class="l-sec">
+                  <p class="l-h2">Відгуки</p>
+                  <ul class="l-reviews">
+                    <li><span class="l-stars" aria-label="5 з 5">★★★★★</span><p>Покриття тримається третій тиждень без жодного відколу. Записуюсь онлайн за хвилину.</p><b>Анна</b></li>
+                    <li><span class="l-stars" aria-label="5 з 5">★★★★★</span><p>Олена підібрала саме той відтінок, який я показала на фото. Акуратно й затишно.</p><b>Катерина</b></li>
+                    <li><span class="l-stars" aria-label="5 з 5">★★★★★</span><p>Зручно, що нагадування приходить у Telegram. Більше не забуваю про запис.</p><b>Юлія</b></li>
+                  </ul>
+                </div>
+
+                <div class="l-contact">
+                  <div class="l-map" aria-hidden="true"><i class="l-pin"></i></div>
+                  <div class="l-contact__text">
+                    <p class="l-h2">Як нас знайти</p>
+                    <p>Київ, вул. Січових Стрільців</p>
+                    <p>Щодня з 9:00 до 20:00</p>
+                    <span class="l-ctas">
+                      <button class="l-btn" type="button" data-book>Записатися</button>
+                      <span class="l-btn l-btn--ghost">Telegram</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="l-foot"><span class="l-logo">лак<i>.</i></span><span>© 2026 Лак. Концепт сайту від Kolo Studio</span></div>
+              </div>
+            </div>
+
+            <!-- Мінісайт «Смерека»: бутик-готель у Карпатах. Заголовки Oswald, зелений, кремовий і латунь. -->
+            <div class="browser__view" id="site-hotel" role="tabpanel" aria-labelledby="tab-hotel" tabindex="0" data-url="вашготель.укр" hidden>
+              <div class="mini smereka">
+                <div class="h-head" data-sticky>
+                  <span class="h-logo">Смерека<small>готель у Карпатах</small></span>
+                  <span class="h-nav"><span>Номери</span><span>Відпочинок</span><span>Як дістатися</span></span>
+                  <button class="h-btn h-btn--sm" type="button" data-go-book>Забронювати</button>
+                </div>
+
+                <div class="h-hero" data-stop="2200">
+                  <img class="h-hero__wide" src="assets/img/hotel/hero.webp" width="1280" height="700" loading="lazy" decoding="async" alt="Хвойний ліс на схилі гори в тумані">
+                  <img class="h-hero__tall" src="assets/img/hotel/hero-m.webp" width="720" height="900" loading="lazy" decoding="async" alt="">
+                  <div class="h-hero__text">
+                    <p class="h-kicker">Яремче · 900 м над рівнем моря</p>
+                    <p class="h-h1">Тиша, туман і гарячий чан</p>
+                  </div>
+                  <button class="h-bar" type="button" data-go-book>
+                    <span><small>Заїзд</small><b class="h-bar__in">Оберіть дату</b></span>
+                    <span><small>Виїзд</small><b class="h-bar__out">Оберіть дату</b></span>
+                    <span><small>Гості</small><b class="h-bar__guests">2 гості</b></span>
+                    <span class="h-btn">Перевірити ціни</span>
+                  </button>
+                </div>
+
+                <div class="h-sec" data-stop="1800">
+                  <p class="h-h2">Номери</p>
+                  <ul class="h-rooms">
+                    <li class="h-room"><img src="assets/img/hotel/r-std.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Стандарт</p><p class="h-room__meta">До 2 гостей · 22 м² · вид на ліс</p>
+                      <p class="h-room__price">від <b>2&nbsp;400&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="std">Обрати →</button></li>
+                    <li class="h-room"><img src="assets/img/hotel/r-dlx.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Делюкс</p><p class="h-room__meta">До 3 гостей · 30 м² · балкон</p>
+                      <p class="h-room__price">від <b>3&nbsp;200&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="dlx">Обрати →</button></li>
+                    <li class="h-room"><img src="assets/img/hotel/r-attic.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Мансарда з видом</p><p class="h-room__meta">До 2 гостей · 26 м² · панорамне вікно</p>
+                      <p class="h-room__price">від <b>3&nbsp;600&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="attic">Обрати →</button></li>
+                    <li class="h-room"><img src="assets/img/hotel/r-chalet.webp" width="600" height="420" loading="lazy" decoding="async" alt="">
+                      <p class="h-room__name">Шале</p><p class="h-room__meta">До 4 гостей · 60 м² · власний чан</p>
+                      <p class="h-room__price">від <b>6&nbsp;800&nbsp;₴</b> за ніч</p>
+                      <button class="h-link" type="button" data-pick-room="chalet">Обрати →</button></li>
+                  </ul>
+                </div>
+
+                <div class="h-sec">
+                  <p class="h-h2">Що на вас чекає</p>
+                  <ul class="h-x">
+                    <li><img src="assets/img/hotel/x-food.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><p><b>Сніданки</b>Сирники, бануш і кава з місцевої обсмажки</p></li>
+                    <li><img src="assets/img/hotel/x-fire.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><p><b>Чан і камін</b>Щовечора, після прогулянки в горах</p></li>
+                    <li><img src="assets/img/hotel/x-walk.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><p><b>Стежки</b>Маршрути на Маковицю й до водоспаду Пробій</p></li>
+                  </ul>
+                </div>
+
+                <div class="h-sec h-book" data-stop="3200">
+                  <p class="h-h2">Бронювання</p>
+                  <div class="h-book__grid">
+                    <div class="h-cal">
+                      <p class="h-cal__title"></p>
+                      <p class="h-cal__hint">Оберіть дату заїзду, потім дату виїзду.</p>
+                      <div class="h-cal__week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+                      <div class="h-cal__grid"></div>
+                    </div>
+                    <div class="h-sum">
+                      <div class="h-form">
+                        <p class="h-step">Номер</p>
+                        <div class="h-opts">
+                          <button class="h-opt" type="button" data-room="std" data-name="Стандарт" data-price="2400" data-max="2">Стандарт</button>
+                          <button class="h-opt" type="button" data-room="dlx" data-name="Делюкс" data-price="3200" data-max="3">Делюкс</button>
+                          <button class="h-opt" type="button" data-room="attic" data-name="Мансарда" data-price="3600" data-max="2">Мансарда</button>
+                          <button class="h-opt" type="button" data-room="chalet" data-name="Шале" data-price="6800" data-max="4">Шале</button>
+                        </div>
+                        <p class="h-step">Гості</p>
+                        <div class="h-guests">
+                          <button class="h-pm" type="button" data-step="-1" aria-label="Менше гостей">−</button>
+                          <b class="h-guests__n">2</b>
+                          <button class="h-pm" type="button" data-step="1" aria-label="Більше гостей">+</button>
+                          <small class="h-guests__max"></small>
+                        </div>
+                        <dl class="h-calc">
+                          <div><dt>Дати</dt><dd class="h-calc__dates">не обрано</dd></div>
+                          <div><dt>Ночей</dt><dd class="h-calc__nights">0</dd></div>
+                          <div><dt>Сніданок</dt><dd>включено</dd></div>
+                          <div class="h-calc__total"><dt>Разом</dt><dd class="h-calc__sum">—</dd></div>
+                        </dl>
+                        <button class="h-btn h-confirm" type="button" disabled>Забронювати</button>
+                      </div>
+                      <div class="h-done" hidden>
+                        <span class="h-done__icon" aria-hidden="true">✓</span>
+                        <p class="h-h2">Бронювання прийнято</p>
+                        <p class="h-done__text"></p>
+                        <button class="h-link h-again" type="button">Нове бронювання</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="h-perks">
+                  <li>Сніданок включено</li><li>Безкоштовне паркування</li><li>Трансфер із вокзалу</li><li>Можна із собакою</li>
+                </ul>
+
+                <div class="h-sec h-way">
+                  <p class="h-h2">Як дістатися</p>
+                  <ul class="h-way__list">
+                    <li><b>Автомобілем</b>Півтори години від Івано-Франківська, парковка біля готелю</li>
+                    <li><b>Потягом</b>До станції Яремче, звідти трансфер за 10 хвилин</li>
+                    <li><b>Заїзд і виїзд</b>Заїзд із 14:00, виїзд до 12:00</li>
+                  </ul>
+                </div>
+
+                <div class="h-foot">
+                  <span class="h-logo">Смерека<small>готель у Карпатах</small></span>
+                  <span>© 2026 Смерека. Концепт сайту від Kolo Studio</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Мінісайт «Ампер»: магазин техніки, темна тема. Картки й таблицю порівняння малює JS з масиву TECH у main.js. -->
+            <div class="browser__view" id="site-tech" role="tabpanel" aria-labelledby="tab-tech" tabindex="0" data-url="вашатехніка.укр" hidden>
+              <div class="mini amper">
+                <div class="t-head" data-sticky>
+                  <span class="t-logo">ампер<i></i></span>
+                  <span class="t-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Пошук серед 12&nbsp;000 товарів</span>
+                  <span class="t-tools">
+                    <button class="t-icon t-cmp-btn" type="button" data-go-cmp aria-label="Порівняння">⇄<b class="t-badge t-cmp-count">0</b></button>
+                    <span class="t-icon" aria-label="Кошик">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b class="t-badge t-cart-count">0</b>
+                    </span>
+                  </span>
+                </div>
+
+                <div class="t-hero" data-stop="2200">
+                  <img class="t-hero__wide" src="assets/img/tech/hero.webp" width="1280" height="620" loading="lazy" decoding="async" alt="Навушники й смартфон на темному столі">
+                  <img class="t-hero__tall" src="assets/img/tech/hero-m.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+                  <div class="t-hero__text">
+                    <p class="t-kicker">Тиждень аудіо</p>
+                    <p class="t-h1">Мінус 20% на&nbsp;навушники</p>
+                    <p class="t-lead">До неділі або поки є на складі.</p>
+                    <button class="t-btn" type="button" data-go-cat="audio">Дивитися навушники</button>
+                  </div>
+                </div>
+
+                <ul class="t-perks">
+                  <li><b>Доставка завтра</b>по Києву й області</li>
+                  <li><b>Гарантія 2 роки</b>офіційний сервіс</li>
+                  <li><b>Оплата частинами</b>до 12 платежів без переплати</li>
+                  <li><b>Обмін 14 днів</b>без пояснення причин</li>
+                </ul>
+
+                <div class="t-sec t-catalog" data-stop="2400">
+                  <div class="t-row">
+                    <p class="t-h2">Каталог</p>
+                    <span class="t-sort" role="group" aria-label="Сортування">
+                      <button class="t-chip t-chip--ghost is-on" type="button" data-sort="pop">Популярні</button>
+                      <button class="t-chip t-chip--ghost" type="button" data-sort="asc">Дешевші</button>
+                      <button class="t-chip t-chip--ghost" type="button" data-sort="desc">Дорожчі</button>
+                    </span>
+                  </div>
+                  <div class="t-filters" role="group" aria-label="Категорії"></div>
+                  <ul class="t-grid"></ul>
+                </div>
+
+                <div class="t-sec t-cmp" data-stop="2600">
+                  <p class="t-h2">Порівняння</p>
+                  <p class="t-cmp__hint">Позначте ⇄ на двох або трьох товарах. Рядки, де характеристики різні, підсвічені.</p>
+                  <div class="t-cmp__table"></div>
+                </div>
+
+                <div class="t-foot">
+                  <span class="t-logo">ампер<i></i></span>
+                  <span>Київ · щодня з 9:00 до 21:00</span>
+                  <span>© 2026 Ампер. Концепт сайту від Kolo Studio</span>
+                </div>
+
+                <div class="t-bar" hidden>
+                  <span class="t-bar__text"></span>
+                  <button class="t-btn t-btn--sm" type="button" data-go-cmp>Порівняти</button>
+                  <button class="t-link" type="button" data-cmp-clear>Очистити</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <p class="niches__note">Це концепції, а не виконані проєкти. Назви KROI, «Лак», «Смерека», «Ампер» і моделі техніки вигадані. Фото з Wikimedia Commons.
+          Техніка (CC0): wu yi, Daria Nepriakhina, Tyler Mullins, seth schwiet, Ryan Riggins, Michael Mroczek, Alphacolor 13, Crew, Jay Simmons.
+          Магазин (CC0): freestocks.org, Pete Bellis, Remy_Loz, Valerie Elash, Isaac Castillejos, Dami Adebayo, Kira Ikonnikova.
+          Готель (CC0): Jon Flobrant, Bekah Russom, Ali Inay, Viktoria Hall-Waldhauser, Patrick Tomasso, Anthony Delanoix, Peter Forster, Emily Morter.
+          Салон: Kris Atomic, Roman Kraft (CC0),
+          <a href="https://commons.wikimedia.org/wiki/File:Manikyr.jpg" rel="noopener" target="_blank">Siljeharstad</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Biab_nagels.jpg" rel="noopener" target="_blank">Jasminmaaroufi</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Nail_Art_Strass.jpg" rel="noopener" target="_blank">Maëlyne.Nagel</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:French_Manicure_with_Glitter_nail_art_on_ring_finger.jpg" rel="noopener" target="_blank">Theknowhau</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Estybeauty_Эффект_ламинирование_ресниц_и_бровей.jpg" rel="noopener" target="_blank">Эстория</a> (CC BY-SA 4.0),
+          <a href="https://commons.wikimedia.org/wiki/File:Dark_violete_nail_polish_and_shimmer.jpg" rel="noopener" target="_blank">Lelê Breveglieri</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:Flower_nail_art.jpg" rel="noopener" target="_blank">Lelê Breveglieri</a>,
+          <a href="https://commons.wikimedia.org/wiki/File:French_pedicure.jpg" rel="noopener" target="_blank">Heather Hutchinson</a> (CC BY 2.0).</p>
+      </div>
+    </section>
+
+    <!-- ============ 06. Заявка ============ -->
     <section class="sec sec--dark contact" id="contact" aria-labelledby="c-title">
       <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="wrap contact__in">
         <div class="contact__l">
-          <p class="sec__idx mono" data-reveal>/05 Заявка</p>
+          <p class="sec__idx mono" data-reveal>/06 Заявка</p>
           <h2 class="h2" id="c-title" data-reveal>Розкажіть про задачу</h2>
           <p class="contact__txt" data-reveal>Опишіть кількома словами, що потрібно. Ми відповімо протягом години й запропонуємо час для короткого дзвінка.</p>
           <dl class="contact__spec" data-reveal>
@@ -551,6 +1163,7 @@
     <button type="button" data-set="chrome" aria-pressed="false"><i style="background:linear-gradient(180deg,#F6F6F4,#9A9DA3)"></i>Хром</button>
   </div>
 
-  <script src="assets/js/main.js?v=20261206c" defer></script>
+  <script src="assets/js/main.js?v=20261206d" defer></script>
+  <script src="assets/js/niches.js?v=20261206d" defer></script>
 </body>
 </html>
