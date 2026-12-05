@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>1711 Studio — сайти та Telegram-боти для бізнесу</title>
+  <meta name="description" content="Проєктуємо, пишемо тексти й запускаємо сайти та Telegram-боти для бізнесу. Вартість фіксуємо до початку робіт, ціни від $500.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206b">
+  <script>
+    /* js — можно прятать то, что потом проявится; seen — знак уже перещёлкивался в этой сессии */
+    (function (d) {
+      d.classList.add('js');
+      try {
+        var a = sessionStorage.getItem('accent'); if (a) d.dataset.accent = a;
+        if (sessionStorage.getItem('seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-seen');
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+  <!-- Знак для шапки и подвала: контуры Geologica 700, острые узлы (../site-v2/DESIGN.md) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="logo" viewBox="0 -30 3394 1460">
+      <path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/>
+      <path d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
+      <path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/>
+      <path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/>
+    </symbol>
+  </svg>
+
+  <header class="header">
+    <div class="wrap header__row">
+      <a class="logo" href="./" aria-label="1711 Studio — на головну">
+        <svg class="logo__mark" viewBox="0 -30 3394 1460" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="logo__word mono">Studio</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основне меню">
+        <a href="#principles"><span class="nav__i mono">/01</span>Принципи</a>
+        <a href="#services"><span class="nav__i mono">/02</span>Послуги</a>
+        <a href="#process"><span class="nav__i mono">/03</span>Процес</a>
+        <a href="#works"><span class="nav__i mono">/04</span>Роботи</a>
+      </nav>
+      <div class="header__side">
+        <div class="lang mono" aria-label="Мова сайту">
+          <span aria-current="true">UA</span><a href="ru/" hreflang="ru">RU</a><a href="en/" hreflang="en">EN</a>
+        </div>
+        <a class="btn btn--line btn--sm" href="#contact"><span class="btn__label"><span data-text="Обговорити проєкт">Обговорити проєкт</span></span></a>
+        <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Первый экран: о студии. Знак — именная табличка, рядом характеристики ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="wrap hero__in">
+        <div class="hero__meta mono" data-enter style="--d:0">
+          <p class="hero__where"><span class="idx">/00</span>Студія сайтів і Telegram-ботів</p>
+          <p class="hero__status"><i aria-hidden="true"></i>Приймаємо нові проєкти</p>
+        </div>
+
+        <div class="hero__head">
+          <h1 class="h1" id="hero-title">
+            <span class="h1__l h1__l--1"><span>Сайти та боти,</span></span>
+            <span class="h1__l h1__l--2"><span><span class="h1__a">які приводять</span> <span class="h1__b">клієнтів</span></span></span>
+          </h1>
+          <div class="hero__side">
+            <p class="hero__lead" data-enter style="--d:3">Проєктуємо, пишемо тексти й запускаємо сайти та Telegram-боти для бізнесу. Вартість фіксуємо до початку робіт.</p>
+            <div class="hero__actions" data-enter style="--d:4">
+              <a class="btn btn--main" href="#contact">
+                <span class="btn__label"><span data-text="Обговорити проєкт">Обговорити проєкт</span></span>
+                <span class="btn__arr" aria-hidden="true"></span>
+              </a>
+              <a class="btn btn--line" href="#services"><span class="btn__label"><span data-text="Послуги та ціни">Послуги та ціни</span></span></a>
+            </div>
+            <p class="hero__notes mono" data-enter style="--d:5"><span>Відповідаємо протягом години</span><span class="dot" aria-hidden="true">·</span><span>Бриф без передоплати</span></p>
+          </div>
+        </div>
+
+        <div class="hero__plate">
+          <!-- Знак: сначала читается 1711, потом «7» перещёлкивается в «S». Металл ловит свет от курсора. -->
+          <div class="plate" aria-hidden="true">
+            <svg class="plate__svg" viewBox="0 -30 3394 1430">
+              <defs>
+                <linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="1697" y1="-30" x2="1697" y2="1400">
+                  <stop offset="0" stop-color="#FBFBF9"/>
+                  <stop offset=".3" stop-color="#C9CBCF"/>
+                  <stop offset=".49" stop-color="#6F7177"/>
+                  <stop offset=".53" stop-color="#232427"/>
+                  <stop offset=".58" stop-color="#8A8C92"/>
+                  <stop offset=".78" stop-color="#E4E5E8"/>
+                  <stop offset="1" stop-color="#8C8E94"/>
+                </linearGradient>
+                <radialGradient id="glint" gradientUnits="userSpaceOnUse" cx="-1500" cy="700" r="760">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/>
+                  <stop offset=".28" stop-color="#FFFFFF" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+                </radialGradient>
+                <clipPath id="plate-all"><rect x="-40" y="-60" width="3480" height="1520"/></clipPath>
+                <clipPath id="plate-slot"><rect x="740" y="-60" width="1130" height="1520"/></clipPath>
+              </defs>
+              <g class="plate__metal" fill="url(#chrome)" clip-path="url(#plate-all)">
+                <g class="gl" style="--i:0"><path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/></g>
+                <g class="gl gl--s" style="--i:1"><rect class="gl__hit" x="760" y="-30" width="1090" height="1460" fill="none"/><g clip-path="url(#plate-slot)"><g class="roll">
+                  <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
+                  <path transform="translate(0 1500)" d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
+                </g></g></g>
+                <g class="gl" style="--i:2"><path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/></g>
+                <g class="gl" style="--i:3"><path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/></g>
+              </g>
+              <g class="plate__glint" fill="url(#glint)" clip-path="url(#plate-all)">
+                <g class="gl" style="--i:0"><path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/></g>
+                <g class="gl" style="--i:1"><g clip-path="url(#plate-slot)"><g class="roll">
+                  <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
+                  <path transform="translate(0 1500)" d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
+                </g></g></g>
+                <g class="gl" style="--i:2"><path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/></g>
+                <g class="gl" style="--i:3"><path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/></g>
+              </g>
+            </svg>
+          </div>
+
+          <dl class="spec" data-enter style="--d:6">
+            <div class="spec__r"><dt class="mono">Запуск</dt><dd>від 7 днів</dd></div>
+            <div class="spec__r"><dt class="mono">Вартість</dt><dd>від $500</dd></div>
+            <div class="spec__r"><dt class="mono">Мови сайту</dt><dd>UA · RU · EN</dd></div>
+            <div class="spec__r spec__r--live" title="Замір у вашому браузері: час до першого відображення сторінки">
+              <dt class="mono">Сторінка відкрилась за</dt><dd><span class="fcp">—</span> с</dd>
+            </div>
+          </dl>
+          <span class="hero__rule" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01. Принципи ============ -->
+    <section class="sec sec--paper" id="principles" aria-labelledby="p-title">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="sec__idx mono" data-reveal>/01 Принципи</p>
+          <h2 class="h2" id="p-title" data-reveal>Ціну, строк і склад робіт ви знаєте до того, як ми почнемо</h2>
+        </header>
+
+        <ol class="pr" data-stagger>
+          <li class="pr__c">
+            <div class="dg dg--price" aria-hidden="true">
+              <p class="dg__row"><span>Пропозиція</span><i></i><b>$1 200</b></p>
+              <p class="dg__row"><span>Рахунок у кінці</span><i></i><b class="dg__roll"><span>$1 200</span></b></p>
+              <p class="dg__eq mono">= без змін</p>
+            </div>
+            <span class="pr__n mono">01</span>
+            <h3 class="h3">Фіксована вартість</h3>
+            <p>Ціну й строк ми фіксуємо в пропозиції до початку робіт. У процесі вони не змінюються.</p>
+          </li>
+          <li class="pr__c">
+            <div class="dg dg--own" aria-hidden="true">
+              <p class="dg__row"><span>Домен</span><i></i><b>на вас</b><s></s></p>
+              <p class="dg__row"><span>Хостинг</span><i></i><b>на вас</b><s></s></p>
+              <p class="dg__row"><span>Доступи</span><i></i><b>у вас</b><s></s></p>
+            </div>
+            <span class="pr__n mono">02</span>
+            <h3 class="h3">Сайт належить вам</h3>
+            <p>Домен, хостинг і всі доступи оформлюємо на вас. Ви ні від кого не залежите.</p>
+          </li>
+          <li class="pr__c">
+            <div class="dg dg--one" aria-hidden="true">
+              <div class="dg__track"><i style="--x:0"></i><i style="--x:.5"></i><i style="--x:1"></i><span class="dg__go"><b></b></span></div>
+              <p class="dg__labels mono"><span>Бриф</span><span>Дизайн</span><span>Запуск</span></p>
+            </div>
+            <span class="pr__n mono">03</span>
+            <h3 class="h3">Одна людина на зв’язку</h3>
+            <p>Від першого дзвінка до запуску з вами працює та сама людина. Задачу не доведеться пояснювати двічі.</p>
+          </li>
+          <li class="pr__c">
+            <div class="dg dg--care" aria-hidden="true">
+              <div class="dg__ticks"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div>
+              <p class="dg__labels mono"><span>Запуск</span><span>12 міс.</span></p>
+            </div>
+            <span class="pr__n mono">04</span>
+            <h3 class="h3">Поруч після запуску</h3>
+            <p>Два тижні правок після запуску безкоштовні. Далі підтримка від $50 на місяць, без річного контракту.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02. Послуги та ціни ============ -->
+    <section class="sec sec--white" id="services" aria-labelledby="s-title">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="sec__idx mono" data-reveal>/02 Послуги та ціни</p>
+          <h2 class="h2" id="s-title" data-reveal>Що робимо і скільки це коштує</h2>
+          <p class="sec__lead" data-reveal>Указані ціни є стартовими. Точну вартість ми визначаємо після короткої зустрічі, коли розуміємо задачу, і фіксуємо її до початку робіт.</p>
+        </header>
+
+        <div class="svc-list" data-stagger>
+          <p class="svc-head mono" aria-hidden="true"><span>№</span><span>Формат</span><span>Що це</span><span>Строк</span><span>Вартість</span></p>
+
+          <details class="svc" name="svc">
+            <summary class="svc__row">
+              <span class="svc__i mono">01</span>
+              <span class="svc__name">Лендинг</span>
+              <span class="svc__desc">Одна сторінка під послугу чи акцію</span>
+              <span class="svc__term">7–10 днів</span>
+              <span class="svc__price">від $500</span>
+              <span class="svc__x" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__inc">
+                <li>Дизайн під ваш бізнес, без готових шаблонів</li>
+                <li>Тексти, які пояснюють вашу пропозицію</li>
+                <li>Форма заявки з відправкою у ваш Telegram</li>
+                <li>Адаптація під телефони й планшети</li>
+                <li>Базове SEO й підключення Google Analytics</li>
+                <li>2 тижні безкоштовних правок після запуску</li>
+              </ul>
+              <a class="btn btn--ink btn--sm svc__go" href="#contact" data-pick="landing"><span class="btn__label"><span data-text="Обрати цей формат">Обрати цей формат</span></span></a>
+            </div>
+          </details>
+
+          <details class="svc" name="svc">
+            <summary class="svc__row">
+              <span class="svc__i mono">02</span>
+              <span class="svc__name">Сайт компанії</span>
+              <span class="svc__desc">До 8 сторінок, 3 мови, SEO-основа</span>
+              <span class="svc__term">3–4 тижні</span>
+              <span class="svc__price">від $1 200</span>
+              <span class="svc__x" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__inc">
+                <li>До 8 сторінок: послуги, ціни, про вас, контакти</li>
+                <li>Українська, російська й англійська версії</li>
+                <li>SEO-основа: заголовки, опис, розмітка, карта сайту</li>
+                <li>Адмінка, щоб міняти тексти й фото самому</li>
+                <li>Google Maps і профіль компанії в Google</li>
+                <li>Навчання роботі з адмінкою за 30 хвилин</li>
+              </ul>
+              <a class="btn btn--ink btn--sm svc__go" href="#contact" data-pick="site"><span class="btn__label"><span data-text="Обрати цей формат">Обрати цей формат</span></span></a>
+            </div>
+          </details>
+
+          <details class="svc" name="svc">
+            <summary class="svc__row">
+              <span class="svc__i mono">03</span>
+              <span class="svc__name">Інтернет-магазин</span>
+              <span class="svc__desc">Каталог, фільтри, кошик, оплата</span>
+              <span class="svc__term">5–7 тижнів</span>
+              <span class="svc__price">від $2 500</span>
+              <span class="svc__x" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__inc">
+                <li>Каталог із фільтрами й пошуком</li>
+                <li>Кошик і оплата карткою</li>
+                <li>Доставка з вибором відділення Нової пошти</li>
+                <li>Товари з Excel, вашого обліку чи від постачальника</li>
+                <li>Замовлення приходять вам у Telegram</li>
+                <li>Адмінка для товарів, цін і залишків</li>
+              </ul>
+              <a class="btn btn--ink btn--sm svc__go" href="#contact" data-pick="shop"><span class="btn__label"><span data-text="Обрати цей формат">Обрати цей формат</span></span></a>
+            </div>
+          </details>
+
+          <details class="svc" name="svc">
+            <summary class="svc__row">
+              <span class="svc__i mono">04</span>
+              <span class="svc__name">Telegram-бот</span>
+              <span class="svc__desc">Запис, заявки, відповіді на питання</span>
+              <span class="svc__term">1–2 тижні</span>
+              <span class="svc__price">від $400</span>
+              <span class="svc__x" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__inc">
+                <li>Запис на вільний час, заявки або відповіді на часті питання</li>
+                <li>Кнопки замість довгого листування</li>
+                <li>Нагадування клієнтам перед візитом</li>
+                <li>Нові заявки надходять вам або менеджеру в Telegram</li>
+                <li>Усі заявки в Google-таблиці</li>
+                <li>Сценарій і тексти пишемо ми</li>
+              </ul>
+              <a class="btn btn--ink btn--sm svc__go" href="#contact" data-pick="bot"><span class="btn__label"><span data-text="Обрати цей формат">Обрати цей формат</span></span></a>
+            </div>
+          </details>
+
+          <details class="svc svc--rec" name="svc">
+            <summary class="svc__row">
+              <span class="svc__i mono">05</span>
+              <span class="svc__name">Сайт + бот <span class="svc__tag mono">Рекомендуємо</span></span>
+              <span class="svc__desc">Заявки й бронь із сайту одразу в бот</span>
+              <span class="svc__term">4–5 тижнів</span>
+              <span class="svc__price">від $1 500</span>
+              <span class="svc__x" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__inc">
+                <li>Сайт компанії або лендинг</li>
+                <li>Telegram-бот, пов’язаний із сайтом</li>
+                <li>Заявки й бронювання із сайту надходять одразу в бот</li>
+                <li>Підтвердження й нагадування клієнтам</li>
+                <li>Один стиль для сайту й бота</li>
+                <li>Усі заявки в одному місці</li>
+              </ul>
+              <a class="btn btn--ink btn--sm svc__go" href="#contact" data-pick="sitebot"><span class="btn__label"><span data-text="Обрати цей формат">Обрати цей формат</span></span></a>
+            </div>
+          </details>
+
+          <details class="svc" name="svc">
+            <summary class="svc__row">
+              <span class="svc__i mono">06</span>
+              <span class="svc__name">Підтримка</span>
+              <span class="svc__desc">Хостинг, правки, копії, оновлення</span>
+              <span class="svc__term">щомісяця</span>
+              <span class="svc__price">від $50<small>/міс</small></span>
+              <span class="svc__x" aria-hidden="true"></span>
+            </summary>
+            <div class="svc__body">
+              <ul class="svc__inc">
+                <li>Стежимо за хостингом і доменом, продовжуємо вчасно</li>
+                <li>Резервні копії щотижня</li>
+                <li>Оновлення й захист від зламу</li>
+                <li>До 2 годин правок щомісяця</li>
+                <li>Відповідь протягом робочого дня</li>
+                <li>Без річного контракту, призупинити можна будь-коли</li>
+              </ul>
+              <a class="btn btn--ink btn--sm svc__go" href="#contact" data-pick="care"><span class="btn__label"><span data-text="Обрати цей формат">Обрати цей формат</span></span></a>
+            </div>
+          </details>
+        </div>
+
+        <div class="svc-help" data-reveal>
+          <p>Не впевнені, який формат обрати? Розкажіть про ваш бізнес, і протягом 15 хвилин ми порадимо, з чого почати. Якщо задачу можна вирішити простішим варіантом, ми про це скажемо.</p>
+          <a class="btn btn--lineink" href="#contact" data-pick="unsure"><span class="btn__label"><span data-text="Отримати консультацію">Отримати консультацію</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03. Процес ============ -->
+    <section class="sec sec--dark" id="process" aria-labelledby="w-title">
+      <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="sec__idx mono" data-reveal>/03 Процес</p>
+          <h2 class="h2" id="w-title" data-reveal>Шість кроків від першого дзвінка до запуску</h2>
+          <p class="sec__lead" data-reveal>Технічні питання ми беремо на себе. На кожному кроці ви знаєте, що відбувається і що потрібно від вас.</p>
+        </header>
+
+        <ol class="steps" data-stagger>
+          <li class="step"><span class="step__n mono">01</span><h3 class="step__t">Знайомство</h3>
+            <p>Дзвінок або листування на 15–20 хвилин. Обговорюємо ваш бізнес, клієнтів і задачу сайту.</p>
+            <p class="step__you"><span class="mono">Від вас</span>Розповісти про бізнес і показати сайти, які подобаються.</p></li>
+          <li class="step"><span class="step__n mono">02</span><h3 class="step__t">Пропозиція й ціна</h3>
+            <p>Протягом доби надсилаємо структуру сайту, вартість і строки. Після погодження ціна фіксується.</p>
+            <p class="step__you"><span class="mono">Від вас</span>Погодити пропозицію.</p></li>
+          <li class="step"><span class="step__n mono">03</span><h3 class="step__t">Дизайн</h3>
+            <p>Спочатку показуємо перший екран, щоб узгодити стиль. Потім робимо решту. Дві хвилі правок входять у вартість.</p>
+            <p class="step__you"><span class="mono">Від вас</span>Відгук на дизайн.</p></li>
+          <li class="step"><span class="step__n mono">04</span><h3 class="step__t">Розробка</h3>
+            <p>Верстаємо, пишемо тексти, підключаємо форми, Telegram і аналітику. Прогрес видно за робочим посиланням.</p>
+            <p class="step__you"><span class="mono">Від вас</span>Фото, ціни й контакти, якщо вони є.</p></li>
+          <li class="step"><span class="step__n mono">05</span><h3 class="step__t">Запуск</h3>
+            <p>Оформлюємо домен і хостинг на вас, підключаємо SSL і додаємо сайт у Google. Перевіряємо на телефонах і комп’ютерах.</p>
+            <p class="step__you"><span class="mono">Від вас</span>Оплатити домен і хостинг напряму провайдеру.</p></li>
+          <li class="step"><span class="step__n mono">06</span><h3 class="step__t">Навчання</h3>
+            <p>Показуємо, як змінювати тексти, фото й ціни, і залишаємо коротку інструкцію. Два тижні правок безкоштовні.</p>
+            <p class="step__you"><span class="mono">Від вас</span>Нічого, ми на зв’язку.</p></li>
+        </ol>
+
+        <div class="incl" data-stagger>
+          <div class="incl__c">
+            <h3 class="incl__t mono">Входить у вартість</h3>
+            <ul>
+              <li>Дизайн і дві хвилі правок</li>
+              <li>Верстка під телефони й комп’ютери</li>
+              <li>Тексти й підбір фото</li>
+              <li>Форми, кнопки месенджерів і аналітика</li>
+              <li>Налаштування хостингу, домену й SSL</li>
+              <li>Базове SEO й додавання сайту в Google</li>
+              <li>Навчання роботі з сайтом</li>
+              <li>2 тижні безкоштовних правок після запуску</li>
+            </ul>
+          </div>
+          <div class="incl__c">
+            <h3 class="incl__t mono">Оплачується окремо, напряму провайдеру</h3>
+            <ul>
+              <li><span>Домен</span><span class="mono">$10–20 / рік</span></li>
+              <li><span>Хостинг</span><span class="mono">$3–10 / міс</span></li>
+            </ul>
+            <p class="incl__note">Обидва оформлюються на вас. Якщо колись захочете працювати з іншою студією, сайт залишиться у вас.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04. Роботи ============ -->
+    <section class="sec sec--paper" id="works" aria-labelledby="r-title">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="sec__idx mono" data-reveal>/04 Роботи</p>
+          <h2 class="h2" id="r-title" data-reveal>Що вже зробили</h2>
+          <p class="sec__lead" data-reveal>Проєкти, які вже працюють для клієнтів. На дзвінку покажемо їх детальніше й розповімо, як вони влаштовані.</p>
+        </header>
+
+        <article class="case">
+          <div class="case__info" data-reveal>
+            <p class="case__kind mono">Сайт + Telegram-міні-апп</p>
+            <h3 class="case__t">Luxe Apartment</h3>
+            <p class="case__txt">Подобова оренда квартир у Києві. Каталог із 70 квартир, пошук за датами й бронювання через Telegram.</p>
+            <dl class="case__spec">
+              <div><dt class="mono">Каталог</dt><dd>70 квартир</dd></div>
+              <div><dt class="mono">Пошук</dt><dd>за датами й гостями</dd></div>
+              <div><dt class="mono">Бронювання</dt><dd>у Telegram</dd></div>
+            </dl>
+            <a class="case__link" href="https://luxe-apartment.com/" target="_blank" rel="noopener">Відкрити сайт<span class="ext" aria-hidden="true"></span></a>
+          </div>
+
+          <figure class="case__shot marked" data-reveal>
+            <div class="case__bar mono">
+              <span>luxe-apartment.com</span>
+              <button class="case__toggle" type="button" aria-pressed="false">Показати креслення</button>
+            </div>
+            <div class="case__screen">
+              <picture>
+                <source media="(max-width: 599px)" type="image/webp" srcset="assets/img/luxe-m-780.webp 780w, assets/img/luxe-m-1170.webp 1170w" sizes="calc(100vw - 40px)" width="390" height="686">
+                <img src="assets/img/luxe-d-1440.webp" srcset="assets/img/luxe-d-1440.webp 1440w, assets/img/luxe-d-2880.webp 2880w" sizes="(min-width: 1200px) 66vw, calc(100vw - 64px)" width="1440" height="702" loading="lazy" decoding="async" alt="Перший екран сайту Luxe Apartment: заголовок «Не готель. Краще.» і пошук квартир за датами та кількістю гостей">
+              </picture>
+              <div class="lens" aria-hidden="true">
+                <picture>
+                  <source media="(max-width: 599px)" srcset="assets/img/plan-m.svg">
+                  <img src="assets/img/plan-d.svg" alt="" loading="lazy">
+                </picture>
+              </div>
+              <span class="ring" aria-hidden="true"></span>
+            </div>
+            <figcaption class="case__cap mono"><span class="v-d">Наведіть курсор: під сайтом видно креслення</span><span>Креслення знято з живого сайту за замірами</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05. Заявка ============ -->
+    <section class="sec sec--dark contact" id="contact" aria-labelledby="c-title">
+      <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap contact__in">
+        <div class="contact__l">
+          <p class="sec__idx mono" data-reveal>/05 Заявка</p>
+          <h2 class="h2" id="c-title" data-reveal>Розкажіть про задачу</h2>
+          <p class="contact__txt" data-reveal>Опишіть кількома словами, що потрібно. Ми відповімо протягом години й запропонуємо час для короткого дзвінка.</p>
+          <dl class="contact__spec" data-reveal>
+            <div><dt class="mono">Відповідь</dt><dd>протягом години</dd></div>
+            <div><dt class="mono">Перший дзвінок</dt><dd>15–20 хвилин</dd></div>
+            <div><dt class="mono">Пропозиція й ціна</dt><dd>протягом доби</dd></div>
+          </dl>
+        </div>
+
+        <form class="form" novalidate data-reveal>
+          <div class="form__grid">
+            <label class="field"><span class="field__l mono">Ім’я</span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span class="field__l mono">Telegram або телефон</span><input name="contact" autocomplete="tel" required></label>
+          </div>
+          <fieldset class="chips">
+            <legend class="field__l mono">Що потрібно</legend>
+            <label><input type="radio" name="need" value="landing"><span>Лендинг</span></label>
+            <label><input type="radio" name="need" value="site"><span>Сайт компанії</span></label>
+            <label><input type="radio" name="need" value="shop"><span>Магазин</span></label>
+            <label><input type="radio" name="need" value="bot"><span>Telegram-бот</span></label>
+            <label><input type="radio" name="need" value="sitebot"><span>Сайт + бот</span></label>
+            <label><input type="radio" name="need" value="care"><span>Підтримка</span></label>
+            <label><input type="radio" name="need" value="unsure"><span>Ще не знаю</span></label>
+          </fieldset>
+          <label class="field"><span class="field__l mono">Коротко про справу</span><textarea name="about" rows="3"></textarea></label>
+          <div class="form__end">
+            <button class="btn btn--main" type="submit">
+              <span class="btn__label"><span data-text="Надіслати заявку">Надіслати заявку</span></span>
+              <span class="btn__arr" aria-hidden="true"></span>
+            </button>
+            <p class="form__err mono" role="alert"></p>
+          </div>
+          <div class="form__ok" role="status" hidden>
+            <p class="form__ok-t">Дякуємо. Заявку отримали.</p>
+            <p>Напишемо вам протягом години в робочий час.</p>
+          </div>
+        </form>
+      </div>
+
+      <footer class="foot">
+        <div class="wrap foot__in">
+          <a class="logo" href="./" aria-label="1711 Studio — на головну">
+            <svg class="logo__mark" viewBox="0 -30 3394 1460" aria-hidden="true"><use href="#logo"/></svg>
+            <span class="logo__word mono">Studio</span>
+          </a>
+          <p class="foot__what">Сайти та Telegram-боти для бізнесу</p>
+          <nav class="foot__nav mono" aria-label="Розділи">
+            <a href="#principles">Принципи</a><a href="#services">Послуги</a><a href="#process">Процес</a><a href="#works">Роботи</a>
+          </nav>
+          <p class="foot__c mono">© 2026 1711 Studio</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Только на время выбора: переключатель акцента (../site-v2/DESIGN.md, «Цвет») -->
+  <div class="tune mono" role="group" aria-label="Колір акценту, для вибору">
+    <span class="tune__t">Акцент</span>
+    <button type="button" data-set="cobalt" aria-pressed="true"><i style="background:#496EE9"></i>Кобальт</button>
+    <button type="button" data-set="carmine" aria-pressed="false"><i style="background:#DF3A4A"></i>Кармін</button>
+    <button type="button" data-set="chrome" aria-pressed="false"><i style="background:linear-gradient(180deg,#F6F6F4,#9A9DA3)"></i>Хром</button>
+  </div>
+
+  <script src="assets/js/main.js?v=20261206b" defer></script>
+</body>
+</html>
