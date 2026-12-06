@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206m">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206n">
   <link rel="stylesheet" href="assets/css/niches.css?v=20261206g">
   <script>
     /* js — можно прятать то, что потом проявится */
@@ -144,8 +144,10 @@
               <text class="plate__scr" x="0" y="1400"></text>
               <!-- STUDIO: Martian Mono, кегль 150 (на 320 px = 12 px); база 1682 = низ цифр 1400 + зазор 160 + высота прописной 122 (0,816 кегля) -->
               <text class="plate__word" x="-13" y="1682"><tspan>S</tspan><tspan>T</tspan><tspan>U</tspan><tspan>D</tspan><tspan>I</tspan><tspan>O</tspan></text>
-              <!-- Курсор «_»: ширина буквы (93 ед.), толщина 16 ед. (1,6 px на 390, 4,5 на 1440), на базовой линии STUDIO -->
-              <rect class="plate__caret" x="0" y="1670" width="93" height="16"/>
+              <!-- Курсор «_». Большой — под «7» во всю её ширину (796…1809), толщина 90 ед. (≈ треть штриха «1» 304),
+                   в зазоре между цифрами (1400) и строкой STUDIO (1560): 35 + 90 + 35. Перед печатью сжимается
+                   до буквы STUDIO: 93 × 16 ед. на базовой линии (main.js, transform) -->
+              <rect class="plate__caret" x="796" y="1435" width="1013" height="90"/>
             </svg>
           </div>
 
@@ -1128,7 +1130,7 @@
     </section>
   </main>
 
-  <script src="assets/js/main.js?v=20261206m" defer></script>
+  <script src="assets/js/main.js?v=20261206n" defer></script>
   <script src="assets/js/niches.js?v=20261206g" defer></script>
 </body>
 </html>

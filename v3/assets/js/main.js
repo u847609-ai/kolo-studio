@@ -9,10 +9,11 @@
 
   /* ---------- Знак 1711 / STUDIO: вход при каждой загрузке (когда знак на экране), блик от курсора ----------
      Заголовок, текст и кнопки входят своим каскадом (--t0 = 0,15 с) и знак не ждут.
-     Время — от появления знака на экране: 0,35–1,36 цифры 1711 поднимаются · 0,95–1,55 сканер сверху вниз ·
-     1,55 под «7» встаёт курсор «_» и мигает — ждёт ввода · 2,35–2,8 «7» перебирает символы кода и встаёт обратно (курсор горит) ·
-     2,9–3,2 курсор едет к началу строки · 3,25–3,91 печатается STUDIO (110 мс на букву) · 3,9 блик · 4,25 курсор гаснет.
-     Перебор — 6 символов по 75 мс: медленнее мелькает, быстрее не читается как смена знака. */
+     Время — от появления знака на экране: 0,35–1,36 цифры 1711 поднимаются · 1,0–1,8 сканер сверху вниз ·
+     1,9 под «7» встаёт большой курсор «_» и мигает — ждёт ввода · 2,9–3,56 «7» перебирает символы кода и встаёт обратно
+     (курсор горит) · 3,7–4,2 курсор сжимается до буквы и едет к началу строки · 4,3–5,14 печатается STUDIO (140 мс на букву) ·
+     5,1 блик · 5,6 курсор гаснет. Перебор — 6 символов по 110 мс. Первая версия (75 мс, 110 на букву, всё за 4,2 с)
+     владельцу показалась быстрой: «глаз дёргается». */
   const hero = document.querySelector('.hero');
   const plate = document.querySelector('.plate');
   const svg = plate.querySelector('svg');
@@ -37,29 +38,32 @@
       /* широкие «</>», «&&» уменьшаются целиком, чтобы влезть между единицами; всё ставится по центру места «7» */
       const b = scr.getBBox(), k = Math.min(1, SLOT_W / b.width, 1430 / b.height);   /* не выше цифр: 1 от −30 до 1400 */
       scr.setAttribute('transform', `translate(${SLOT_X} ${MID_Y}) scale(${k.toFixed(3)}) translate(${(-(b.x + b.width / 2)).toFixed(1)} ${(-(b.y + b.height / 2)).toFixed(1)})`);
-      setTimeout(tick, 75);
+      setTimeout(tick, 110);
     };
     tick();
   };
-  /* курсор «_» (ширина 93): под «7» — по центру её места; в строке — там, где появится следующая буква */
-  const moveCaret = (x) => { caret.style.transform = `translateX(${x.toFixed(1)}px)`; };
-  const caretAt = (i) => moveCaret((i < letters.length ? word.getStartPositionOfChar(i).x : word.getEndPositionOfChar(i - 1).x + 37) + 7);
+  /* курсор «_»: в разметке большой, под «7» (x 796, y 1435, 1013 × 90). В строке STUDIO — маленький, 93 × 16 на базовой
+     линии (y 1670), там, где появится следующая буква: сдвиг от левого верхнего угла и масштаб */
+  const caretAt = (i) => {
+    const x = (i < letters.length ? word.getStartPositionOfChar(i).x : word.getEndPositionOfChar(i - 1).x + 37) + 7;
+    caret.style.transform = `translate(${(x - 796).toFixed(1)}px, 235px) scale(${(93 / 1013).toFixed(4)}, ${(16 / 90).toFixed(4)})`;
+  };
 
   /* Вход начинается, когда знак виден хотя бы на 60 %: на ≥ 1200 и обычном телефоне — сразу при загрузке,
      на 1024–1199 и маленьких телефонах знак ниже первого экрана — при первой прокрутке к нему. Один раз. */
   const play = () => {
     plate.classList.add('is-on');                    /* цифры поднимаются (CSS, задержка --t0 + 200 мс) */
     const at = (ms, fn) => setTimeout(fn, ms);
-    const T = 3250;                                  /* начало печати STUDIO */
-    at(950, () => plate.classList.add('is-scan'));
-    at(1550, () => { moveCaret(SLOT_X - 46.5); plate.classList.add('is-caret'); });
-    at(2350, () => { plate.classList.add('is-typing'); scramble(); });
-    at(2900, () => { plate.classList.add('is-glide'); caretAt(0); });
-    at(3200, () => plate.classList.remove('is-glide'));
-    letters.forEach((l, i) => at(T + i * 110, () => { l.classList.add('is-on'); caretAt(i + 1); }));
-    at(T + letters.length * 110, () => plate.classList.remove('is-typing'));
-    at(3900, () => sweep());
-    at(4250, () => plate.classList.remove('is-caret', 'is-scan'));
+    const T = 4300, L = 140;                         /* начало печати STUDIO, мс на букву */
+    at(1000, () => plate.classList.add('is-scan'));
+    at(1900, () => plate.classList.add('is-caret'));
+    at(2900, () => { plate.classList.add('is-typing'); scramble(); });
+    at(3700, () => { plate.classList.add('is-glide'); caretAt(0); });
+    at(4200, () => plate.classList.remove('is-glide'));
+    letters.forEach((l, i) => at(T + i * L, () => { l.classList.add('is-on'); caretAt(i + 1); }));
+    at(T + letters.length * L, () => plate.classList.remove('is-typing'));
+    at(5100, () => sweep());
+    at(5600, () => plate.classList.remove('is-caret', 'is-scan'));
   };
   if (reduce) { plate.classList.add('is-on'); letters.forEach((l) => l.classList.add('is-on')); }
   else {

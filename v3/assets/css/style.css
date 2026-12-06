@@ -258,7 +258,7 @@ img, svg { display: block; max-width: 100%; }
 /* сканер: линия 1.5 px в любом масштабе, шлейф сверху; проходит от верха цифр (−30) до низа (1400) */
 .plate__scan { opacity: 0; }
 .plate__scan line { stroke: var(--accent); stroke-width: 1.5px; }
-.plate.is-scan .plate__scan { animation: plate-scan .6s cubic-bezier(.45, 0, .55, 1) both; }
+.plate.is-scan .plate__scan { animation: plate-scan .8s cubic-bezier(.45, 0, .55, 1) both; }
 @keyframes plate-scan {
   0% { opacity: 0; transform: translateY(-30px); }
   12%, 85% { opacity: 1; }
@@ -268,11 +268,12 @@ img, svg { display: block; max-width: 100%; }
 .plate__word { font: 400 150px/1 var(--mono); letter-spacing: 37px; fill: var(--fg-2); }
 .js .plate__word tspan { opacity: 0; }
 .js .plate__word tspan.is-on { opacity: 1; }
-/* курсор «_»: x задаёт main.js через transform; мигает 0,7 с (вкл 0,35 / выкл 0,35), пока ждёт; горит ровно, пока идёт ввод */
-.plate__caret { fill: var(--accent); opacity: 0; transition: opacity .3s var(--ease); }
-.plate.is-caret .plate__caret { opacity: 1; animation: caret-blink .7s steps(1) infinite; }
+/* курсор «_»: в покое большой, под «7»; маленький — transform от левого верхнего угла (main.js).
+   Мигает 0,9 с (вкл 0,45 / выкл 0,45), пока ждёт; горит ровно, пока идёт ввод */
+.plate__caret { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: 0 0; transition: opacity .4s var(--ease); }
+.plate.is-caret .plate__caret { opacity: 1; animation: caret-blink .9s steps(1) infinite; }
 .plate.is-typing .plate__caret { animation: none; }
-.plate.is-glide .plate__caret { transition: opacity .3s var(--ease), transform .3s var(--ease); }   /* из-под «7» к началу строки */
+.plate.is-glide .plate__caret { transition: opacity .4s var(--ease), transform .5s var(--ease); }   /* сжимается и едет к началу строки */
 @keyframes caret-blink { 50% { fill-opacity: 0; } }
 
 /* Каскад первого экрана */
