@@ -7,9 +7,9 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 
-  /* ---------- Знак 1711 / STUDIO: вход при каждой загрузке, блик от курсора ----------
+  /* ---------- Знак 1711 / STUDIO: вход при каждой загрузке (когда знак на экране), блик от курсора ----------
      Заголовок, текст и кнопки входят своим каскадом (--t0 = 0,15 с) и знак не ждут.
-     0,35–1,36 цифры 1711 поднимаются · 0,95–1,65 сканер сверху вниз · 1,75–2,2 «7» перебирает символы → «S» ·
+     Время — от появления знака на экране. 0,35–1,36 цифры 1711 поднимаются · 0,95–1,65 сканер сверху вниз · 1,75–2,2 «7» перебирает символы → «S» ·
      2,2 курсор · 2,3–2,96 печатается STUDIO (110 мс на букву) · 3,15–3,6 «S» перебором → «7» · 3,6 блик · 3,75 курсор гаснет.
      Перебор — 6 символов по 75 мс: медленнее мелькает, быстрее не читается как смена знака. */
   const hero = document.querySelector('.hero');
@@ -44,8 +44,10 @@
     caret.setAttribute('x', (x + 7).toFixed(1));
   };
 
-  if (reduce) letters.forEach((l) => l.classList.add('is-on'));
-  else {
+  /* Вход начинается, когда знак виден хотя бы на 60 %: на ≥ 1200 и обычном телефоне — сразу при загрузке,
+     на 1024–1199 и маленьких телефонах знак ниже первого экрана — при первой прокрутке к нему. Один раз. */
+  const play = () => {
+    plate.classList.add('is-on');                    /* цифры поднимаются (CSS, задержка --t0 + 200 мс) */
     const at = (ms, fn) => setTimeout(fn, ms);
     at(950, () => plate.classList.add('is-scan'));
     at(1750, () => scramble(true));
@@ -57,6 +59,14 @@
     at(3150, () => scramble(false));
     at(3600, () => sweep());
     at(3750, () => plate.classList.remove('is-caret', 'is-scan'));
+  };
+  if (reduce) { plate.classList.add('is-on'); letters.forEach((l) => l.classList.add('is-on')); }
+  else {
+    const seen = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      seen.disconnect(); play();
+    }, { threshold: .6 });
+    seen.observe(svg);
   }
 
   /* блик: цель и текущее положение в единицах viewBox; горизонт хрома чуть наклоняется за курсором */

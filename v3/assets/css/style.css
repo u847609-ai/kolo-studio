@@ -250,7 +250,7 @@ img, svg { display: block; max-width: 100%; }
    Размеры внутри SVG в единицах viewBox (px в CSS = единица): цифры 0…1400, STUDIO под ними */
 .gl { transition: transform .8s var(--ease) calc(var(--t0) + 200ms + var(--i) * 70ms); }
 .js .gl { transform: translateY(1500px); }
-.is-ready .gl { transform: none; }
+.plate.is-on .gl { transform: none; }                 /* is-on — знак показался на экране (main.js) */
 .plate.is-s .roll { transform: translateY(-1500px); }
 .plate.is-scr .roll { visibility: hidden; }          /* пока идёт перебор, на месте «7» символ акцентом */
 .plate__glint { pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
@@ -460,7 +460,7 @@ img, svg { display: block; max-width: 100%; }
 /* ============ 04. Роботи: два окна рядом, сайт у зменшеному масштабі гортається всередині ============
    Знімок — 1440 px сторінки на кілька екранів; у вікні ~660 px він ×0,46, тож видно 1,5–2 екрани. */
 .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px 40px; align-items: start; }
-.case { display: grid; gap: 28px; align-content: start; }
+.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: start; }   /* minmax: без него колонка тянулась по строке «название + ссылка» и на 320 давала прокрутку вбок */
 .case__info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; }
 .case__kind { grid-column: 1 / -1; color: var(--t3); }
 .case__t { font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
@@ -471,6 +471,11 @@ img, svg { display: block; max-width: 100%; }
 .contact__spec dd { font-weight: 500; text-align: right; }
 .case__link { justify-self: end; position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; font-weight: 500; white-space: nowrap; }
 .case__link::after { content: ""; position: absolute; left: 0; right: 20px; bottom: 9px; height: 1px; background: currentColor; transform-origin: left; transition: transform .45s var(--ease); }
+/* «Apartment» 145 px + зазор 24 + «Відкрити сайт» 133 = 302 px карточки = экран 342 (поля 2 × 20). Уже — ссылка под названием */
+@media (max-width: 341px) {
+  .case__info { grid-template-columns: minmax(0, 1fr); }
+  .case__link { justify-self: start; }
+}
 @media (hover: hover) and (pointer: fine) {
   .case__link:hover::after { transform: scaleX(0); transform-origin: right; }
   .case__link:hover .ext::before { transform: translate(110%, -110%); }
