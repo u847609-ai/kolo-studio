@@ -154,31 +154,6 @@ img, svg { display: block; max-width: 100%; }
 }
 .ext::after { transform: translate(-110%, 110%); }
 
-/* ============ Заставка: 1711 → 1S11, раз за сессию (2,7 с) ============
-   0,08–0,86 знаки поднимаются · 1,0–1,55 «7» → «S» · 1,8 знак уходит · 1,9–2,7 экран расходится */
-.intro { display: none; }
-.has-intro { --t0: 1.95s; }   /* первый экран входит, когда экран начинает расходиться */
-.has-intro .intro { display: block; position: fixed; inset: 0; z-index: 100; pointer-events: none; }
-.intro__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--bg); }
-.intro__half--top { top: 0; animation: intro-up .8s var(--ease) 1.9s forwards; }
-.intro__half--bottom { bottom: 0; animation: intro-down .8s var(--ease) 1.9s forwards; }
-.intro__mark {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-  display: grid; justify-items: center; gap: 18px;
-  animation: intro-out .35s var(--ease) 1.8s forwards;
-}
-.intro__logo { width: 148.8px; height: 64px; max-width: none; overflow: hidden; }   /* 64 × 3394 / 1460 */
-.intro__gl { transform: translateY(1500px); animation: intro-in .6s var(--ease) calc(.08s + var(--i) * 60ms) forwards; }
-.intro__roll { animation: intro-roll .55s var(--ease) 1s forwards; }
-.intro__rule { width: 100%; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; animation: intro-in .6s var(--ease) .4s forwards; }
-.intro__sub { color: var(--fg-3); opacity: 0; animation: intro-fade .5s var(--ease) .55s forwards; }
-@keyframes intro-in { to { transform: none; } }
-@keyframes intro-roll { to { transform: translateY(-1500px); } }
-@keyframes intro-fade { to { opacity: 1; } }
-@keyframes intro-out { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes intro-up { to { transform: translateY(-100%); } }
-@keyframes intro-down { to { transform: translateY(100%); } }
-
 /* ============ Шапка ============ */
 .header {
   position: fixed; inset: 0 0 auto; z-index: 40; height: var(--hh);
@@ -192,10 +167,6 @@ img, svg { display: block; max-width: 100%; }
 /* 21 px по высоте знака с выносами = 3394 × 1460 ед. → 48.8 px; размер задан явно, чтобы колонка не ужимала знак */
 .logo__mark { flex: none; width: 48.8px; height: 21px; max-width: none; fill: var(--fg); transition: transform .45s var(--spring); }
 .logo__word { color: var(--fg-3); padding-left: 12px; border-left: 1px solid var(--line); line-height: 20px; }
-/* наведение: «S» уходит вниз, сверху приходит «7» — 1S11 читается как 1711, как на большом знаке */
-.logo__mark { overflow: hidden; }
-.logo__roll { transition: transform .5s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .logo:hover .logo__roll { transform: translateY(1500px); } }
 
 .nav { grid-column: 4 / 9; display: flex; gap: 32px; }
 .nav a { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 14px; font-weight: 500; color: var(--fg-2); transition: color .3s var(--ease); }
@@ -250,13 +221,13 @@ img, svg { display: block; max-width: 100%; }
 .hero__notes { color: var(--fg-3); display: flex; flex-wrap: wrap; gap: 4px 12px; }
 
 /* Знак и табличка стоят на одной линии. Ячейка знака забирает всю оставшуюся высоту экрана,
-   знак = min(ширина ячейки, высота ячейки × 2.3734) — отношение сторон viewBox 3394 × 1430 */
+   знак = min(ширина ячейки, высота ячейки × 1.9733) — отношение сторон viewBox 3394 × 1720 (цифры + STUDIO) */
 .hero__plate {
   position: relative; flex: 1; min-height: 160px; margin-top: 40px;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); align-items: end;
 }
 .plate { grid-column: 1 / 10; height: 100%; container-type: size; display: flex; align-items: flex-end; }
-.plate__svg { flex: none; width: min(100cqw, 100cqh * 2.3734); height: auto; aspect-ratio: 3394 / 1430; max-width: none; overflow: visible; }
+.plate__svg { flex: none; width: min(100cqw, 100cqh * 1.9733); height: auto; aspect-ratio: 3394 / 1720; max-width: none; overflow: visible; }
 .hero__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); }
 .hero__rule::before, .hero__rule::after {      /* крестики на концах линии */
   content: ""; position: absolute; top: -5px; width: 11px; height: 11px;
@@ -275,16 +246,33 @@ img, svg { display: block; max-width: 100%; }
 .spec__r--live dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; vertical-align: 1px; background: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .spec__r:hover dt { color: var(--fg); } }
 
-/* Знак: металл, блик и перещёлкивание 7 → S */
+/* Знак 1711 / STUDIO: металл и блик. Вход при загрузке — классы из main.js, тайминг там же.
+   Размеры внутри SVG в единицах viewBox (px в CSS = единица): цифры 0…1400, STUDIO под ними */
 .gl { transition: transform .8s var(--ease) calc(var(--t0) + 200ms + var(--i) * 70ms); }
 .js .gl { transform: translateY(1500px); }
 .is-ready .gl { transform: none; }
-.roll { transition: transform .6s var(--ease); }
 .plate.is-s .roll { transform: translateY(-1500px); }
-.plate.no-tr .roll { transition: none; }
+.plate.is-scr .roll { visibility: hidden; }          /* пока идёт перебор, на месте «7» символ акцентом */
 .plate__glint { pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
 .plate.is-lit .plate__glint { opacity: 1; }
-.gl__hit { pointer-events: all; cursor: default; }
+
+/* сканер: линия 1.5 px в любом масштабе, шлейф сверху; проходит от верха цифр (−30) до низа (1400) */
+.plate__scan { opacity: 0; }
+.plate__scan line { stroke: var(--accent); stroke-width: 1.5px; }
+.plate.is-scan .plate__scan { animation: plate-scan .7s cubic-bezier(.45, 0, .55, 1) both; }
+@keyframes plate-scan {
+  0% { opacity: 0; transform: translateY(-30px); }
+  12%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(1400px); }
+}
+.plate__scr { font: 700 2000px/1 var(--sans); fill: var(--accent); }
+.plate__word { font: 400 150px/1 var(--mono); letter-spacing: 37px; fill: var(--fg-2); }
+.js .plate__word tspan { opacity: 0; }
+.js .plate__word tspan.is-on { opacity: 1; }
+.plate__caret { fill: var(--accent); opacity: 0; transition: opacity .3s var(--ease); }
+.plate.is-caret .plate__caret { opacity: 1; animation: caret-blink 1s steps(1) infinite; }
+.plate.is-typing .plate__caret { animation: none; }   /* пока печатает — горит ровно, как в терминале */
+@keyframes caret-blink { 50% { fill-opacity: 0; } }
 
 /* Каскад первого экрана */
 .js [data-enter] { opacity: 0; transform: translateY(24px); }
@@ -794,4 +782,5 @@ img, svg { display: block; max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
   .js [data-enter], .js .h1__l > span, .js .gl, .js [data-reveal], .js .rv { opacity: 1; transform: none; }
+  .js .plate__word tspan { opacity: 1; }         /* знак сразу в финале: 1711 / STUDIO, без курсора */
 }

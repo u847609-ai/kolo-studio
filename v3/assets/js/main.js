@@ -1,31 +1,62 @@
-/* 1711 Studio — v3. Без библиотек: JS пишет классы и числа, движение делает CSS. */
+/* 1711.studio — v3. Без библиотек: JS пишет классы и числа, движение делает CSS. */
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const wide = matchMedia('(min-width: 1200px)');
-  const seen = root.classList.contains('is-seen');
-  const intro = root.classList.contains('has-intro');   /* 1711 → 1S11 показала заставка */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  try { sessionStorage.setItem('seen', '1'); } catch (e) {}
-  if (intro) setTimeout(() => document.querySelector('.intro')?.remove(), 2800);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 
-  /* ---------- Знак: 1711 → 1S11, блик от курсора ---------- */
+  /* ---------- Знак 1711 / STUDIO: вход при каждой загрузке, блик от курсора ----------
+     Заголовок, текст и кнопки входят своим каскадом (--t0 = 0,15 с) и знак не ждут.
+     0,35–1,36 цифры 1711 поднимаются · 0,95–1,65 сканер сверху вниз · 1,75–2,2 «7» перебирает символы → «S» ·
+     2,2 курсор · 2,3–2,96 печатается STUDIO (110 мс на букву) · 3,15–3,6 «S» перебором → «7» · 3,6 блик · 3,75 курсор гаснет.
+     Перебор — 6 символов по 75 мс: медленнее мелькает, быстрее не читается как смена знака. */
   const hero = document.querySelector('.hero');
   const plate = document.querySelector('.plate');
   const svg = plate.querySelector('svg');
   const glint = svg.querySelector('#glint');
   const chrome = svg.querySelector('#chrome');
-  const setS = (on) => plate.classList.toggle('is-s', on);
-  let live = false;                                  /* вход закончен — можно трогать */
+  const scr = svg.querySelector('.plate__scr');
+  const word = svg.querySelector('.plate__word');
+  const letters = [...word.children];
+  const caret = svg.querySelector('.plate__caret');
+  let live = false;                                  /* вход закончен — блик идёт за курсором */
 
-  if (seen || intro) {
-    plate.classList.add('no-tr'); setS(true);
-    plate.getBoundingClientRect();
-    requestAnimationFrame(() => plate.classList.remove('no-tr'));
-  } else {
-    setTimeout(() => setS(true), 1550);              /* все знаки встали (≈1.36 с) + пауза, чтобы прочитать 1711 */
+  const SYM = '#%&$@?01X/<>=';
+  const SLOT_X = 1303, SLOT_W = 1150;                /* центр места «7» между единицами (620…1986) и ширина без наезда на них */
+  const scramble = (toS) => {
+    plate.classList.add('is-scr');
+    let prev = '', n = 0;
+    const tick = () => {
+      if (n++ === 6) { plate.classList.toggle('is-s', toS); plate.classList.remove('is-scr'); scr.textContent = ''; return; }
+      let ch; do ch = SYM[Math.floor(Math.random() * SYM.length)]; while (ch === prev);
+      prev = ch; scr.textContent = ch; scr.removeAttribute('transform');
+      const b = scr.getBBox(), k = Math.min(1, SLOT_W / b.width);   /* широкие %, @ сжимаются по ширине */
+      scr.setAttribute('transform', `translate(${SLOT_X} 0) scale(${k.toFixed(3)} 1) translate(${(-(b.x + b.width / 2)).toFixed(1)} 0)`);
+      setTimeout(tick, 75);
+    };
+    tick();
+  };
+  /* курсор стоит там, где появится следующая буква; после последней — через межбуквенный интервал */
+  const caretAt = (i) => {
+    const x = i < letters.length ? word.getStartPositionOfChar(i).x : word.getEndPositionOfChar(i - 1).x + 37;
+    caret.setAttribute('x', (x + 7).toFixed(1));
+  };
+
+  if (reduce) letters.forEach((l) => l.classList.add('is-on'));
+  else {
+    const at = (ms, fn) => setTimeout(fn, ms);
+    at(950, () => plate.classList.add('is-scan'));
+    at(1750, () => scramble(true));
+    at(2200, () => { caretAt(0); plate.classList.add('is-caret'); });
+    letters.forEach((l, i) => at(2300 + i * 110, () => {
+      plate.classList.add('is-typing'); l.classList.add('is-on'); caretAt(i + 1);
+    }));
+    at(2300 + letters.length * 110, () => plate.classList.remove('is-typing'));
+    at(3150, () => scramble(false));
+    at(3600, () => sweep());
+    at(3750, () => plate.classList.remove('is-caret', 'is-scan'));
   }
 
   /* блик: цель и текущее положение в единицах viewBox; горизонт хрома чуть наклоняется за курсором */
@@ -56,7 +87,7 @@
     };
     requestAnimationFrame(step);
   };
-  setTimeout(sweep, reduce ? 0 : seen ? 900 : intro ? 2700 : 2150);   /* = --t0 + 0,75 с */
+  if (reduce) sweep();                                /* без движения — сразу «живой», блика нет; со входом — в 3,6 с */
 
   if (fine && !reduce) {
     hero.addEventListener('pointermove', (e) => {
@@ -68,20 +99,6 @@
     });
     hero.addEventListener('pointerleave', () => plate.classList.remove('is-lit'));
   }
-  /* «S» под курсором возвращается в «7»: так знак рассказывает своё название */
-  const sHit = plate.querySelector('.gl--s');
-  sHit.addEventListener('pointerenter', (e) => { if (live && e.pointerType === 'mouse') setS(false); });
-  sHit.addEventListener('pointerleave', (e) => { if (live && e.pointerType === 'mouse') setS(true); });
-  /* Нажатие на знак (телефон и компьютер) и сам знак раз в 12 с: «7» на 1,4 с и обратно «S», по металлу проходит блик.
-     Сам — только когда знак на экране, вкладка открыта и курсор не над первым экраном */
-  let busy = false;
-  const flip = () => {
-    if (!live || busy || reduce) return;
-    busy = true; setS(false); sweep();
-    setTimeout(() => { setS(true); busy = false; }, 1400);
-  };
-  plate.addEventListener('click', flip);
-  if (!reduce) setInterval(() => { if (plateIn && !document.hidden && !hero.matches(':hover')) flip(); }, 12000);
 
   /* ---------- Замер: за сколько открылась эта страница (first-contentful-paint) ---------- */
   const fcpEl = document.querySelector('.fcp');
@@ -133,10 +150,8 @@
     });
   }
 
-  /* ---------- Шапка: фон после 20 px; меню. Виден ли большой знак — для его самосмены раз в 12 с ---------- */
+  /* ---------- Шапка: фон после 20 px; меню ---------- */
   const header = document.querySelector('.header');
-  let plateIn = true;
-  new IntersectionObserver((es) => { plateIn = es[0].isIntersecting; }, { rootMargin: '-72px 0px 0px 0px' }).observe(svg);
 
   const burger = header.querySelector('.burger');
   const setMenu = (open) => {
