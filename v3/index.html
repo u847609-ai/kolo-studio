@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206l">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206m">
   <link rel="stylesheet" href="assets/css/niches.css?v=20261206g">
   <script>
     /* js — можно прятать то, что потом проявится */
@@ -94,7 +94,7 @@
         </div>
 
         <div class="hero__plate">
-          <!-- Знак 1711 / STUDIO. При загрузке: сканер, «7» перебором символов в «S», печатается STUDIO, «S» обратно в «7» (main.js). Металл ловит свет от курсора. -->
+          <!-- Знак 1711 / STUDIO. При загрузке: сканер, курсор «_» ждёт под «7», «7» перебирает символы кода и встаёт обратно, курсор печатает STUDIO (main.js). Металл ловит свет от курсора. -->
           <div class="plate" aria-hidden="true">
             <svg class="plate__svg" viewBox="0 -30 3394 1720">
               <defs>
@@ -123,7 +123,6 @@
                 <g class="gl" style="--i:0"><path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/></g>
                 <g class="gl gl--s" style="--i:1"><g clip-path="url(#plate-slot)"><g class="roll">
                   <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
-                  <path transform="translate(0 1500)" d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
                 </g></g></g>
                 <g class="gl" style="--i:2"><path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/></g>
                 <g class="gl" style="--i:3"><path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/></g>
@@ -132,7 +131,6 @@
                 <g class="gl" style="--i:0"><path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/></g>
                 <g class="gl" style="--i:1"><g clip-path="url(#plate-slot)"><g class="roll">
                   <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
-                  <path transform="translate(0 1500)" d="M1277 1430Q1148 1430 1023 1406Q898 1382 800 1334V1014Q850 1053 927 1084Q1004 1115 1092 1133Q1180 1151 1262 1151Q1365 1151 1430 1116Q1495 1082 1495 1016Q1495 962 1452 924Q1408 886 1294 854L1174 820Q972 765 880 659Q788 552 788 406Q788 312 828 233Q868 153 941 94Q1014 36 1115 4Q1216 -28 1338 -28Q1453 -28 1553 -8Q1653 12 1731 49V369Q1687 336 1622 309Q1557 282 1481 266Q1404 250 1326 250Q1261 250 1212 267Q1162 284 1135 316Q1108 347 1108 390Q1108 425 1127 450Q1146 475 1190 496Q1234 517 1309 539L1431 575Q1632 634 1725 731Q1818 828 1818 980Q1818 1113 1752 1215Q1686 1316 1564 1373Q1443 1430 1277 1430Z"/>
                 </g></g></g>
                 <g class="gl" style="--i:2"><path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/></g>
                 <g class="gl" style="--i:3"><path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/></g>
@@ -142,11 +140,12 @@
                 <rect x="0" y="-220" width="3394" height="220" fill="url(#scan-tail)"/>
                 <line x1="0" y1="0" x2="3394" y2="0" vector-effect="non-scaling-stroke"/>
               </g>
-              <!-- Перебор символов на месте «7»: Geologica 700, кегль 2000 = рост цифр 1400 (замер: «7» = 0,7 кегля) -->
+              <!-- Перебор символов кода на месте «7»: Geologica 700, кегль 2000 = рост цифр 1400 (замер: «7» = 0,7 кегля) -->
               <text class="plate__scr" x="0" y="1400"></text>
               <!-- STUDIO: Martian Mono, кегль 150 (на 320 px = 12 px); база 1682 = низ цифр 1400 + зазор 160 + высота прописной 122 (0,816 кегля) -->
               <text class="plate__word" x="-13" y="1682"><tspan>S</tspan><tspan>T</tspan><tspan>U</tspan><tspan>D</tspan><tspan>I</tspan><tspan>O</tspan></text>
-              <rect class="plate__caret" x="0" y="1560" width="93" height="122"/>
+              <!-- Курсор «_»: ширина буквы (93 ед.), толщина 16 ед. (1,6 px на 390, 4,5 на 1440), на базовой линии STUDIO -->
+              <rect class="plate__caret" x="0" y="1670" width="93" height="16"/>
             </svg>
           </div>
 
@@ -1129,7 +1128,7 @@
     </section>
   </main>
 
-  <script src="assets/js/main.js?v=20261206l" defer></script>
+  <script src="assets/js/main.js?v=20261206m" defer></script>
   <script src="assets/js/niches.js?v=20261206g" defer></script>
 </body>
 </html>

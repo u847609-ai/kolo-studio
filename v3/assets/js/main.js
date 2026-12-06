@@ -9,8 +9,9 @@
 
   /* ---------- Знак 1711 / STUDIO: вход при каждой загрузке (когда знак на экране), блик от курсора ----------
      Заголовок, текст и кнопки входят своим каскадом (--t0 = 0,15 с) и знак не ждут.
-     Время — от появления знака на экране. 0,35–1,36 цифры 1711 поднимаются · 0,95–1,65 сканер сверху вниз · 1,75–2,2 «7» перебирает символы → «S» ·
-     2,2 курсор · 2,3–2,96 печатается STUDIO (110 мс на букву) · 3,15–3,6 «S» перебором → «7» · 3,6 блик · 3,75 курсор гаснет.
+     Время — от появления знака на экране: 0,35–1,36 цифры 1711 поднимаются · 0,95–1,55 сканер сверху вниз ·
+     1,55 под «7» встаёт курсор «_» и мигает — ждёт ввода · 2,35–2,8 «7» перебирает символы кода и встаёт обратно (курсор горит) ·
+     2,9–3,2 курсор едет к началу строки · 3,25–3,91 печатается STUDIO (110 мс на букву) · 3,9 блик · 4,25 курсор гаснет.
      Перебор — 6 символов по 75 мс: медленнее мелькает, быстрее не читается как смена знака. */
   const hero = document.querySelector('.hero');
   const plate = document.querySelector('.plate');
@@ -23,42 +24,42 @@
   const caret = svg.querySelector('.plate__caret');
   let live = false;                                  /* вход закончен — блик идёт за курсором */
 
-  const SYM = '#%&$@?01X/<>=';
-  const SLOT_X = 1303, SLOT_W = 1150;                /* центр места «7» между единицами (620…1986) и ширина без наезда на них */
-  const scramble = (toS) => {
+  /* символы, по которым узнаётся код: теги, скобки, стрелка, логика, комментарий */
+  const SYM = ['</>', '{}', '=>', '[]', '&&', '!=', '//', '()', '#', '$', ';', '*'];
+  const SLOT_X = 1303, SLOT_W = 1150, MID_Y = 685;   /* центр места «7» между единицами (620…1986), ширина без наезда, середина цифр (−30…1400) */
+  const scramble = () => {
     plate.classList.add('is-scr');
     let prev = '', n = 0;
     const tick = () => {
-      if (n++ === 6) { plate.classList.toggle('is-s', toS); plate.classList.remove('is-scr'); scr.textContent = ''; return; }
+      if (n++ === 6) { plate.classList.remove('is-scr'); scr.textContent = ''; return; }   /* снова «7» */
       let ch; do ch = SYM[Math.floor(Math.random() * SYM.length)]; while (ch === prev);
       prev = ch; scr.textContent = ch; scr.removeAttribute('transform');
-      const b = scr.getBBox(), k = Math.min(1, SLOT_W / b.width);   /* широкие %, @ сжимаются по ширине */
-      scr.setAttribute('transform', `translate(${SLOT_X} 0) scale(${k.toFixed(3)} 1) translate(${(-(b.x + b.width / 2)).toFixed(1)} 0)`);
+      /* широкие «</>», «&&» уменьшаются целиком, чтобы влезть между единицами; всё ставится по центру места «7» */
+      const b = scr.getBBox(), k = Math.min(1, SLOT_W / b.width, 1430 / b.height);   /* не выше цифр: 1 от −30 до 1400 */
+      scr.setAttribute('transform', `translate(${SLOT_X} ${MID_Y}) scale(${k.toFixed(3)}) translate(${(-(b.x + b.width / 2)).toFixed(1)} ${(-(b.y + b.height / 2)).toFixed(1)})`);
       setTimeout(tick, 75);
     };
     tick();
   };
-  /* курсор стоит там, где появится следующая буква; после последней — через межбуквенный интервал */
-  const caretAt = (i) => {
-    const x = i < letters.length ? word.getStartPositionOfChar(i).x : word.getEndPositionOfChar(i - 1).x + 37;
-    caret.setAttribute('x', (x + 7).toFixed(1));
-  };
+  /* курсор «_» (ширина 93): под «7» — по центру её места; в строке — там, где появится следующая буква */
+  const moveCaret = (x) => { caret.style.transform = `translateX(${x.toFixed(1)}px)`; };
+  const caretAt = (i) => moveCaret((i < letters.length ? word.getStartPositionOfChar(i).x : word.getEndPositionOfChar(i - 1).x + 37) + 7);
 
   /* Вход начинается, когда знак виден хотя бы на 60 %: на ≥ 1200 и обычном телефоне — сразу при загрузке,
      на 1024–1199 и маленьких телефонах знак ниже первого экрана — при первой прокрутке к нему. Один раз. */
   const play = () => {
     plate.classList.add('is-on');                    /* цифры поднимаются (CSS, задержка --t0 + 200 мс) */
     const at = (ms, fn) => setTimeout(fn, ms);
+    const T = 3250;                                  /* начало печати STUDIO */
     at(950, () => plate.classList.add('is-scan'));
-    at(1750, () => scramble(true));
-    at(2200, () => { caretAt(0); plate.classList.add('is-caret'); });
-    letters.forEach((l, i) => at(2300 + i * 110, () => {
-      plate.classList.add('is-typing'); l.classList.add('is-on'); caretAt(i + 1);
-    }));
-    at(2300 + letters.length * 110, () => plate.classList.remove('is-typing'));
-    at(3150, () => scramble(false));
-    at(3600, () => sweep());
-    at(3750, () => plate.classList.remove('is-caret', 'is-scan'));
+    at(1550, () => { moveCaret(SLOT_X - 46.5); plate.classList.add('is-caret'); });
+    at(2350, () => { plate.classList.add('is-typing'); scramble(); });
+    at(2900, () => { plate.classList.add('is-glide'); caretAt(0); });
+    at(3200, () => plate.classList.remove('is-glide'));
+    letters.forEach((l, i) => at(T + i * 110, () => { l.classList.add('is-on'); caretAt(i + 1); }));
+    at(T + letters.length * 110, () => plate.classList.remove('is-typing'));
+    at(3900, () => sweep());
+    at(4250, () => plate.classList.remove('is-caret', 'is-scan'));
   };
   if (reduce) { plate.classList.add('is-on'); letters.forEach((l) => l.classList.add('is-on')); }
   else {
