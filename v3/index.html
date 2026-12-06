@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Martian+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206n">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206o">
   <link rel="stylesheet" href="assets/css/niches.css?v=20261206g">
   <script>
     /* js — можно прятать то, что потом проявится */
@@ -94,7 +94,7 @@
         </div>
 
         <div class="hero__plate">
-          <!-- Знак 1711 / STUDIO. При загрузке: сканер, курсор «_» ждёт под «7», «7» перебирает символы кода и встаёт обратно, курсор печатает STUDIO (main.js). Металл ловит свет от курсора. -->
+          <!-- Знак 1711 / STUDIO. При загрузке: код этого знака, сканер слева направо превращает его в знак, курсор печатает STUDIO (main.js). Металл ловит свет от курсора. -->
           <div class="plate" aria-hidden="true">
             <svg class="plate__svg" viewBox="0 -30 3394 1720">
               <defs>
@@ -112,42 +112,37 @@
                   <stop offset=".28" stop-color="#FFFFFF" stop-opacity=".42"/>
                   <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
                 </radialGradient>
-                <clipPath id="plate-all"><rect x="-40" y="-60" width="3480" height="1520"/></clipPath>
-                <clipPath id="plate-slot"><rect x="740" y="-60" width="1130" height="1520"/></clipPath>
-                <linearGradient id="scan-tail" x1="0" y1="0" x2="0" y2="1">
+                <!-- Маски входа: слева от сканера — знак, справа — код. Ширину и сдвиг пишет main.js; без JS знак виден целиком -->
+                <clipPath id="plate-all"><rect class="plate__shown" x="-40" y="-60" width="3480" height="1520"/></clipPath>
+                <clipPath id="code-rest"><rect class="plate__rest" x="-40" y="-60" width="3480" height="1520"/></clipPath>
+                <linearGradient id="scan-tail" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0" style="stop-color: var(--accent)" stop-opacity="0"/>
                   <stop offset="1" style="stop-color: var(--accent)" stop-opacity=".22"/>
                 </linearGradient>
               </defs>
               <g class="plate__metal" fill="url(#chrome)" clip-path="url(#plate-all)">
-                <g class="gl" style="--i:0"><path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/></g>
-                <g class="gl gl--s" style="--i:1"><g clip-path="url(#plate-slot)"><g class="roll">
-                  <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
-                </g></g></g>
-                <g class="gl" style="--i:2"><path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/></g>
-                <g class="gl" style="--i:3"><path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/></g>
+                <path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/>
+                <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
+                <path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/>
+                <path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/>
               </g>
               <g class="plate__glint" fill="url(#glint)" clip-path="url(#plate-all)">
-                <g class="gl" style="--i:0"><path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/></g>
-                <g class="gl" style="--i:1"><g clip-path="url(#plate-slot)"><g class="roll">
-                  <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
-                </g></g></g>
-                <g class="gl" style="--i:2"><path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/></g>
-                <g class="gl" style="--i:3"><path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/></g>
+                <path d="M316 1400V360L0 472V181L598 -30H620V1400Z"/>
+                <path d="M898.5 1400L1440.5 295.5H796L862 0H1809V233.5L1247.5 1400Z"/>
+                <path d="M2302 1400V360L1986 472V181L2584 -30H2606V1400Z"/>
+                <path d="M3090 1400V360L2774 472V181L3372 -30H3394V1400Z"/>
               </g>
-              <!-- Сканер: тонкая линия акцента с мягким шлейфом проходит по цифрам сверху вниз -->
+              <!-- Код этого знака: строки собирает main.js из контуров выше. Martian Mono 120 ед., 9 строк по 166,5 в высоте цифр -->
+              <g class="plate__code" clip-path="url(#code-rest)"></g>
+              <!-- Сканер: вертикальная линия акцента, слева шлейф; идёт слева направо, за ним код становится знаком -->
               <g class="plate__scan">
-                <rect x="0" y="-220" width="3394" height="220" fill="url(#scan-tail)"/>
-                <line x1="0" y1="0" x2="3394" y2="0" vector-effect="non-scaling-stroke"/>
+                <rect x="-260" y="-60" width="260" height="1520" fill="url(#scan-tail)"/>
+                <line x1="0" y1="-60" x2="0" y2="1460" vector-effect="non-scaling-stroke"/>
               </g>
-              <!-- Перебор символов кода на месте «7»: Geologica 700, кегль 2000 = рост цифр 1400 (замер: «7» = 0,7 кегля) -->
-              <text class="plate__scr" x="0" y="1400"></text>
               <!-- STUDIO: Martian Mono, кегль 150 (на 320 px = 12 px); база 1682 = низ цифр 1400 + зазор 160 + высота прописной 122 (0,816 кегля) -->
               <text class="plate__word" x="-13" y="1682"><tspan>S</tspan><tspan>T</tspan><tspan>U</tspan><tspan>D</tspan><tspan>I</tspan><tspan>O</tspan></text>
-              <!-- Курсор «_». Большой — под «7» во всю её ширину (796…1809), толщина 90 ед. (≈ треть штриха «1» 304),
-                   в зазоре между цифрами (1400) и строкой STUDIO (1560): 35 + 90 + 35. Перед печатью сжимается
-                   до буквы STUDIO: 93 × 16 ед. на базовой линии (main.js, transform) -->
-              <rect class="plate__caret" x="796" y="1435" width="1013" height="90"/>
+              <!-- Курсор «_»: ширина буквы 93 ед., толщина 16 (1,6 px на 390, 4,5 на 1440), на базовой линии STUDIO; x — main.js -->
+              <rect class="plate__caret" x="0" y="1670" width="93" height="16"/>
             </svg>
           </div>
 
@@ -1130,7 +1125,7 @@
     </section>
   </main>
 
-  <script src="assets/js/main.js?v=20261206n" defer></script>
+  <script src="assets/js/main.js?v=20261206o" defer></script>
   <script src="assets/js/niches.js?v=20261206g" defer></script>
 </body>
 </html>

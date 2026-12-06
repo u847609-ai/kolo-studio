@@ -9,67 +9,92 @@
 
   /* ---------- Знак 1711 / STUDIO: вход при каждой загрузке (когда знак на экране), блик от курсора ----------
      Заголовок, текст и кнопки входят своим каскадом (--t0 = 0,15 с) и знак не ждут.
-     Время — от появления знака на экране: 0,35–1,36 цифры 1711 поднимаются · 1,0–1,8 сканер сверху вниз ·
-     1,9 под «7» встаёт большой курсор «_» и мигает — ждёт ввода · 2,9–3,56 «7» перебирает символы кода и встаёт обратно
-     (курсор горит) · 3,7–4,2 курсор сжимается до буквы и едет к началу строки · 4,3–5,14 печатается STUDIO (140 мс на букву) ·
-     5,1 блик · 5,6 курсор гаснет. Перебор — 6 символов по 110 мс. Первая версия (75 мс, 110 на букву, всё за 4,2 с)
-     владельцу показалась быстрой: «глаз дёргается». */
+     Время — от появления знака на экране: 0–1,1 на месте знака проступает его код (9 строк по 80 мс) ·
+     1,9–3,4 сканер слева направо: слева от линии уже знак, справа ещё код · 3,4 блик · 3,6 курсор «_» в начале строки ·
+     4,2–5,04 печатается STUDIO (140 мс на букву) · 5,6 курсор гаснет.
+     Прошлые версии: «7» перебирала случайные символы (владелец: лучше показать настоящий код знака). */
   const hero = document.querySelector('.hero');
   const plate = document.querySelector('.plate');
   const svg = plate.querySelector('svg');
   const glint = svg.querySelector('#glint');
   const chrome = svg.querySelector('#chrome');
-  const scr = svg.querySelector('.plate__scr');
   const word = svg.querySelector('.plate__word');
   const letters = [...word.children];
   const caret = svg.querySelector('.plate__caret');
+  const maskSign = svg.querySelector('.plate__shown');   /* маска знака: от левого края до сканера */
+  const maskCode = svg.querySelector('.plate__rest'); /* маска кода: от сканера до правого края */
+  const scan = svg.querySelector('.plate__scan');
   let live = false;                                  /* вход закончен — блик идёт за курсором */
 
-  /* символы, по которым узнаётся код: теги, скобки, стрелка, логика, комментарий */
-  const SYM = ['</>', '{}', '=>', '[]', '&&', '!=', '//', '()', '#', '$', ';', '*'];
-  const SLOT_X = 1303, SLOT_W = 1150, MID_Y = 685;   /* центр места «7» между единицами (620…1986), ширина без наезда, середина цифр (−30…1400) */
-  const scramble = () => {
-    plate.classList.add('is-scr');
-    let prev = '', n = 0;
-    const tick = () => {
-      if (n++ === 6) { plate.classList.remove('is-scr'); scr.textContent = ''; return; }   /* снова «7» */
-      let ch; do ch = SYM[Math.floor(Math.random() * SYM.length)]; while (ch === prev);
-      prev = ch; scr.textContent = ch; scr.removeAttribute('transform');
-      /* широкие «</>», «&&» уменьшаются целиком, чтобы влезть между единицами; всё ставится по центру места «7» */
-      const b = scr.getBBox(), k = Math.min(1, SLOT_W / b.width, 1430 / b.height);   /* не выше цифр: 1 от −30 до 1400 */
-      scr.setAttribute('transform', `translate(${SLOT_X} ${MID_Y}) scale(${k.toFixed(3)}) translate(${(-(b.x + b.width / 2)).toFixed(1)} ${(-(b.y + b.height / 2)).toFixed(1)})`);
-      setTimeout(tick, 110);
-    };
-    tick();
+  /* Код знака — из его же контуров, начало каждого «d» (23 знака + «…», чтобы строка была 40 знаков).
+     Martian Mono 120: шаг 0,7 кегля → 40 × 84 = 3360 ед. < 3394 (на 390 px кегль 12,4). Прописная 0,816 → 98:
+     первая база −30 + 98 = 68, девятая — 1400 (низ цифр), шаг (1400 − 68) / 8 = 166,5. Отступ — x (пробелы в начале строки SVG схлопывает). */
+  const buildCode = () => {
+    const NS = 'http://www.w3.org/2000/svg', F = 120, ADV = F * .7, LH = 166.5, S = '\u00a0';
+    const tag = (open, name, attr, val, close) => [['p', open], ['t', name], ...(attr ? [['a', S + attr], ['p', '="'], ['v', val], ['p', '"' + close]] : [['p', close]])];
+    const ds = [...svg.querySelectorAll('.plate__metal path')].map((p) => p.getAttribute('d').slice(0, 23) + '…');
+    const lines = [
+      [0, tag('<', 'svg', 'viewBox', '0 -30 3394 1720', '>')],
+      [1, tag('<', 'g', 'fill', 'url(#chrome)', '>')],
+      ...ds.map((d) => [2, tag('<', 'path', 'd', d, '/>')]),
+      [1, tag('</', 'g', '', '', '>')],
+      [1, [['p', '<'], ['t', 'text'], ['p', '>'], ['a', 'STUDIO'], ['p', '</'], ['t', 'text'], ['p', '>']]],
+      [0, tag('</', 'svg', '', '', '>')],
+    ];
+    const g = svg.querySelector('.plate__code');
+    lines.forEach(([indent, parts], i) => {
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', (indent * 2 * ADV).toFixed(1));
+      t.setAttribute('y', 68 + i * LH);
+      t.style.setProperty('--i', i);
+      parts.forEach(([cls, txt]) => {
+        const sp = document.createElementNS(NS, 'tspan');
+        sp.setAttribute('class', cls); sp.textContent = txt; t.appendChild(sp);
+      });
+      g.appendChild(t);
+    });
   };
-  /* курсор «_»: в разметке большой, под «7» (x 796, y 1435, 1013 × 90). В строке STUDIO — маленький, 93 × 16 на базовой
-     линии (y 1670), там, где появится следующая буква: сдвиг от левого верхнего угла и масштаб */
+  /* сканер в точке X (единицы viewBox): знак открыт до X, код — после X */
+  const scanTo = (X) => {
+    maskSign.setAttribute('width', Math.max(0, X + 40).toFixed(1));
+    maskCode.setAttribute('x', X.toFixed(1));
+    maskCode.setAttribute('width', Math.max(0, 3440 - X).toFixed(1));
+    scan.style.transform = `translateX(${X.toFixed(1)}px)`;
+  };
+  const runScan = (D) => {
+    const t0 = performance.now(), A = -60, B = 3434;
+    const step = (t) => {
+      const k = clamp((t - t0) / D, 0, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   /* плавно в начале и в конце */
+      scanTo(A + (B - A) * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  /* курсор «_» (ширина 93): там, где появится следующая буква; после последней — через межбуквенный интервал */
   const caretAt = (i) => {
     const x = (i < letters.length ? word.getStartPositionOfChar(i).x : word.getEndPositionOfChar(i - 1).x + 37) + 7;
-    caret.style.transform = `translate(${(x - 796).toFixed(1)}px, 235px) scale(${(93 / 1013).toFixed(4)}, ${(16 / 90).toFixed(4)})`;
+    caret.style.transform = `translateX(${x.toFixed(1)}px)`;
   };
 
   /* Вход начинается, когда знак виден хотя бы на 60 %: на ≥ 1200 и обычном телефоне — сразу при загрузке,
      на 1024–1199 и маленьких телефонах знак ниже первого экрана — при первой прокрутке к нему. Один раз. */
   const play = () => {
-    plate.classList.add('is-on');                    /* цифры поднимаются (CSS, задержка --t0 + 200 мс) */
     const at = (ms, fn) => setTimeout(fn, ms);
-    const T = 4300, L = 140;                         /* начало печати STUDIO, мс на букву */
-    at(1000, () => plate.classList.add('is-scan'));
-    at(1900, () => plate.classList.add('is-caret'));
-    at(2900, () => { plate.classList.add('is-typing'); scramble(); });
-    at(3700, () => { plate.classList.add('is-glide'); caretAt(0); });
-    at(4200, () => plate.classList.remove('is-glide'));
-    letters.forEach((l, i) => at(T + i * L, () => { l.classList.add('is-on'); caretAt(i + 1); }));
+    const T = 4200, L = 140;                         /* начало печати STUDIO, мс на букву */
+    plate.classList.add('is-code');
+    at(1900, () => { plate.classList.add('is-scan'); runScan(1500); });
+    at(3400, () => { plate.classList.remove('is-scan'); sweep(); });
+    at(3600, () => { caretAt(0); plate.classList.add('is-caret'); });
+    letters.forEach((l, i) => at(T + i * L, () => { plate.classList.add('is-typing'); l.classList.add('is-on'); caretAt(i + 1); }));
     at(T + letters.length * L, () => plate.classList.remove('is-typing'));
-    at(5100, () => sweep());
-    at(5600, () => plate.classList.remove('is-caret', 'is-scan'));
+    at(5600, () => plate.classList.remove('is-caret'));
   };
-  if (reduce) { plate.classList.add('is-on'); letters.forEach((l) => l.classList.add('is-on')); }
+  if (reduce) letters.forEach((l) => l.classList.add('is-on'));   /* сразу финал: знак, STUDIO, без кода и курсора */
   else {
+    buildCode(); scanTo(-60);                        /* до входа: знак закрыт, код ждёт */
     const seen = new IntersectionObserver((es) => {
       if (!es[0].isIntersecting) return;
-      seen.disconnect(); play();
+      seen.disconnect(); requestAnimationFrame(play);
     }, { threshold: .6 });
     seen.observe(svg);
   }
@@ -102,7 +127,7 @@
     };
     requestAnimationFrame(step);
   };
-  if (reduce) sweep();                                /* без движения — сразу «живой», блика нет; со входом — в 3,6 с */
+  if (reduce) sweep();                                /* без движения — сразу «живой», блика нет; со входом — в 3,4 с */
 
   if (fine && !reduce) {
     hero.addEventListener('pointermove', (e) => {

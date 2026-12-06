@@ -246,34 +246,30 @@ img, svg { display: block; max-width: 100%; }
 .spec__r--live dt::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; vertical-align: 1px; background: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .spec__r:hover dt { color: var(--fg); } }
 
-/* Знак 1711 / STUDIO: металл и блик. Вход при загрузке — классы из main.js, тайминг там же.
-   Размеры внутри SVG в единицах viewBox (px в CSS = единица): цифры 0…1400, STUDIO под ними */
-.gl { transition: transform .8s var(--ease) calc(var(--t0) + 200ms + var(--i) * 70ms); }
-.js .gl { transform: translateY(1500px); }
-.plate.is-on .gl { transform: none; }                 /* is-on — знак показался на экране (main.js) */
-.plate.is-scr .roll { visibility: hidden; }          /* пока идёт перебор, на месте «7» символ акцентом */
+/* Знак 1711 / STUDIO: металл и блик. Вход — классы и маски из main.js, тайминг там же.
+   Размеры внутри SVG в единицах viewBox (px в CSS = единица): цифры −30…1400, STUDIO под ними */
 .plate__glint { pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
 .plate.is-lit .plate__glint { opacity: 1; }
 
-/* сканер: линия 1.5 px в любом масштабе, шлейф сверху; проходит от верха цифр (−30) до низа (1400) */
-.plate__scan { opacity: 0; }
+/* код знака: строки проступают по очереди (--i), подсветка как в редакторе */
+.plate__code text { font: 400 120px/1 var(--mono); opacity: 0; transform: translateY(24px); transition: opacity .45s var(--ease) calc(var(--i) * 80ms), transform .45s var(--ease) calc(var(--i) * 80ms); }
+.plate.is-code .plate__code text { opacity: 1; transform: none; }
+.plate__code .p { fill: var(--fg-3); }      /* < > = " / */
+.plate__code .t { fill: var(--fg); }        /* svg, g, path, text */
+.plate__code .a { fill: var(--fg-2); }      /* атрибуты */
+.plate__code .v { fill: var(--accent); }    /* значения */
+
+/* сканер: вертикальная линия 1.5 px в любом масштабе, шлейф слева; положение пишет main.js */
+.plate__scan { opacity: 0; transition: opacity .3s var(--ease); }
 .plate__scan line { stroke: var(--accent); stroke-width: 1.5px; }
-.plate.is-scan .plate__scan { animation: plate-scan .8s cubic-bezier(.45, 0, .55, 1) both; }
-@keyframes plate-scan {
-  0% { opacity: 0; transform: translateY(-30px); }
-  12%, 85% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(1400px); }
-}
-.plate__scr { font: 700 2000px/1 var(--sans); fill: var(--accent); }
+.plate.is-scan .plate__scan { opacity: 1; }
 .plate__word { font: 400 150px/1 var(--mono); letter-spacing: 37px; fill: var(--fg-2); }
 .js .plate__word tspan { opacity: 0; }
 .js .plate__word tspan.is-on { opacity: 1; }
-/* курсор «_»: в покое большой, под «7»; маленький — transform от левого верхнего угла (main.js).
-   Мигает 0,9 с (вкл 0,45 / выкл 0,45), пока ждёт; горит ровно, пока идёт ввод */
-.plate__caret { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: 0 0; transition: opacity .4s var(--ease); }
+/* курсор «_»: x пишет main.js. Мигает 0,9 с (вкл 0,45 / выкл 0,45), пока ждёт; горит ровно, пока идёт ввод */
+.plate__caret { fill: var(--accent); opacity: 0; transition: opacity .4s var(--ease); }
 .plate.is-caret .plate__caret { opacity: 1; animation: caret-blink .9s steps(1) infinite; }
 .plate.is-typing .plate__caret { animation: none; }
-.plate.is-glide .plate__caret { transition: opacity .4s var(--ease), transform .5s var(--ease); }   /* сжимается и едет к началу строки */
 @keyframes caret-blink { 50% { fill-opacity: 0; } }
 
 /* Каскад первого экрана */
@@ -788,6 +784,6 @@ img, svg { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
-  .js [data-enter], .js .h1__l > span, .js .gl, .js [data-reveal], .js .rv { opacity: 1; transform: none; }
+  .js [data-enter], .js .h1__l > span, .js [data-reveal], .js .rv { opacity: 1; transform: none; }
   .js .plate__word tspan { opacity: 1; }         /* знак сразу в финале: 1711 / STUDIO, без курсора */
 }
