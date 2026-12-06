@@ -414,11 +414,24 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* is-lit ставит main.js: мышь — при наведении; телефон — пока строка раскрыта */
-  .svc__row.is-lit { color: var(--paper); }
-  .svc__row.is-lit::before { transform: none; }
-  .svc__row.is-lit .svc__i { color: var(--accent); }
-  .svc__row.is-lit .svc__desc { color: rgba(243, 243, 240, .66); }
-  .svc__row.is-lit .svc__x { transform: rotate(90deg); }
+.svc__row.is-lit { color: var(--paper); }
+.svc__row.is-lit::before { transform: none; }
+.svc__row.is-lit .svc__i { color: var(--accent); }
+.svc__row.is-lit .svc__desc { color: rgba(243, 243, 240, .66); }
+.svc__row.is-lit .svc__x { transform: rotate(90deg); }
+
+/* Подсказка под ценой при наведении: «Що входить» / «Згорнути». Высота строки не меняется.
+   Цена — строка 28.8 px по центру → низ на 50% + 14.4; подсказка на 5.6 px ниже. Только мышь: на телефоне нет наведения */
+.svc__hint { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .svc__hint {
+    display: block; position: absolute; right: 48px; top: calc(50% + 20px); color: rgba(243, 243, 240, .66); pointer-events: none;
+    opacity: 0; translate: 0 -4px; transition: opacity .3s var(--ease), translate .3s var(--ease);
+  }
+  .svc__row.is-lit .svc__hint { opacity: 1; translate: none; transition-delay: .15s; }
+  .svc__hint span + span, .svc[open] .svc__hint span:first-child { display: none; }
+  .svc[open] .svc__hint span + span { display: inline; }
+}
 
 .svc-help { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 24px 0; margin-top: 56px; }
 .svc-help p { grid-column: 2 / 9; color: var(--t2); font-size: 18px; line-height: 28px; text-wrap: pretty; }

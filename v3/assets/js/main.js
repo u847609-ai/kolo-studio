@@ -181,7 +181,10 @@
         c.addEventListener('click', () => { c.classList.remove('is-play'); void c.offsetWidth; c.classList.add('is-play'); });
       });
     }
-    rows.forEach((r) => r.parentElement.addEventListener('toggle', (e) => r.classList.toggle('is-lit', e.target.open)));
+    rows.forEach((r) => {
+      r.classList.toggle('is-lit', r.parentElement.open);   /* «Сайт + бот» открыт с загрузки */
+      r.parentElement.addEventListener('toggle', (e) => r.classList.toggle('is-lit', e.target.open));
+    });
   }
 
   /* ---------- Процес: линия заполняется в такт прокрутке, шаги загораются ---------- */
