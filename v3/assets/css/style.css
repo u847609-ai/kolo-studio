@@ -348,19 +348,18 @@ img, svg { display: block; max-width: 100%; }
 .dg__ticks i { background: var(--ln); }
 .dg__ticks i:first-child { background: var(--t1); }
 
-@media (hover: hover) and (pointer: fine) {
-  .pr__c:hover::before { transform: none; }
-  .pr__c:hover .dg__row i { animation: dg-draw .6s var(--ease) both; }
-  .pr__c:hover .dg__row + .dg__row i { animation-delay: .12s; }
-  .pr__c:hover .dg__row + .dg__row + .dg__row i { animation-delay: .24s; }
-  .pr__c:hover .dg__roll span { animation: dg-roll .5s var(--ease) .4s both; }
-  .pr__c:hover .dg__eq { animation: dg-pop .45s var(--spring) .8s both; }
-  .pr__c:hover .dg__row s { animation: dg-tick .4s var(--spring) .45s both; }
-  .pr__c:hover .dg__row + .dg__row s { animation-delay: .6s; }
-  .pr__c:hover .dg__row + .dg__row + .dg__row s { animation-delay: .75s; }
-  .pr__c:hover .dg__go b { animation: dg-go 1.4s var(--ease) both; }
-  .pr__c:hover .dg__ticks i { animation: dg-month .35s var(--ease) calc(var(--i) * 70ms) both; }
-}
+/* is-play ставит main.js: мышь — при наведении; телефон — карточка в середине экрана и по касанию */
+.pr__c.is-play::before { transform: none; }
+  .pr__c.is-play .dg__row i { animation: dg-draw .6s var(--ease) both; }
+  .pr__c.is-play .dg__row + .dg__row i { animation-delay: .12s; }
+  .pr__c.is-play .dg__row + .dg__row + .dg__row i { animation-delay: .24s; }
+  .pr__c.is-play .dg__roll span { animation: dg-roll .5s var(--ease) .4s both; }
+  .pr__c.is-play .dg__eq { animation: dg-pop .45s var(--spring) .8s both; }
+  .pr__c.is-play .dg__row s { animation: dg-tick .4s var(--spring) .45s both; }
+  .pr__c.is-play .dg__row + .dg__row s { animation-delay: .6s; }
+  .pr__c.is-play .dg__row + .dg__row + .dg__row s { animation-delay: .75s; }
+  .pr__c.is-play .dg__go b { animation: dg-go 1.4s var(--ease) both; }
+  .pr__c.is-play .dg__ticks i { animation: dg-month .35s var(--ease) calc(var(--i) * 70ms) both; }
 @keyframes dg-draw { from { transform: scaleX(0); } }
 @keyframes dg-roll { from { transform: translateY(100%); } }
 @keyframes dg-pop { from { opacity: 0; transform: scale(.7); } }
@@ -414,13 +413,12 @@ img, svg { display: block; max-width: 100%; }
   .svc[open]::details-content { height: auto; }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .svc__row:hover { color: var(--paper); }
-  .svc__row:hover::before { transform: none; }
-  .svc__row:hover .svc__i { color: var(--accent); }
-  .svc__row:hover .svc__desc { color: rgba(243, 243, 240, .66); }
-  .svc__row:hover .svc__x { transform: rotate(90deg); }
-}
+/* is-lit ставит main.js: мышь — при наведении; телефон — пока строка раскрыта */
+  .svc__row.is-lit { color: var(--paper); }
+  .svc__row.is-lit::before { transform: none; }
+  .svc__row.is-lit .svc__i { color: var(--accent); }
+  .svc__row.is-lit .svc__desc { color: rgba(243, 243, 240, .66); }
+  .svc__row.is-lit .svc__x { transform: rotate(90deg); }
 
 .svc-help { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 24px 0; margin-top: 56px; }
 .svc-help p { grid-column: 2 / 9; color: var(--t2); font-size: 18px; line-height: 28px; text-wrap: pretty; }

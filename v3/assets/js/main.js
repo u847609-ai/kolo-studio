@@ -161,6 +161,29 @@
     items.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Принципи и ціни: мышь — наведение; телефон — схема играет в середине экрана и по касанию,
+     строка цены тёмная, пока раскрыта ---------- */
+  const cards = document.querySelectorAll('.pr__c');
+  const rows = document.querySelectorAll('.svc__row');
+  if (fine) {
+    const hov = (el, cls) => {
+      el.addEventListener('pointerenter', () => el.classList.add(cls));
+      el.addEventListener('pointerleave', () => el.classList.remove(cls));
+    };
+    cards.forEach((c) => hov(c, 'is-play'));
+    rows.forEach((r) => hov(r, 'is-lit'));
+  } else {
+    if (!reduce) {
+      const mid = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-play', e.isIntersecting)),
+        { rootMargin: '-35% 0px -35% 0px' });
+      cards.forEach((c) => {
+        mid.observe(c);
+        c.addEventListener('click', () => { c.classList.remove('is-play'); void c.offsetWidth; c.classList.add('is-play'); });
+      });
+    }
+    rows.forEach((r) => r.parentElement.addEventListener('toggle', (e) => r.classList.toggle('is-lit', e.target.open)));
+  }
+
   /* ---------- Процес: линия заполняется в такт прокрутке, шаги загораются ---------- */
   const steps = document.querySelector('.steps');
   const stepEls = [...steps.children];
